@@ -1,0 +1,13 @@
+# Fault Garden — precise provenance
+
+Primary code source: [EsionHsrahLatigid/BinaryGlitch](https://github.com/EsionHsrahLatigid/BinaryGlitch), commit `f210fb5c3cf76978bd7e65fd52a8c427f06bbdad`, MIT, copyright (c) 2026 EsionHsrahLatigid.
+
+- [Source/Dsp/FaultEngine.h](https://github.com/EsionHsrahLatigid/BinaryGlitch/blob/f210fb5c3cf76978bd7e65fd52a8c427f06bbdad/Source/Dsp/FaultEngine.h) is actually compiled as `fault-scheduler.h`. Xorshift RNG, weighted selection, probability conversion, randomized duration, precomputed repeat address/desync/bit-slip and state lifetime are preserved. Only JUCE includes/type helpers are replaced with standard C++ compatibility functions. The source's unused intensity drift remains unchanged.
+- `engine.h` supplies three weight palettes and calls the scheduler once per 48 audio samples. Its byte-position fields mean guitar-buffer sample positions here. Repeat snapshots an address on entry; dropout attenuates, skip jumps backward in recent history, desync displaces the read, bit-slip changes the word, stall holds a sampled value. Original ByteSource/file decoding and plugin host were inspected but not copied; this build processes guitar, not external binary files.
+
+Additional code source: [EsionHsrahLatigid/GlitchNoiseJUCE](https://github.com/EsionHsrahLatigid/GlitchNoiseJUCE), commit `624601828374c2baca104676c46fcb0c6302b1b1`, MIT.
+
+- [Source/GlitchEngine.h](https://github.com/EsionHsrahLatigid/GlitchNoiseJUCE/blob/624601828374c2baca104676c46fcb0c6302b1b1/Source/GlitchEngine.h), floatToQ23/q23ToFloat and reduceWord informed and supplied the conversion/reduction in `word.h`. The original `(x >> drop) << drop` can shift a negative signed value. Ours masks an unsigned word and explicitly reconstructs signed magnitude via 64-bit subtraction. Bit-slip intentionally can saturate; the downstream DC blocker and amplitude/transition limits remain active.
+- Clocked sample-and-hold and microbuffer architecture inspired the bounded hold and captured grain layer. Its twelve-operator bank, dynamic JUCE channel arrays, desktop buffer wrapper, stepped 23-clock table and UI atomics are not copied. Do not describe this as the complete GlitchNoise engine.
+
+Both original headers and both MIT notices are retained in upstream/. Inherited Phantasmagoria-derived room uses GPL-3.0; see `../MemoryBloom/SOURCES.md`. Combined effect is not represented as MIT-only. New local code supplies the granular heads, fuzz, palettes, fault-to-audio actions, stereo mapping, controls and tests. Native tests require all seven states (including none) to be reached with deterministic seeds.

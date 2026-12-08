@@ -1,0 +1,12 @@
+# Splice Relay sources and next experiments
+
+- [Pladask Fabrikat v3 manual](https://www.pladaskelektrisk.com/wp-content/uploads/2019/06/FAB3_manual_ENG.pdf#page=2) is the control reference. Page 2 shows internal buffer decay and external FEEB after the output gate and filter. Pages 2–4 specify the 16 P1/P2 assignments. The P1/P2 hardware toggle assigns expression on the original. Hothouse has no expression jack.
+- [Fabrikat v2 manual](https://www.pladaskelektrisk.com/wp-content/uploads/2018/12/FABRIKATv2_Manual_ENG.pdf) explains the bank switch and rotary behavior described in some of Steve's notes. The v3 rotary selector advances directly across both banks.
+- Steve supplied five text notes covering control interactions, both banks, the detailed program behaviors, plugin architecture and related instruments. Their modern extensions are proposals. No manufacturer code or diagrams were copied into the product.
+
+## What to try after the baseline
+
+1. **Keep a capture through buffer changes as an optional choice.** Start with nondestructive window resizing, then try switching programs on a held chord. Keep the documented clear-on-change behavior available. Moving between algorithms is already explicit in Browse, so the difference will be easy to hear.
+2. **Clock speed and random modulation.** [Etterslep](https://pladaskelektrisk.com/wp-content/uploads/2023/10/ETTERSLEP-v1_manual_ENG.pdf) gives these their own controls while retaining separate Loop and Feed. [Baklengs](https://pladaskelektrisk.com/product/baklengs/) is a reference for making direction and octave changes quick to reach.
+3. **Tempo on the rhythmic programs first.** [Particle 2](https://www.redpandalab.com/content/docs/Particle%202%20Owners%20Manual.pdf) demonstrates independent note divisions. Try optional sync on Beat Repeater, Shuffle Delay and Random Tape. Keep the original free-running sound as the starting behavior. Browser and plugin transport sync can come before designing a tap gesture that competes with Infinity on the Hothouse.
+4. **Stereo with a musical purpose.** [Stereo Dradd](https://pladaskelektrisk.com/wp-content/uploads/2025/08/DRADD_stereo_v1_manual_ENG.pdf) demonstrates distinct left/right treatment. Start with head spread on the two-head tape programs and grain spread on granular programs rather than duplicating an identical mono sound. Treat a softer grain window, pitch quantization, an envelope follower and diffusion as separate experiments so each can be heard and evaluated.

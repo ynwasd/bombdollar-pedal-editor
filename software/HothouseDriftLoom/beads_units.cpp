@@ -1,0 +1,8 @@
+#include "upstream/beads/dsp/processor.cc"
+#include "upstream/beads/dsp/mu_law.cc"
+#include "upstream/beads/dsp/delay_clock.cc"
+#include "upstream/beads/dsp/delay_controller.cc"
+#include "upstream/beads/dsp/trigger_generator.cc"
+#include "upstream/beads/resources.cc"
+#include "upstream/stmlib/dsp/units.cc"
+#include "upstream/stmlib/utils/random.cc"

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="20 0 170 186" role="img" aria-label="BombDollar"><title>BombDollar</title>
+<defs><mask id="bd-cut" maskUnits="userSpaceOnUse" x="0" y="0" width="200" height="200">
+<rect width="200" height="200" fill="#fff"/>
+<path d="M50 96 A50 50 0 0 1 74 66" fill="none" stroke="#000" stroke-width="5" stroke-linecap="round" opacity=".55"/>
+<path d="M116 92 C112 80 72 78 70 98 C68 116 116 112 114 134 C112 154 72 154 66 138" fill="none" stroke="#000" stroke-width="11" stroke-linecap="square"/>
+<path d="M92 76 V160" stroke="#000" stroke-width="5"/>
+<rect x="78" y="52" width="28" height="2.5" fill="#000"/>
+</mask></defs>
+<g fill="currentColor" mask="url(#bd-cut)"><circle cx="92" cy="118" r="64"/><rect x="78" y="46" width="28" height="16" rx="2.5"/></g>
+<path d="M92 46 V40 C92 22 116 14 132 24 C146 33 150 18 160 14" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>
+<path d="M160 14 l4 -14 l3 14 l14 3 l-14 4 l-3 14 l-4 -14 l-14 -3z" fill="var(--bd-spark,#ff5a1f)"/>
+</svg>

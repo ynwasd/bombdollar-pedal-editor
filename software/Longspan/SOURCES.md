@@ -1,0 +1,19 @@
+# Longspan source accounting
+
+Runtime source: [ValleyAudio/ValleyRackFree](https://github.com/ValleyAudio/ValleyRackFree/tree/main/src/Plateau), 86f02e431136a7f5c96a872b99b7115b7e133e05. Dattorro.cpp/.hpp, interpolating delay, allpass, one-pole filters, triangle/saw modulation and output shaper are compiled from the preserved source. SOURCE.json records hashes. The repository GPL-3.0-or-later notice and file-specific copyright notices are retained. No public distribution occurred.
+
+This is the actual Valley implementation of Jon Dattorro's 1997 design, not a generic plate substitution. The original stereo taps, diffusion structure, double-precision state, delay modulation and tank freeze remain. Adapter equations follow Plateau.cpp getParameters/process at zero external CV, with the rack's ±10 V range represented by ±1 full-scale audio. Original squared size, decay shaping, damping-pitch ranges, tuned mode, modulation ranges, input sensitivity, hard clamp and optional soft drive remain.
+
+The constructor reserves only the 48 kHz target's required storage rather than the desktop's 192 kHz upper allocation request; sample-rate setup and resulting original timing remain. The reference test compares original constructor/setup plus original tank against the adapter over sixteen settings: 48 seconds, maximum difference 2.98e-8. It does not compare the complete Rack host or arbitrary CV automation.
+
+Changes: physical FunBox control pages, expression instead of multiple CV cables, factory/user library, immediate clear command instead of the rack's four-millisecond clear envelope, and local presets. Tuned strings uses lower wet gain after supplied-recording clipping was detected. The engine's own original gain law and output clamp are preserved.
+
+Other supplied Dattorro implementations are alternatives, not runtime code in this build. No source from DattorroReverbNode, dattoro-verb, progenitorReverb or jon-pd is mixed into the Valley tank. Amalgam is not built. [Official Plateau manual](https://valleyaudio.github.io/rack/plateau/) remains the original feature reference.
+
+## Additional Daisy hardware reference — October 4, 2026
+
+Steve supplied [abluenautilus/PlateauNEVersio](https://github.com/abluenautilus/PlateauNEVersio), reviewed at `de5965749e983ff3bb5e32d32f6857ca6f2e74d7`. This is Campestria Versio, a Valley Plateau adaptation for Noise Engineering Versio, forked from digitalartifactmusic. No code from it has been incorporated into this build.
+
+Its `PlateauTest.cpp` uses DaisyVersio, 32 kHz audio, one-sample callbacks, smoothed controls, separate input/output amplification and selectable output limiting. `Dattorro.hpp` uses float state rather than our retained Valley double state. `InterpDelay.hpp` uses a shared 50 × 144,000-float SDRAM array (28,800,000 bytes); main explicitly zeroes it. The callback also holds delay output until 192,000 samples have passed (six seconds at 32 kHz). Its README documents earlier startup bursts and a small-size/high-modulation buffer-index defect. Our retained Valley delay instead constructs zero-filled buffers and clears their contents on reset; do not copy the older workaround automatically.
+
+Useful follow-up: benchmark our double-precision/48 kHz tank on the arriving pedal, including minimum size with maximum modulation, cold-start silence and rapid pre-delay changes. If processor headroom is inadequate, evaluate a separately tested float version before changing the sample rate. The Versio port's choice of 32 kHz is a reference point, not evidence that our current program meets its deadline. Output limiting and gain controls are relevant to Steve's wet/dry-level concerns, but Versio's analog compensation and distortion modes are not a calibrated FunBox gain fix. Do not flash its Versio binary onto FunBox; board controls, routing and integration differ. Keep original Valley Plateau behavior as the reference unless Steve chooses an additional coloration mode.

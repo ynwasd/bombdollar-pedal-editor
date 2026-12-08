@@ -1,0 +1,6 @@
+.DS_Store
+**/build/
+**/DerivedData/
+ios/*.xcodeproj/
+ios/Resources/hothouse-screen.html
+ios/Resources/hothouse-control-guide.pdf

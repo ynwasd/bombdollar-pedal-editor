@@ -1,0 +1,23 @@
+{
+  "repo": "Farmer2K5/daisy-reverb-playground",
+  "commit": "90c84977e4ec6b982105361cb213292990b36439",
+  "license": "README declares MIT; repository has no separate LICENSE file. Preserve declaration and attribution.",
+  "files": {
+    "mix_matrix.h": {
+      "path": "include/DaisyFarm/mix_matrix.h",
+      "sha256": "7b37fe4550b4db4d3a75d614c8a7362b6ca634498ac00e36419ed1471c3ad737"
+    },
+    "grain_shimmer.h": {
+      "path": "include/DaisyFarm/grain_shimmer.h",
+      "sha256": "2be99d98f86b1e48b1e680e81289635109a409dd466f491352f080ea50f3568a"
+    },
+    "delay_buffer_ext.h": {
+      "path": "include/DaisyFarm/delay_buffer_ext.h",
+      "sha256": "b9eb462e0098435542b54e1d6098d57322bb9c78d2ad4a4d9c637b62452cbc38"
+    },
+    "README.md": {
+      "path": "README.md",
+      "sha256": "41b020d8dd1aad09e1b98fc5b61d5eaf8241107dc7120d3793ee3f9f45e92e99"
+    }
+  }
+}

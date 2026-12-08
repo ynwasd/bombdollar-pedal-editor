@@ -1,0 +1,19 @@
+{
+  "repository": "https://github.com/ValleyAudio/ValleyRackFree",
+  "commit": "86f02e431136a7f5c96a872b99b7115b7e133e05",
+  "files": {
+    "LICENSE.md": "576009c12483dcce521fe4bf5e03ee279498559f1448ba03976b4eb4c5122906",
+    "src/Plateau/Dattorro.cpp": "1c90990ff61cac7c02a2792ee60d1b40c2402bc185abaee7172978d4f84969e6",
+    "src/Plateau/Plateau.cpp": "e4191243a5aab9a5105b18b5154b1190e9dcb4926164870da202e05f17c51380",
+    "src/Plateau/Plateau.hpp": "846da40b509d9c36776fbdf69c34b21e5042911466ab64fd32b76ecb75eba559",
+    "src/Plateau/Dattorro.hpp": "c7f737ecafb9ff6a98a9fcb5799a120b7c37dc88558ae1eeb0c9fa6772972e2e",
+    "src/utilities/Utilities.hpp": "02f6737fb319d7a69cd3538ef8d331bd20734b5c4574fa9325fb1f80d1087eae",
+    "src/dsp/modulation/LinearEnvelope.hpp": "2c0012982c19489a644378ce07ab6e63e6d76b79d64da2922ba8d85a55d48c5a",
+    "src/dsp/modulation/LFO.hpp": "46f768ca1416db6c2e9ffa30842df98002aea67b555652395a1122fcc23391bf",
+    "src/dsp/filters/OnePoleFilters.cpp": "014976769ec79b25b27b4883ec82e3fb29784e345ff1f0ac13262b37e3e8e828",
+    "src/dsp/filters/OnePoleFilters.hpp": "878ff73cc49cde240147fd4e82fc1700a01cd140665e8860854d4ca14b24e38c",
+    "src/dsp/delays/InterpDelay.hpp": "9cf4d4afc2c4d8649c82c866074009c1b6075d1e3d1468bda769c8d237912f37",
+    "src/dsp/delays/AllpassFilter.hpp": "9fac7c6b706fd8afffc6a6333cd6b17bf763d050621f3ebf31d553345f5a93d9",
+    "src/dsp/shaping/NonLinear.hpp": "455599e1ac10cf9969df3141a7c9e0b439a10b464cc0356b523a398c8e983682"
+  }
+}

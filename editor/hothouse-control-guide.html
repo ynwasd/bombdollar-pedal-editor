@@ -1,0 +1,683 @@
+<!doctype html>
+<!--
+The MIT License (MIT)
+
+Copyright (c) 2026 Steve Barry / BombDollar
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+-->
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BombDollar Hothouse · Printable controls</title>
+<style>
+@page { size: letter; margin: .55in .62in; }
+* { box-sizing: border-box; }
+body { margin: 0; color: #201e1b; font: 11pt/1.38 system-ui, sans-serif; background: #f1eee7; }
+main { width: min(100%, 8.5in); margin: auto; }
+article { min-width: 0; margin: 1rem auto; padding: .55in .62in; background: #fff; }
+header { display: flex; justify-content: space-between; gap: .5rem; border-bottom: 2px solid; padding-bottom: .13in; font: 700 10pt ui-monospace, monospace; text-transform: uppercase; letter-spacing: .1em; }
+h2 { margin: .24in 0 .02in; font: 900 37pt/.99 system-ui, sans-serif; letter-spacing: -.045em; }
+h3 { margin: 0; border-bottom: 1px solid #474039; padding-bottom: .06in; font-size: 14pt; }
+.category { margin: .05in 0 .18in; color: #463d32; }
+.orientation { margin: 0 0 .23in; }
+.controls { margin-bottom: .18in; break-inside: avoid; }
+.bank { display: grid; gap: .22in; grid-template-columns: 1.4fr 1fr 1fr; }
+h4 { margin: .09in 0 .045in; font-size: 9pt; }
+ol, dl { padding: 0; margin: 0; font-size: 10.5pt; }
+ol {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .06in .16in; font-size: 9.5pt; list-style: none; counter-reset: knob;
+}
+ol li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: .045in; counter-increment: knob; }
+ol li::before {
+  content: counter(knob, decimal-leading-zero);
+  padding-top: .035in; color: #4f473a; font: 7pt ui-monospace, monospace;
+}
+dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: .035in .08in; }
+dt { color: #4f473a; font-size: 9pt; align-self: center; }
+dd { margin: 0; }
+.controls p { margin: .085in 0 0; border-top: 1px solid #ded9cf; padding-top: .055in; font-size: 9pt; }
+.controls p b { margin-right: .04in; }
+.controls p span { margin-inline: .08in; }
+@media screen and (max-width: 640px) {
+  article { margin: .5rem; padding: 1rem; }
+  .bank { grid-template-columns: 1fr 1fr; }
+  .bank > div:first-child { grid-column: 1 / -1; }
+  h2 { font-size: 30pt; }
+}
+@media print {
+  body { background: #fff; }
+  main { width: auto; }
+  article { margin: 0; padding: 0; break-after: page; }
+  article:last-child { break-after: auto; }
+}
+</style>
+<main aria-label="Printable Hothouse controls">
+<article id="slot-1">
+            <header><span>BombDollar</span><span>Hothouse · Slot 01</span></header>
+            <h2>Signal Wreck</h2><p class="category">Lo-fi multi-effect</p>
+            <p class="orientation">The left toggle chooses the page. Knob numbers run left to right across each row.</p>
+            <section class="controls">
+                <h3>Up · Main</h3>
+                <div class="bank"><div><h4>Knobs</h4><ol><li>Destruct</li><li>Filter</li><li>Mix</li><li>Vary</li><li>Mod Depth</li><li>Level</li></ol></div>
+                <div><h4>Middle toggle · Bandwidth</h4><dl><dt>Up</dt><dd>Low</dd><dt>Center</dt><dd>Mid</dd><dt>Down</dt><dd>High</dd></dl></div><div><h4>Right toggle · Bus Route</h4><dl><dt>Up</dt><dd>Series</dd><dt>Center</dt><dd>Parallel</dd><dt>Down</dt><dd>Post-Comp</dd></dl></div></div>
+                <p><b>Left footswitch</b> Bypass (Trails) <span>·</span> <b>Right footswitch</b> Option / Hold</p>
+            </section><section class="controls">
+                <h3>Center · Shape &amp; Engine</h3>
+                <div class="bank"><div><h4>Knobs</h4><ol><li>Engine (12)</li><li>Time / Decay</li><li>Feedback</li><li>Old Gear (13)</li><li>Vinyl / Noise</li><li>Env Sens</li></ol></div>
+                <div><h4>Middle toggle · Dist Family</h4><dl><dt>Up</dt><dd>Tape / Diode</dd><dt>Center</dt><dd>Oct / Fold</dd><dt>Down</dt><dd>Gate / Bit</dd></dl></div><div><h4>Right toggle · Time Engine</h4><dl><dt>Up</dt><dd>Tape / Warp</dd><dt>Center</dt><dd>µVerb</dd><dt>Down</dt><dd>Delay / Flange</dd></dl></div></div>
+                <p><b>Left footswitch</b> Tap Tempo <span>·</span> <b>Right footswitch</b> Hold Freeze / Brake</p>
+            </section><section class="controls">
+                <h3>Down · Mod &amp; Presets</h3>
+                <div class="bank"><div><h4>Knobs</h4><ol><li>Main LFO Rate</li><li>Ladder LFO ±</li><li>Main Shape (11)</li><li>Time LFO Rate</li><li>Time LFO Depth</li><li>Time Shape (6)</li></ol></div>
+                <div><h4>Middle toggle · Clock Subdiv</h4><dl><dt>Up</dt><dd>Quarter</dd><dt>Center</dt><dd>Dotted 8th</dd><dt>Down</dt><dd>Eighth</dd></dl></div><div><h4>Right toggle · Glitch Scale</h4><dl><dt>Up</dt><dd>Oct / 5th</dd><dt>Center</dt><dd>Triad / Scale</dd><dt>Down</dt><dd>Chrom / Pent</dd></dl></div></div>
+                <p><b>Left footswitch</b> Previous Preset <span>·</span> <b>Right footswitch</b> Next Preset</p>
+            </section>
+        </article>
+<article id="slot-2">
+            <header><span>BombDollar</span><span>Hothouse · Slot 02</span></header>
+            <h2>Backscatter</h2><p class="category">Clocked granular delay</p>
+            <p class="orientation">The left toggle chooses the page. Knob numbers run left to right across each row.</p>
+            <section class="controls">
+                <h3>Up · Main</h3>
+                <div class="bank"><div><h4>Knobs</h4><ol><li>Time</li><li>Clock</li><li>Mix</li><li>Loop</li><li>Mod</li><li>Level</li></ol></div>
+                <div><h4>Middle toggle · Direction</h4><dl><dt>Up</dt><dd>Reverse</dd><dt>Center</dt><dd>Shuffle</dd><dt>Down</dt><dd>Forward</dd></dl></div><div><h4>Right toggle · Octave</h4><dl><dt>Up</dt><dd>Down</dd><dt>Center</dt><dd>Normal</dd><dt>Down</dt><dd>Up</dd></dl></div></div>
+                <p><b>Left footswitch</b> Bypass (latch/mom) <span>·</span> <b>Right footswitch</b> Hold (latch/mom)</p>
+            </section><section class="controls">
+                <h3>Center · Shape</h3>
+                <div class="bank"><div><h4>Knobs</h4><ol><li>Hold type</li><li>Tone</li><li>Grit</li><li>Spread</li><li>Grain size</li><li>Mod speed</li></ol></div>
+                <div><h4>Middle toggle · Direction</h4><dl><dt>Up</dt><dd>Reverse</dd><dt>Center</dt><dd>Shuffle</dd><dt>Down</dt><dd>Forward</dd></dl></div><div><h4>Right toggle · Octave</h4><dl><dt>Up</dt><dd>Down</dd><dt>Center</dt><dd>Normal</dd><dt>Down</dt><dd>Up</dd></dl></div></div>
+                <p><b>Left footswitch</b> Bypass (latch/mom) <span>·</span> <b>Right footswitch</b> Hold (latch/mom)</p>
+            </section><section class="controls">
+                <h3>Down · Presets</h3>
+                <div class="bank"><div><h4>Knobs</h4><p>On this page, use the footswitches to step presets.</p></div>
+                <div><h4>Middle toggle · Direction</h4><dl><dt>Up</dt><dd>Reverse</dd><dt>Center</dt><dd>Shuffle</dd><dt>Down</dt><dd>Forward</dd></dl></div><div><h4>Right toggle · Octave</h4><dl><dt>Up</dt><dd>Down</dd><dt>Center</dt><dd>Normal</dd><dt>Down</dt><dd>Up</dd></dl></div></div>
+                <p><b>Left footswitch</b> Previous Preset <span>·</span> <b>Right footswitch</b> Next Preset</p>
+            </section>
+        </article>
+<article id="slot-4">
+            <header><span>BombDollar</span><span>Hothouse · Slot 04</span></header>
+            <h2>Drift Loom</h2><p class="category">Stereo granular sampler</p>
+            <p class="orientation">The left toggle chooses the page. Knob numbers run left to right across each row.</p>
+            <section class="controls">
+                <h3>Up · Main</h3>
+                <div class="bank"><div><h4>Knobs</h4><ol><li>Time</li><li>Density</li><li>Mix</li><li>Size / Delay</li><li>Shape</li><li>Level</li></ol></div>
+                <div><h4>Middle toggle · Quality</h4><dl><dt>Up</dt><dd>Clean 48k</dd><dt>Center</dt><dd>Clouds 32k</dd><dt>Down</dt><dd>Tape 24k</dd></dl></div><div><h4>Right toggle · Seed</h4><dl><dt>Up</dt><dd>Latched</dd><dt>Center</dt><dd>Manual</dd><dt>Down</dt><dd>Latched</dd></dl></div></div>
+                <p><b>Left footswitch</b> Bypass <span>·</span> <b>Right footswitch</b> Freeze / Seed</p>
+            </section><section class="controls">
+                <h3>Center · Shape</h3>
+                <div class="bank"><div><h4>Knobs</h4><ol><li>Feedback</li><li>Reverb</li><li>Time rand</li><li>Size rand</li><li>Pitch rand</li><li>Pitch</li></ol></div>
+                <div><h4>Middle toggle · Quality</h4><dl><dt>Up</dt><dd>Clean 48k</dd><dt>Center</dt><dd>Clouds 32k</dd><dt>Down</dt><dd>Tape 24k</dd></dl></div><div><h4>Right toggle · Seed</h4><dl><dt>Up</dt><dd>Latched</dd><dt>Center</dt><dd>Manual</dd><dt>Down</dt><dd>Latched</dd></dl></div></div>
+                <p><b>Left footswitch</b> Bypass <span>·</span> <b>Right footswitch</b> Freeze / Seed</p>
+            </section><section class="controls">
+                <h3>Down · Presets</h3>
+                <div class="bank"><div><h4>Knobs</h4><p>On this page, use the footswitches to step presets.</p></div>
+                <div><h4>Middle toggle · Quality</h4><dl><dt>Up</dt><dd>Clean 48k</dd><dt>Center</dt><dd>Clouds 32k</dd><dt>Down</dt><dd>Tape 24k</dd></dl></div><div><h4>Right toggle · Seed</h4><dl><dt>Up</dt><dd>Latched</dd><dt>Center</dt><dd>Manual</dd><dt>Down</dt><dd>Latched</dd></dl></div></div>
+                <p><b>Left footswitch</b> Previous Preset <span>·</span> <b>Right footswitch</b> Next Preset</p>
+            </section>
+        </article>
+<article id="slot-5">
+            <header><span>BombDollar</span><span>Hothouse · Slot 05</span></header>
+            <h2>Bloom</h2><p class="category">Worn-tape ambience</p>
+            <p class="orientation">The left toggle chooses the page. Knob numbers run left to right across each row.</p>
+            <section class="controls">
+                <h3>Up · Main</h3>
+                <div class="bank"><div><h4>Knobs</h4><ol><li>Delay</li><li>Feedback</li><li>Mix</li><li>Reverse span</li><li>Fuzz</li><li>Level</li></ol></div>
+                <div><h4>Middle toggle · Direction</h4><dl><dt>Up</dt><dd>Forward</dd><dt>Center</dt><dd>Woven</dd><dt>Down</dt><dd>Reverse</dd></dl></div><div><h4>Right toggle · Smear</h4><dl><dt>Up</dt><dd>Clear</dd><dt>Center</dt><dd>Blur</dd><dt>Down</dt><dd>Dissolve</dd></dl></div></div>
+                <p><b>Left footswitch</b> Bypass / Slam <span>·</span> <b>Right footswitch</b> Freeze / Stutter</p>
+            </section><section class="controls">
+                <h3>Center · Shape</h3>
+                <div class="bank"><div><h4>Knobs</h4><ol><li>Reverse pitch</li><li>Tape depth</li><li>Tape / repeat rate</li><li>Erosion tone</li><li>Room decay</li><li>Room</li></ol></div>
+                <div><h4>Middle toggle · Direction</h4><dl><dt>Up</dt><dd>Forward</dd><dt>Center</dt><dd>Woven</dd><dt>Down</dt><dd>Reverse</dd></dl></div><div><h4>Right toggle · Smear</h4><dl><dt>Up</dt><dd>Clear</dd><dt>Center</dt><dd>Blur</dd><dt>Down</dt><dd>Dissolve</dd></dl></div></div>
+                <p><b>Left footswitch</b> Bypass / Slam <span>·</span> <b>Right footswitch</b> Freeze / Stutter</p>
+            </section><section class="controls">
+                <h3>Down · Presets</h3>
+                <div class="bank"><div><h4>Knobs</h4><p>On this page, use the footswitches to step presets.</p></div>
+                <div><h4>Middle toggle · Direction</h4><dl><dt>Up</dt><dd>Forward</dd><dt>Center</dt><dd>Woven</dd><dt>Down</dt><dd>Reverse</dd></dl></div><div><h4>Right toggle · Smear</h4><dl><dt>Up</dt><dd>Clear</dd><dt>Center</dt><dd>Blur</dd><dt>Down</dt><dd>Dissolve</dd></dl></div></div>
+                <p><b>Left footswitch</b> Previous Preset <span>·</span> <b>Right footswitch</b> Next Preset</p>
+            </section>
+        </article>
+<article id="slot-6">
+            <header><span>BombDollar</span><span>Hothouse · Slot 06</span></header>
+            <h2>Afterimage</h2><p class="category">Modulated fuzz and space</p>
+            <p class="orientation">The left toggle chooses the page. Knob numbers run left to right across each row.</p>
+            <section class="controls">
+                <h3>Up · Main</h3>
+                <div class="bank"><div><h4>Knobs</h4><ol><li>Diff time</li><li>Diff feedback</li><li>Mix</li><li>Character</li><li>Movement</li><li>Level</li></ol></div>
+                <div><h4>Middle toggle · Character</h4><dl><dt>Up</dt><dd>Drive</dd><dt>Center</dt><dd>Fuzz</dd><dt>Down</dt><dd>Swell</dd></dl></div><div><h4>Right toggle · Movement</h4><dl><dt>Up</dt><dd>Vibrato</dd><dt>Center</dt><dd>Phaser</dd><dt>Down</dt><dd>Tremolo</dd></dl></div></div>
+                <p><b>Left footswitch</b> Bypass <span>·</span> <b>Right footswitch</b> Gesture Hold</p>
+            </section><section class="controls">
+                <h3>Center · Shape</h3>
+                <div class="bank"><div><h4>Knobs</h4><ol><li>Move speed</li><li>Diffusion</li><li>Texture</li><li>Drift</li><li>Sweeten</li><li>Tilt EQ</li></ol></div>
+                <div><h4>Middle toggle · Character</h4><dl><dt>Up</dt><dd>Drive</dd><dt>Center</dt><dd>Fuzz</dd><dt>Down</dt><dd>Swell</dd></dl></div><div><h4>Right toggle · Movement</h4><dl><dt>Up</dt><dd>Vibrato</dd><dt>Center</dt><dd>Phaser</dd><dt>Down</dt><dd>Tremolo</dd></dl></div></div>
+                <p><b>Left footswitch</b> Bypass <span>·</span> <b>Right footswitch</b> Gesture Hold</p>
+            </section><section class="controls">
+                <h3>Down · Presets</h3>
+                <div class="bank"><div><h4>Knobs</h4><p>On this page, use the footswitches to step presets.</p></div>
+                <div><h4>Middle toggle · Character</h4><dl><dt>Up</dt><dd>Drive</dd><dt>Center</dt><dd>Fuzz</dd><dt>Down</dt><dd>Swell</dd></dl></div><div><h4>Right toggle · Movement</h4><dl><dt>Up</dt><dd>Vibrato</dd><dt>Center</dt><dd>Phaser</dd><dt>Down</dt><dd>Tremolo</dd></dl></div></div>
+                <p><b>Left footswitch</b> Previous Preset <span>·</span> <b>Right footswitch</b> Next Preset</p>
+            </section>
+        </article>
+<article id="slot-7">
+            <header><span>BombDollar</span><span>Hothouse · Slot 07</span></header>
+            <h2>Prism Wake</h2><p class="category">Patterned pitch delay</p>
+            <p class="orientation">The left toggle chooses the page. Knob numbers run left to right across each row.</p>
+            <section class="controls">
+                <h3>Up · Main</h3>
+                <div class="bank"><div><h4>Knobs</h4><ol><li>Time</li><li>Repeats</li><li>Mix</li><li>Activity</li><li>Space</li><li>Level</li></ol></div>
+                <div><h4>Middle toggle · Family</h4><dl><dt>Up</dt><dd>Micro-Loop</dd><dt>Center</dt><dd>Granule</dd><dt>Down</dt><dd>Glitch</dd></dl></div><div><h4>Right toggle · Style</h4><dl><dt>Up</dt><dd>A · Mosaic / Haze / Blocks</dd><dt>Center</dt><dd>B · Seq / Tunnel / Interrupt</dd><dt>Down</dt><dd>C · Glide / Strum / Arp</dd></dl></div></div>
+                <p><b>Left footswitch</b> Bypass <span>·</span> <b>Right footswitch</b> Hold / Freeze</p>
+            </section><section class="controls">
+                <h3>Center · Shape</h3>
+                <div class="bank"><div><h4>Knobs</h4><ol><li>Mod depth</li><li>Mod rate</li><li>Shimmer</li><li>Space decay</li><li>Spread</li><li>Filter</li></ol></div>
+                <div><h4>Middle toggle · Family</h4><dl><dt>Up</dt><dd>Micro-Loop</dd><dt>Center</dt><dd>Granule</dd><dt>Down</dt><dd>Glitch</dd></dl></div><div><h4>Right toggle · Style</h4><dl><dt>Up</dt><dd>A · Mosaic / Haze / Blocks</dd><dt>Center</dt><dd>B · Seq / Tunnel / Interrupt</dd><dt>Down</dt><dd>C · Glide / Strum / Arp</dd></dl></div></div>
+                <p><b>Left footswitch</b> Bypass <span>·</span> <b>Right footswitch</b> Hold / Freeze</p>
+            </section><section class="controls">
+                <h3>Down · Presets</h3>
+                <div class="bank"><div><h4>Knobs</h4><p>On this page, use the footswitches to step presets.</p></div>
+                <div><h4>Middle toggle · Family</h4><dl><dt>Up</dt><dd>Micro-Loop</dd><dt>Center</dt><dd>Granule</dd><dt>Down</dt><dd>Glitch</dd></dl></div><div><h4>Right toggle · Style</h4><dl><dt>Up</dt><dd>A · Mosaic / Haze / Blocks</dd><dt>Center</dt><dd>B · Seq / Tunnel / Interrupt</dd><dt>Down</dt><dd>C · Glide / Strum / Arp</dd></dl></div></div>
+                <p><b>Left footswitch</b> Previous Preset <span>·</span> <b>Right footswitch</b> Next Preset</p>
+            </section>
+        </article>
+<article id="slot-8">
+            <header><span>BombDollar</span><span>Hothouse · Slot 08</span></header>
+            <h2>Splice Relay</h2><p class="category">Granular tape and buffer</p>
+            <p class="orientation">The left toggle chooses the page. Knob numbers run left to right across each row.</p>
+            <section class="controls">
+                <h3>Up · Main</h3>
+                <div class="bank"><div><h4>Knobs</h4><ol><li>Loop</li><li>FEEB</li><li>Mix</li><li>P1</li><li>P2</li><li>Volume</li></ol></div>
+                <div><h4>Middle toggle · Loop / Algorithms / Infinity</h4><dl><dt>Up</dt><dd>Up · Loop</dd><dt>Center</dt><dd>Center · Algorithms</dd><dt>Down</dt><dd>Down · Infinity</dd></dl></div><div><h4>Right toggle · Infinity</h4><dl><dt>Up</dt><dd>Up · Freeze</dd><dt>Center</dt><dd>Center · Loop knob</dd><dt>Down</dt><dd>Down · Overdub</dd></dl></div></div>
+                <p><b>Left footswitch</b> Bypass <span>·</span> <b>Right footswitch</b> Infinity</p>
+            </section><section class="controls">
+                <h3>Center · Shape</h3>
+                <div class="bank"><div><h4>Knobs</h4><ol><li>Loop</li><li>FEEB</li><li>Mix</li><li>EQ</li><li>Input trim</li><li>Volume</li></ol></div>
+                <div><h4>Middle toggle · Loop / Algorithms / Infinity</h4><dl><dt>Up</dt><dd>Up · Loop</dd><dt>Center</dt><dd>Center · Algorithms</dd><dt>Down</dt><dd>Down · Infinity</dd></dl></div><div><h4>Right toggle · Infinity</h4><dl><dt>Up</dt><dd>Up · Freeze</dd><dt>Center</dt><dd>Center · Loop knob</dd><dt>Down</dt><dd>Down · Overdub</dd></dl></div></div>
+                <p><b>Left footswitch</b> Bypass <span>·</span> <b>Right footswitch</b> Infinity</p>
+            </section><section class="controls">
+                <h3>Down · Browse</h3>
+                <div class="bank"><div><h4>Knobs</h4><p>On this page, use the footswitches to step presets.</p></div>
+                <div><h4>Middle toggle · Loop / Algorithms / Infinity</h4><dl><dt>Up</dt><dd>Up · Loop</dd><dt>Center</dt><dd>Center · Algorithms</dd><dt>Down</dt><dd>Down · Infinity</dd></dl></div><div><h4>Right toggle · Infinity</h4><dl><dt>Up</dt><dd>Up · Freeze</dd><dt>Center</dt><dd>Center · Loop knob</dd><dt>Down</dt><dd>Down · Overdub</dd></dl></div></div>
+                <p><b>Left footswitch</b> Previous Preset <span>·</span> <b>Right footswitch</b> Next Preset</p>
+            </section>
+        </article>
+<article id="slot-9">
+            <header><span>BombDollar</span><span>Hothouse · Slot 09</span></header>
+            <h2>Fault Garden</h2><p class="category">Bit decay and reverb</p>
+            <p class="orientation">The left toggle chooses the page. Knob numbers run left to right across each row.</p>
+            <section class="controls">
+                <h3>Up · Main</h3>
+                <div class="bank"><div><h4>Knobs</h4><ol><li>Delay</li><li>Feedback</li><li>Mix</li><li>Grain span</li><li>Word damage</li><li>Level</li></ol></div>
+                <div><h4>Middle toggle · Direction</h4><dl><dt>Up</dt><dd>Forward</dd><dt>Center</dt><dd>Split L-R</dd><dt>Down</dt><dd>Reverse</dd></dl></div><div><h4>Right toggle · Fault palette</h4><dl><dt>Up</dt><dd>Repeats</dd><dt>Center</dt><dd>Bit slips</dd><dt>Down</dt><dd>All faults</dd></dl></div></div>
+                <p><b>Left footswitch</b> Bypass / Slam <span>·</span> <b>Right footswitch</b> Freeze / Burst</p>
+            </section><section class="controls">
+                <h3>Center · Shape</h3>
+                <div class="bank"><div><h4>Knobs</h4><ol><li>Grain pitch</li><li>Fault rate</li><li>Fault duration</li><li>Tone</li><li>Room decay</li><li>Room</li></ol></div>
+                <div><h4>Middle toggle · Direction</h4><dl><dt>Up</dt><dd>Forward</dd><dt>Center</dt><dd>Split L-R</dd><dt>Down</dt><dd>Reverse</dd></dl></div><div><h4>Right toggle · Fault palette</h4><dl><dt>Up</dt><dd>Repeats</dd><dt>Center</dt><dd>Bit slips</dd><dt>Down</dt><dd>All faults</dd></dl></div></div>
+                <p><b>Left footswitch</b> Bypass / Slam <span>·</span> <b>Right footswitch</b> Freeze / Burst</p>
+            </section><section class="controls">
+                <h3>Down · Presets</h3>
+                <div class="bank"><div><h4>Knobs</h4><p>On this page, use the footswitches to step presets.</p></div>
+                <div><h4>Middle toggle · Direction</h4><dl><dt>Up</dt><dd>Forward</dd><dt>Center</dt><dd>Split L-R</dd><dt>Down</dt><dd>Reverse</dd></dl></div><div><h4>Right toggle · Fault palette</h4><dl><dt>Up</dt><dd>Repeats</dd><dt>Center</dt><dd>Bit slips</dd><dt>Down</dt><dd>All faults</dd></dl></div></div>
+                <p><b>Left footswitch</b> Previous Preset <span>·</span> <b>Right footswitch</b> Next Preset</p>
+            </section>
+        </article>
+<article id="slot-10">
+            <header><span>BombDollar</span><span>Hothouse · Slot 10</span></header>
+            <h2>Fracture Hall</h2><p class="category">Granular reverb</p>
+            <p class="orientation">The left toggle chooses the page. Knob numbers run left to right across each row.</p>
+            <section class="controls">
+                <h3>Up · Main</h3>
+                <div class="bank"><div><h4>Knobs</h4><ol><li>Delay time</li><li>Feedback</li><li>Mix</li><li>Grain size</li><li>Fuzz</li><li>Level</li></ol></div>
+                <div><h4>Middle toggle · Direction</h4><dl><dt>Up</dt><dd>Forward</dd><dt>Center</dt><dd>Scattered rev</dd><dt>Down</dt><dd>Reverse</dd></dl></div><div><h4>Right toggle · Texture</h4><dl><dt>Up</dt><dd>Cloud</dd><dt>Center</dt><dd>Shards</dd><dt>Down</dt><dd>Ratchet</dd></dl></div></div>
+                <p><b>Left footswitch</b> Bypass / Slam <span>·</span> <b>Right footswitch</b> Freeze / Stutter</p>
+            </section><section class="controls">
+                <h3>Center · Shape</h3>
+                <div class="bank"><div><h4>Knobs</h4><ol><li>Pitch</li><li>Disorder</li><li>Repeat length</li><li>Tone</li><li>Reverb decay</li><li>Reverb</li></ol></div>
+                <div><h4>Middle toggle · Direction</h4><dl><dt>Up</dt><dd>Forward</dd><dt>Center</dt><dd>Scattered rev</dd><dt>Down</dt><dd>Reverse</dd></dl></div><div><h4>Right toggle · Texture</h4><dl><dt>Up</dt><dd>Cloud</dd><dt>Center</dt><dd>Shards</dd><dt>Down</dt><dd>Ratchet</dd></dl></div></div>
+                <p><b>Left footswitch</b> Bypass / Slam <span>·</span> <b>Right footswitch</b> Freeze / Stutter</p>
+            </section><section class="controls">
+                <h3>Down · Presets</h3>
+                <div class="bank"><div><h4>Knobs</h4><p>On this page, use the footswitches to step presets.</p></div>
+                <div><h4>Middle toggle · Direction</h4><dl><dt>Up</dt><dd>Forward</dd><dt>Center</dt><dd>Scattered rev</dd><dt>Down</dt><dd>Reverse</dd></dl></div><div><h4>Right toggle · Texture</h4><dl><dt>Up</dt><dd>Cloud</dd><dt>Center</dt><dd>Shards</dd><dt>Down</dt><dd>Ratchet</dd></dl></div></div>
+                <p><b>Left footswitch</b> Previous Preset <span>·</span> <b>Right footswitch</b> Next Preset</p>
+            </section>
+        </article>
+<article id="slot-11">
+            <header><span>BombDollar</span><span>Hothouse · Slot 11</span></header>
+            <h2>Cut Sequence</h2><p class="category">Rhythmic buffer stutter</p>
+            <p class="orientation">The left toggle chooses the page. Knob numbers run left to right across each row.</p>
+            <section class="controls">
+                <h3>Up · Main</h3>
+                <div class="bank"><div><h4>Knobs</h4><ol><li>Buf Size</li><li>Repeats</li><li>Mix</li><li>Speed Ratio</li><li>Cutoff</li><li>Level</li></ol></div>
+                <div><h4>Middle toggle · Filter Type</h4><dl><dt>Up</dt><dd>Lowpass</dd><dt>Center</dt><dd>Bandpass</dd><dt>Down</dt><dd>HP / Notch</dd></dl></div><div><h4>Right toggle · Chain Order</h4><dl><dt>Up</dt><dd>B → F → D</dd><dt>Center</dt><dd>B → D → F</dd><dt>Down</dt><dd>F → B → D</dd></dl></div></div>
+                <p><b>Left footswitch</b> Bypass <span>·</span> <b>Right footswitch</b> Re-Slice / Hold Freeze</p>
+            </section><section class="controls">
+                <h3>Center · Shape</h3>
+                <div class="bank"><div><h4>Knobs</h4><ol><li>Resonance</li><li>Delay Time</li><li>Delay Feed</li><li>Delay Mix</li><li>Size Mod ±</li><li>Speed Mod ±</li></ol></div>
+                <div><h4>Middle toggle · Filter Type</h4><dl><dt>Up</dt><dd>Lowpass</dd><dt>Center</dt><dd>Bandpass</dd><dt>Down</dt><dd>HP / Notch</dd></dl></div><div><h4>Right toggle · Chain Order</h4><dl><dt>Up</dt><dd>B → F → D</dd><dt>Center</dt><dd>B → D → F</dd><dt>Down</dt><dd>F → B → D</dd></dl></div></div>
+                <p><b>Left footswitch</b> Bypass <span>·</span> <b>Right footswitch</b> Re-Slice / Hold Freeze</p>
+            </section><section class="controls">
+                <h3>Down · Mod &amp; Presets</h3>
+                <div class="bank"><div><h4>Knobs</h4><ol><li>LFO 1 Rate</li><li>LFO 2 Rate</li><li>Filter Mod ±</li><li>LFO 3 Rate</li><li>Delay Mod ±</li><li>Rep Mod ±</li></ol></div>
+                <div><h4>Middle toggle · Filter Type</h4><dl><dt>Up</dt><dd>Lowpass</dd><dt>Center</dt><dd>Bandpass</dd><dt>Down</dt><dd>HP / Notch</dd></dl></div><div><h4>Right toggle · Chain Order</h4><dl><dt>Up</dt><dd>B → F → D</dd><dt>Center</dt><dd>B → D → F</dd><dt>Down</dt><dd>F → B → D</dd></dl></div></div>
+                <p><b>Left footswitch</b> Previous Preset <span>·</span> <b>Right footswitch</b> Next Preset</p>
+            </section>
+        </article>
+<article id="slot-12">
+            <header><span>BombDollar</span><span>Hothouse · Slot 12</span></header>
+            <h2>Cold Archive</h2><p class="category">Dual-loop refractor</p>
+            <p class="orientation">The left toggle chooses the page. Knob numbers run left to right across each row.</p>
+            <section class="controls">
+                <h3>Up · Main</h3>
+                <div class="bank"><div><h4>Knobs</h4><ol><li>Loop 1 mode</li><li>Loop 2 mode</li><li>Drift mix</li><li>Loop 1 mix</li><li>Refract</li><li>Level</li></ol></div>
+                <div><h4>Middle toggle · Loop 2 style</h4><dl><dt>Up</dt><dd>Sequence</dd><dt>Center</dt><dd>Chop</dd><dt>Down</dt><dd>Chop</dd></dl></div><div><h4>Right toggle · Loop 2 extra</h4><dl><dt>Up</dt><dd>Normal</dd><dt>Center</dt><dd>Plus</dd><dt>Down</dt><dd>Plus</dd></dl></div></div>
+                <p><b>Left footswitch</b> Loop 1 Rec / Clear <span>·</span> <b>Right footswitch</b> Loop 2 Rec / Clear</p>
+            </section><section class="controls">
+                <h3>Center · Shape</h3>
+                <div class="bank"><div><h4>Knobs</h4><ol><li>Loop 2 mix</li><li>Unused</li><li>Unused</li><li>Unused</li><li>Unused</li><li>Unused</li></ol></div>
+                <div><h4>Middle toggle · Loop 2 style</h4><dl><dt>Up</dt><dd>Sequence</dd><dt>Center</dt><dd>Chop</dd><dt>Down</dt><dd>Chop</dd></dl></div><div><h4>Right toggle · Loop 2 extra</h4><dl><dt>Up</dt><dd>Normal</dd><dt>Center</dt><dd>Plus</dd><dt>Down</dt><dd>Plus</dd></dl></div></div>
+                <p><b>Left footswitch</b> Loop 1 Rec / Clear <span>·</span> <b>Right footswitch</b> Loop 2 Rec / Clear</p>
+            </section><section class="controls">
+                <h3>Down · Presets</h3>
+                <div class="bank"><div><h4>Knobs</h4><p>On this page, use the footswitches to step presets.</p></div>
+                <div><h4>Middle toggle · Loop 2 style</h4><dl><dt>Up</dt><dd>Sequence</dd><dt>Center</dt><dd>Chop</dd><dt>Down</dt><dd>Chop</dd></dl></div><div><h4>Right toggle · Loop 2 extra</h4><dl><dt>Up</dt><dd>Normal</dd><dt>Center</dt><dd>Plus</dd><dt>Down</dt><dd>Plus</dd></dl></div></div>
+                <p><b>Left footswitch</b> Previous Preset <span>·</span> <b>Right footswitch</b> Next Preset</p>
+            </section>
+        </article>
+<article id="slot-13">
+            <header><span>BombDollar</span><span>Hothouse · Slot 13</span></header>
+            <h2>Lanes</h2><p class="category">Pitch harmony</p>
+            <p class="orientation">The left toggle chooses the page. Knob numbers run left to right across each row.</p>
+            <section class="controls">
+                <h3>Up · Main</h3>
+                <div class="bank"><div><h4>Knobs</h4><ol><li>Size</li><li>Sustain</li><li>Mix</li><li>Error</li><li>Interval</li><li>Level</li></ol></div>
+                <div><h4>Middle toggle · Key</h4><dl><dt>Up</dt><dd>Major</dd><dt>Center</dt><dd>Perfect</dd><dt>Down</dt><dd>Minor</dd></dl></div><div><h4>Right toggle · Error type</h4><dl><dt>Up</dt><dd>Timing</dd><dt>Center</dt><dd>Condition</dd><dt>Down</dt><dd>Playback</dd></dl></div></div>
+                <p><b>Left footswitch</b> Glitch / Lock <span>·</span> <b>Right footswitch</b> Freeze / Lock</p>
+            </section><section class="controls">
+                <h3>Center · Shape</h3>
+                <div class="bank"><div><h4>Knobs</h4><ol><li>Sensitivity</li><li>Glitch / Freeze</li><li>Ducking</li><li>Pitch mix</li><li>Unused</li><li>Unused</li></ol></div>
+                <div><h4>Middle toggle · Key</h4><dl><dt>Up</dt><dd>Major</dd><dt>Center</dt><dd>Perfect</dd><dt>Down</dt><dd>Minor</dd></dl></div><div><h4>Right toggle · Error type</h4><dl><dt>Up</dt><dd>Timing</dd><dt>Center</dt><dd>Condition</dd><dt>Down</dt><dd>Playback</dd></dl></div></div>
+                <p><b>Left footswitch</b> Glitch / Lock <span>·</span> <b>Right footswitch</b> Freeze / Lock</p>
+            </section><section class="controls">
+                <h3>Down · Presets</h3>
+                <div class="bank"><div><h4>Knobs</h4><p>On this page, use the footswitches to step presets.</p></div>
+                <div><h4>Middle toggle · Key</h4><dl><dt>Up</dt><dd>Major</dd><dt>Center</dt><dd>Perfect</dd><dt>Down</dt><dd>Minor</dd></dl></div><div><h4>Right toggle · Error type</h4><dl><dt>Up</dt><dd>Timing</dd><dt>Center</dt><dd>Condition</dd><dt>Down</dt><dd>Playback</dd></dl></div></div>
+                <p><b>Left footswitch</b> Previous Preset <span>·</span> <b>Right footswitch</b> Next Preset</p>
+            </section>
+        </article>
+<article id="slot-14">
+            <header><span>BombDollar</span><span>Hothouse · Slot 14</span></header>
+            <h2>Still Current</h2><p class="category">Glitch and freeze</p>
+            <p class="orientation">The left toggle chooses the page. Knob numbers run left to right across each row.</p>
+            <section class="controls">
+                <h3>Up · Main</h3>
+                <div class="bank"><div><h4>Knobs</h4><ol><li>Size</li><li>Sustain</li><li>Mix</li><li>Error</li><li>Octave</li><li>Level</li></ol></div>
+                <div><h4>Middle toggle · Error type</h4><dl><dt>Up</dt><dd>Timing</dd><dt>Center</dt><dd>Condition</dd><dt>Down</dt><dd>Playback</dd></dl></div><div><h4>Right toggle · Fade</h4><dl><dt>Up</dt><dd>Slow</dd><dt>Center</dt><dd>Medium</dd><dt>Down</dt><dd>Fast</dd></dl></div></div>
+                <p><b>Left footswitch</b> Glitch / Lock <span>·</span> <b>Right footswitch</b> Freeze / Lock</p>
+            </section><section class="controls">
+                <h3>Center · Shape</h3>
+                <div class="bank"><div><h4>Knobs</h4><ol><li>Sensitivity</li><li>Glitch / Freeze</li><li>Mix</li><li>Texture</li><li>Ducking</li><li>Level</li></ol></div>
+                <div><h4>Middle toggle · Error type</h4><dl><dt>Up</dt><dd>Timing</dd><dt>Center</dt><dd>Condition</dd><dt>Down</dt><dd>Playback</dd></dl></div><div><h4>Right toggle · Fade</h4><dl><dt>Up</dt><dd>Slow</dd><dt>Center</dt><dd>Medium</dd><dt>Down</dt><dd>Fast</dd></dl></div></div>
+                <p><b>Left footswitch</b> Glitch / Lock <span>·</span> <b>Right footswitch</b> Freeze / Lock</p>
+            </section><section class="controls">
+                <h3>Down · Presets</h3>
+                <div class="bank"><div><h4>Knobs</h4><p>On this page, use the footswitches to step presets.</p></div>
+                <div><h4>Middle toggle · Error type</h4><dl><dt>Up</dt><dd>Timing</dd><dt>Center</dt><dd>Condition</dd><dt>Down</dt><dd>Playback</dd></dl></div><div><h4>Right toggle · Fade</h4><dl><dt>Up</dt><dd>Slow</dd><dt>Center</dt><dd>Medium</dd><dt>Down</dt><dd>Fast</dd></dl></div></div>
+                <p><b>Left footswitch</b> Previous Preset <span>·</span> <b>Right footswitch</b> Next Preset</p>
+            </section>
+        </article>
+<article id="slot-15">
+            <header><span>BombDollar</span><span>Hothouse · Slot 15</span></header>
+            <h2>Arcade Relay</h2><p class="category">Rhythmic bitcrush</p>
+            <p class="orientation">The left toggle chooses the page. Knob numbers run left to right across each row.</p>
+            <section class="controls">
+                <h3>Up · Main</h3>
+                <div class="bank"><div><h4>Knobs</h4><ol><li>Rate</li><li>Bits</li><li>Mix</li><li>Filter</li><li>Stutter</li><li>Level</li></ol></div>
+                <div><h4>Middle toggle · Seq Type</h4><dl><dt>Up</dt><dd>Pitch</dd><dt>Center</dt><dd>Filter</dd><dt>Down</dt><dd>Crush</dd></dl></div><div><h4>Right toggle · Play</h4><dl><dt>Up</dt><dd>Cont</dd><dt>Center</dt><dd>Trig</dd><dt>Down</dt><dd>Rand</dd></dl></div></div>
+                <p><b>Left footswitch</b> Bypass <span>·</span> <b>Right footswitch</b> Tap / Hold Freeze</p>
+            </section><section class="controls">
+                <h3>Center · Shape</h3>
+                <div class="bank"><div><h4>Knobs</h4><ol><li>Pattern</li><li>Seq Depth</li><li>Reso</li><li>Drive</li><li>Tempo</li><li>Seq Rate</li></ol></div>
+                <div><h4>Middle toggle · Seq Type</h4><dl><dt>Up</dt><dd>Pitch</dd><dt>Center</dt><dd>Filter</dd><dt>Down</dt><dd>Crush</dd></dl></div><div><h4>Right toggle · Play</h4><dl><dt>Up</dt><dd>Cont</dd><dt>Center</dt><dd>Trig</dd><dt>Down</dt><dd>Rand</dd></dl></div></div>
+                <p><b>Left footswitch</b> Bypass <span>·</span> <b>Right footswitch</b> Tap / Hold Freeze</p>
+            </section><section class="controls">
+                <h3>Down · Presets</h3>
+                <div class="bank"><div><h4>Knobs</h4><p>On this page, use the footswitches to step presets.</p></div>
+                <div><h4>Middle toggle · Seq Type</h4><dl><dt>Up</dt><dd>Pitch</dd><dt>Center</dt><dd>Filter</dd><dt>Down</dt><dd>Crush</dd></dl></div><div><h4>Right toggle · Play</h4><dl><dt>Up</dt><dd>Cont</dd><dt>Center</dt><dd>Trig</dd><dt>Down</dt><dd>Rand</dd></dl></div></div>
+                <p><b>Left footswitch</b> Previous Preset <span>·</span> <b>Right footswitch</b> Next Preset</p>
+            </section>
+        </article>
+<article id="slot-16">
+            <header><span>BombDollar</span><span>Hothouse · Slot 16</span></header>
+            <h2>Dust Circuit</h2><p class="category">Granular pitch delay</p>
+            <p class="orientation">The left toggle chooses the page. Knob numbers run left to right across each row.</p>
+            <section class="controls">
+                <h3>Up · Main</h3>
+                <div class="bank"><div><h4>Knobs</h4><ol><li>Delay time</li><li>Feedback</li><li>Mix</li><li>Grain size</li><li>Density</li><li>Level</li></ol></div>
+                <div><h4>Middle toggle · Engine</h4><dl><dt>Up</dt><dd>Delay</dd><dt>Center</dt><dd>Pitch delay</dd><dt>Down</dt><dd>Pitch</dd></dl></div><div><h4>Right toggle · Motion</h4><dl><dt>Up</dt><dd>Random</dd><dt>Center</dt><dd>Density</dd><dt>Down</dt><dd>LFO</dd></dl></div></div>
+                <p><b>Left footswitch</b> Bypass / Scatter <span>·</span> <b>Right footswitch</b> Freeze / Stutter</p>
+            </section><section class="controls">
+                <h3>Center · Shape</h3>
+                <div class="bank"><div><h4>Knobs</h4><ol><li>Pitch</li><li>Repeat filter</li><li>Motion rate</li><li>Reverse chance</li><li>Auto-freeze</li><li>Modulation</li></ol></div>
+                <div><h4>Middle toggle · Engine</h4><dl><dt>Up</dt><dd>Delay</dd><dt>Center</dt><dd>Pitch delay</dd><dt>Down</dt><dd>Pitch</dd></dl></div><div><h4>Right toggle · Motion</h4><dl><dt>Up</dt><dd>Random</dd><dt>Center</dt><dd>Density</dd><dt>Down</dt><dd>LFO</dd></dl></div></div>
+                <p><b>Left footswitch</b> Bypass / Scatter <span>·</span> <b>Right footswitch</b> Freeze / Stutter</p>
+            </section><section class="controls">
+                <h3>Down · Presets</h3>
+                <div class="bank"><div><h4>Knobs</h4><p>On this page, use the footswitches to step presets.</p></div>
+                <div><h4>Middle toggle · Engine</h4><dl><dt>Up</dt><dd>Delay</dd><dt>Center</dt><dd>Pitch delay</dd><dt>Down</dt><dd>Pitch</dd></dl></div><div><h4>Right toggle · Motion</h4><dl><dt>Up</dt><dd>Random</dd><dt>Center</dt><dd>Density</dd><dt>Down</dt><dd>LFO</dd></dl></div></div>
+                <p><b>Left footswitch</b> Previous Preset <span>·</span> <b>Right footswitch</b> Next Preset</p>
+            </section>
+        </article>
+<article id="slot-17">
+            <header><span>BombDollar</span><span>Hothouse · Slot 17</span></header>
+            <h2>Phantasmagoria</h2><p class="category">Tape and texture</p>
+            <p class="orientation">The left toggle chooses the page. Knob numbers run left to right across each row.</p>
+            <section class="controls">
+                <h3>Up · Main</h3>
+                <div class="bank"><div><h4>Knobs</h4><ol><li>Delay time</li><li>Feedback</li><li>Mix</li><li>Reverb</li><li>Tape depth</li><li>Level</li></ol></div>
+                <div><h4>Middle toggle · Direction</h4><dl><dt>Up</dt><dd>Forward</dd><dt>Center</dt><dd>Reverse</dd><dt>Down</dt><dd>Reverse</dd></dl></div><div><h4>Right toggle · Smear</h4><dl><dt>Up</dt><dd>Off</dd><dt>Center</dt><dd>On</dd><dt>Down</dt><dd>On</dd></dl></div></div>
+                <p><b>Left footswitch</b> Bypass <span>·</span> <b>Right footswitch</b> Freeze / Accum</p>
+            </section><section class="controls">
+                <h3>Center · Shape</h3>
+                <div class="bank"><div><h4>Knobs</h4><ol><li>LFO speed</li><li>Unused</li><li>Unused</li><li>Unused</li><li>Unused</li><li>Unused</li></ol></div>
+                <div><h4>Middle toggle · Direction</h4><dl><dt>Up</dt><dd>Forward</dd><dt>Center</dt><dd>Reverse</dd><dt>Down</dt><dd>Reverse</dd></dl></div><div><h4>Right toggle · Smear</h4><dl><dt>Up</dt><dd>Off</dd><dt>Center</dt><dd>On</dd><dt>Down</dt><dd>On</dd></dl></div></div>
+                <p><b>Left footswitch</b> Bypass <span>·</span> <b>Right footswitch</b> Freeze / Accum</p>
+            </section><section class="controls">
+                <h3>Down · Presets</h3>
+                <div class="bank"><div><h4>Knobs</h4><p>On this page, use the footswitches to step presets.</p></div>
+                <div><h4>Middle toggle · Direction</h4><dl><dt>Up</dt><dd>Forward</dd><dt>Center</dt><dd>Reverse</dd><dt>Down</dt><dd>Reverse</dd></dl></div><div><h4>Right toggle · Smear</h4><dl><dt>Up</dt><dd>Off</dd><dt>Center</dt><dd>On</dd><dt>Down</dt><dd>On</dd></dl></div></div>
+                <p><b>Left footswitch</b> Previous Preset <span>·</span> <b>Right footswitch</b> Next Preset</p>
+            </section>
+        </article>
+<article id="slot-18">
+            <header><span>BombDollar</span><span>Hothouse · Slot 18</span></header>
+            <h2>Ghost Reel</h2><p class="category">Glitch and memory loops</p>
+            <p class="orientation">The left toggle chooses the page. Knob numbers run left to right across each row.</p>
+            <section class="controls">
+                <h3>Up · Main</h3>
+                <div class="bank"><div><h4>Knobs</h4><ol><li>Delay time</li><li>Feedback</li><li>Loop mix</li><li>Delay filter</li><li>Fragment length</li><li>Level</li></ol></div>
+                <div><h4>Middle toggle · Delay mode</h4><dl><dt>Up</dt><dd>Modulated</dd><dt>Center</dt><dd>Clean</dd><dt>Down</dt><dd>Glitch</dd></dl></div><div><h4>Right toggle · Delay filter</h4><dl><dt>Up</dt><dd>Band-pass</dd><dt>Center</dt><dd>Low-pass</dd><dt>Down</dt><dd>High-pass</dd></dl></div></div>
+                <p><b>Left footswitch</b> Delay on/off <span>·</span> <b>Right footswitch</b> Loop / Freeze</p>
+            </section><section class="controls">
+                <h3>Center · Shape</h3>
+                <div class="bank"><div><h4>Knobs</h4><ol><li>Loop speed</li><li>Density</li><li>Memory pos</li><li>Reverse chance</li><li>Loop reverb</li><li>Chance</li></ol></div>
+                <div><h4>Middle toggle · Delay mode</h4><dl><dt>Up</dt><dd>Modulated</dd><dt>Center</dt><dd>Clean</dd><dt>Down</dt><dd>Glitch</dd></dl></div><div><h4>Right toggle · Delay filter</h4><dl><dt>Up</dt><dd>Band-pass</dd><dt>Center</dt><dd>Low-pass</dd><dt>Down</dt><dd>High-pass</dd></dl></div></div>
+                <p><b>Left footswitch</b> Delay on/off <span>·</span> <b>Right footswitch</b> Loop / Freeze</p>
+            </section><section class="controls">
+                <h3>Down · Presets</h3>
+                <div class="bank"><div><h4>Knobs</h4><p>On this page, use the footswitches to step presets.</p></div>
+                <div><h4>Middle toggle · Delay mode</h4><dl><dt>Up</dt><dd>Modulated</dd><dt>Center</dt><dd>Clean</dd><dt>Down</dt><dd>Glitch</dd></dl></div><div><h4>Right toggle · Delay filter</h4><dl><dt>Up</dt><dd>Band-pass</dd><dt>Center</dt><dd>Low-pass</dd><dt>Down</dt><dd>High-pass</dd></dl></div></div>
+                <p><b>Left footswitch</b> Previous Preset <span>·</span> <b>Right footswitch</b> Next Preset</p>
+            </section>
+        </article>
+<article id="slot-19">
+            <header><span>BombDollar</span><span>Hothouse · Slot 19</span></header>
+            <h2>Longspan</h2><p class="category">Modulated plate reverb</p>
+            <p class="orientation">The left toggle chooses the page. Knob numbers run left to right across each row.</p>
+            <section class="controls">
+                <h3>Up · Main</h3>
+                <div class="bank"><div><h4>Knobs</h4><ol><li>Size</li><li>Decay</li><li>Wet</li><li>Pre-delay</li><li>Diffusion</li><li>Dry</li></ol></div>
+                <div><h4>Middle toggle · Size mode</h4><dl><dt>Up</dt><dd>Normal</dd><dt>Center</dt><dd>Tuned</dd><dt>Down</dt><dd>Tuned</dd></dl></div><div><h4>Right toggle · Input diffuse</h4><dl><dt>Up</dt><dd>On</dd><dt>Center</dt><dd>Off</dd><dt>Down</dt><dd>On</dd></dl></div></div>
+                <p><b>Left footswitch</b> Bypass <span>·</span> <b>Right footswitch</b> Freeze</p>
+            </section><section class="controls">
+                <h3>Center · Shape</h3>
+                <div class="bank"><div><h4>Knobs</h4><ol><li>Input low cut</li><li>Input high cut</li><li>Tank low cut</li><li>Tank high cut</li><li>Mod speed</li><li>Mod depth</li></ol></div>
+                <div><h4>Middle toggle · Size mode</h4><dl><dt>Up</dt><dd>Normal</dd><dt>Center</dt><dd>Tuned</dd><dt>Down</dt><dd>Tuned</dd></dl></div><div><h4>Right toggle · Input diffuse</h4><dl><dt>Up</dt><dd>On</dd><dt>Center</dt><dd>Off</dd><dt>Down</dt><dd>On</dd></dl></div></div>
+                <p><b>Left footswitch</b> Bypass <span>·</span> <b>Right footswitch</b> Freeze</p>
+            </section><section class="controls">
+                <h3>Down · Presets</h3>
+                <div class="bank"><div><h4>Knobs</h4><ol><li>Mod shape</li><li>Tuned size</li><li>Diffuse input</li><li>Input trim</li><li>Soft output</li><li>Freeze amt</li></ol></div>
+                <div><h4>Middle toggle · Size mode</h4><dl><dt>Up</dt><dd>Normal</dd><dt>Center</dt><dd>Tuned</dd><dt>Down</dt><dd>Tuned</dd></dl></div><div><h4>Right toggle · Input diffuse</h4><dl><dt>Up</dt><dd>On</dd><dt>Center</dt><dd>Off</dd><dt>Down</dt><dd>On</dd></dl></div></div>
+                <p><b>Left footswitch</b> Previous Preset <span>·</span> <b>Right footswitch</b> Next Preset</p>
+            </section>
+        </article>
+<article id="slot-20">
+            <header><span>BombDollar</span><span>Hothouse · Slot 20</span></header>
+            <h2>Needle Skip</h2><p class="category">Rhythmic scatter looper</p>
+            <p class="orientation">The left toggle chooses the page. Knob numbers run left to right across each row.</p>
+            <section class="controls">
+                <h3>Up · Main</h3>
+                <div class="bank"><div><h4>Knobs</h4><ol><li>Depth</li><li>Type</li><li>Mix</li><li>Bloom</li><li>Filter</li><li>Tempo</li></ol></div>
+                <div><h4>Middle toggle · Mode</h4><dl><dt>Up</dt><dd>1-Bar Loop</dd><dt>Center</dt><dd>2-Bar Loop</dd><dt>Down</dt><dd>Rolling Buffer</dd></dl></div><div><h4>Right toggle · Right foot</h4><dl><dt>Up</dt><dd>Latching Scatter</dd><dt>Center</dt><dd>Momentary Scatter</dd><dt>Down</dt><dd>Tap Tempo</dd></dl></div></div>
+                <p><b>Left footswitch</b> Rec / Play <span>·</span> <b>Right footswitch</b> Scatter</p>
+            </section><section class="controls">
+                <h3>Center · Shape</h3>
+                <div class="bank"><div><h4>Knobs</h4><ol><li>Depth B</li><li>Type B</li><li>Mix B</li><li>Bloom B</li><li>Filter B</li><li>Tempo B</li></ol></div>
+                <div><h4>Middle toggle · Mode</h4><dl><dt>Up</dt><dd>1-Bar Loop</dd><dt>Center</dt><dd>2-Bar Loop</dd><dt>Down</dt><dd>Rolling Buffer</dd></dl></div><div><h4>Right toggle · Right foot</h4><dl><dt>Up</dt><dd>Latching Scatter</dd><dt>Center</dt><dd>Momentary Scatter</dd><dt>Down</dt><dd>Tap Tempo</dd></dl></div></div>
+                <p><b>Left footswitch</b> Rec / Play <span>·</span> <b>Right footswitch</b> Scatter</p>
+            </section><section class="controls">
+                <h3>Down · Presets</h3>
+                <div class="bank"><div><h4>Knobs</h4><p>On this page, use the footswitches to step presets.</p></div>
+                <div><h4>Middle toggle · Mode</h4><dl><dt>Up</dt><dd>1-Bar Loop</dd><dt>Center</dt><dd>2-Bar Loop</dd><dt>Down</dt><dd>Rolling Buffer</dd></dl></div><div><h4>Right toggle · Right foot</h4><dl><dt>Up</dt><dd>Latching Scatter</dd><dt>Center</dt><dd>Momentary Scatter</dd><dt>Down</dt><dd>Tap Tempo</dd></dl></div></div>
+                <p><b>Left footswitch</b> Previous Preset <span>·</span> <b>Right footswitch</b> Next Preset</p>
+            </section>
+        </article>
+<article id="slot-21">
+            <header><span>BombDollar</span><span>Hothouse · Slot 21</span></header>
+            <h2>Shard</h2><p class="category">Clocked slicing and delay</p>
+            <p class="orientation">The left toggle chooses the page. Knob numbers run left to right across each row.</p>
+            <section class="controls">
+                <h3>Up · One-Shot</h3>
+                <div class="bank"><div><h4>Knobs</h4><ol><li>Slice Length</li><li>Pattern Rate</li><li>Burst Length</li><li>Pitch Curve</li><li>Glitch</li><li>Wet / Dry Mix</li></ol></div>
+                <div><h4>Middle toggle · Pattern</h4><dl><dt>Up</dt><dd>Accel</dd><dt>Center</dt><dd>Groove</dd><dt>Down</dt><dd>Scatter</dd></dl></div><div><h4>Right toggle · Capture</h4><dl><dt>Up</dt><dd>Pre</dd><dt>Center</dt><dd>Live</dd><dt>Down</dt><dd>Lock</dd></dl></div></div>
+                <p><b>Left footswitch</b> Bypass (Trails) <span>·</span> <b>Right footswitch</b> Trigger / Hold Loop</p>
+            </section><section class="controls">
+                <h3>Center · Space &amp; Grit</h3>
+                <div class="bank"><div><h4>Knobs</h4><ol><li>Delay Time</li><li>Feedback</li><li>Halo</li><li>Filter Cutoff</li><li>Res &amp; Grit</li><li>Stereo Spread</li></ol></div>
+                <div><h4>Middle toggle · Filter Type</h4><dl><dt>Up</dt><dd>DJ LP-HP</dd><dt>Center</dt><dd>Bandpass</dd><dt>Down</dt><dd>Comb</dd></dl></div><div><h4>Right toggle · Routing</h4><dl><dt>Up</dt><dd>Post</dd><dt>Center</dt><dd>Loop</dd><dt>Down</dt><dd>Split</dd></dl></div></div>
+                <p><b>Left footswitch</b> Tap Tempo <span>·</span> <b>Right footswitch</b> Freeze (Hold)</p>
+            </section><section class="controls">
+                <h3>Down · Mod &amp; Presets</h3>
+                <div class="bank"><div><h4>Knobs</h4><ol><li>Mod Rate</li><li>Mod-Pitch ±</li><li>Mod-Filter ±</li><li>Mod-Glitch ±</li><li>Input Env ±</li><li>Cross-Mod</li></ol></div>
+                <div><h4>Middle toggle · Mod Source</h4><dl><dt>Up</dt><dd>LFO</dd><dt>Center</dt><dd>Stepped Rand</dd><dt>Down</dt><dd>Burst Env</dd></dl></div><div><h4>Right toggle · Quantize</h4><dl><dt>Up</dt><dd>Free</dd><dt>Center</dt><dd>Oct-5th</dd><dt>Down</dt><dd>Pentatonic</dd></dl></div></div>
+                <p><b>Left footswitch</b> Previous Preset <span>·</span> <b>Right footswitch</b> Next Preset</p>
+            </section>
+        </article>
+<article id="slot-22">
+            <header><span>BombDollar</span><span>Hothouse · Slot 22</span></header>
+            <h2>Shatterbox</h2><p class="category">Glitch slicer</p>
+            <p class="orientation">The left toggle chooses the page. Knob numbers run left to right across each row.</p>
+            <section class="controls">
+                <h3>Up · Main</h3>
+                <div class="bank"><div><h4>Knobs</h4><ol><li>Phrase length</li><li>Feedback</li><li>Mix</li><li>Slice length</li><li>Fuzz</li><li>Level</li></ol></div>
+                <div><h4>Middle toggle · Direction</h4><dl><dt>Up</dt><dd>Forward</dd><dt>Center</dt><dd>Mixed rev</dd><dt>Down</dt><dd>Reverse</dd></dl></div><div><h4>Right toggle · Sequence</h4><dl><dt>Up</dt><dd>Ordered</dd><dt>Center</dt><dd>Shuffle</dd><dt>Down</dt><dd>Ratchet</dd></dl></div></div>
+                <p><b>Left footswitch</b> Bypass / Slam <span>·</span> <b>Right footswitch</b> Freeze / Burst</p>
+            </section><section class="controls">
+                <h3>Center · Shape</h3>
+                <div class="bank"><div><h4>Knobs</h4><ol><li>Pitch</li><li>Shuffle chance</li><li>Ratchet length</li><li>Tone</li><li>Synth voice</li><li>Gated space</li></ol></div>
+                <div><h4>Middle toggle · Direction</h4><dl><dt>Up</dt><dd>Forward</dd><dt>Center</dt><dd>Mixed rev</dd><dt>Down</dt><dd>Reverse</dd></dl></div><div><h4>Right toggle · Sequence</h4><dl><dt>Up</dt><dd>Ordered</dd><dt>Center</dt><dd>Shuffle</dd><dt>Down</dt><dd>Ratchet</dd></dl></div></div>
+                <p><b>Left footswitch</b> Bypass / Slam <span>·</span> <b>Right footswitch</b> Freeze / Burst</p>
+            </section><section class="controls">
+                <h3>Down · Presets</h3>
+                <div class="bank"><div><h4>Knobs</h4><p>On this page, use the footswitches to step presets.</p></div>
+                <div><h4>Middle toggle · Direction</h4><dl><dt>Up</dt><dd>Forward</dd><dt>Center</dt><dd>Mixed rev</dd><dt>Down</dt><dd>Reverse</dd></dl></div><div><h4>Right toggle · Sequence</h4><dl><dt>Up</dt><dd>Ordered</dd><dt>Center</dt><dd>Shuffle</dd><dt>Down</dt><dd>Ratchet</dd></dl></div></div>
+                <p><b>Left footswitch</b> Previous Preset <span>·</span> <b>Right footswitch</b> Next Preset</p>
+            </section>
+        </article>
+<article id="slot-23">
+            <header><span>BombDollar</span><span>Hothouse · Slot 23</span></header>
+            <h2>Storybook</h2><p class="category">Worn tape and ambience</p>
+            <p class="orientation">The left toggle chooses the page. Knob numbers run left to right across each row.</p>
+            <section class="controls">
+                <h3>Up · Main</h3>
+                <div class="bank"><div><h4>Knobs</h4><ol><li>Sample Rate</li><li>VHS Decay</li><li>Mix</li><li>Filter</li><li>Warble</li><li>Level</li></ol></div>
+                <div><h4>Middle toggle · Preamp</h4><dl><dt>Up</dt><dd>Tube</dd><dt>Center</dt><dd>Clean</dd><dt>Down</dt><dd>Vinyl</dd></dl></div><div><h4>Right toggle · Ambience</h4><dl><dt>Up</dt><dd>VHS Verb</dd><dt>Center</dt><dd>Tape Room</dd><dt>Down</dt><dd>VHS Delay</dd></dl></div></div>
+                <p><b>Left footswitch</b> Bypass (Trails) <span>·</span> <b>Right footswitch</b> Hold Mod (Stutter)</p>
+            </section><section class="controls">
+                <h3>Center · Shape</h3>
+                <div class="bank"><div><h4>Knobs</h4><ol><li>Bit Depth</li><li>Resonance</li><li>VHS Mix</li><li>VHS Speed</li><li>Micro-Tune</li><li>Delay Time</li></ol></div>
+                <div><h4>Middle toggle · Pitch</h4><dl><dt>Up</dt><dd>+1 Oct</dd><dt>Center</dt><dd>Lo-Fi</dd><dt>Down</dt><dd>-1 Oct</dd></dl></div><div><h4>Right toggle · Filter Env</h4><dl><dt>Up</dt><dd>+Sweep</dd><dt>Center</dt><dd>Static</dd><dt>Down</dt><dd>-Duck</dd></dl></div></div>
+                <p><b>Left footswitch</b> Tap Tempo <span>·</span> <b>Right footswitch</b> Freeze (Hold)</p>
+            </section><section class="controls">
+                <h3>Down · Tape &amp; Presets</h3>
+                <div class="bank"><div><h4>Knobs</h4><ol><li>Flutter</li><li>Noise</li><li>Dust Level</li><li>Preamp Gain</li><li>Tape Tone</li><li>Stereo Width</li></ol></div>
+                <div><h4>Middle toggle · Dust Amt</h4><dl><dt>Up</dt><dd>Light</dd><dt>Center</dt><dd>Medium</dd><dt>Down</dt><dd>Heavy</dd></dl></div><div><h4>Right toggle · Hold Mode</h4><dl><dt>Up</dt><dd>Stutter</dd><dt>Center</dt><dd>Tape Brake</dd><dt>Down</dt><dd>Drift Brake</dd></dl></div></div>
+                <p><b>Left footswitch</b> Previous Preset <span>·</span> <b>Right footswitch</b> Next Preset</p>
+            </section>
+        </article>
+<article id="slot-24">
+            <header><span>BombDollar</span><span>Hothouse · Slot 24</span></header>
+            <h2>Strings &amp; Space</h2><p class="category">Resonators and reverb</p>
+            <p class="orientation">The left toggle chooses the page. Knob numbers run left to right across each row.</p>
+            <section class="controls">
+                <h3>Up · Main</h3>
+                <div class="bank"><div><h4>Knobs</h4><ol><li>Space</li><li>Dwell</li><li>Mix</li><li>Filter</li><li>Rate</li><li>Depth</li></ol></div>
+                <div><h4>Middle toggle · Mode</h4><dl><dt>Up</dt><dd>X1</dd><dt>Center</dt><dd>Matrix</dd><dt>Down</dt><dd>Nonlinear</dd></dl></div><div><h4>Right toggle · Wave</h4><dl><dt>Up</dt><dd>Sine</dd><dt>Center</dt><dd>Random</dd><dt>Down</dt><dd>Off</dd></dl></div></div>
+                <p><b>Left footswitch</b> On / bypass <span>·</span> <b>Right footswitch</b> Morph / Hold</p>
+            </section><section class="controls">
+                <h3>Center · Shape</h3>
+                <div class="bank"><div><h4>Knobs</h4><ol><li>Space B</li><li>Dwell B</li><li>Mix B</li><li>Filter B</li><li>Rate B</li><li>Depth B</li></ol></div>
+                <div><h4>Middle toggle · Mode</h4><dl><dt>Up</dt><dd>X1</dd><dt>Center</dt><dd>Matrix</dd><dt>Down</dt><dd>Nonlinear</dd></dl></div><div><h4>Right toggle · Wave</h4><dl><dt>Up</dt><dd>Sine</dd><dt>Center</dt><dd>Random</dd><dt>Down</dt><dd>Off</dd></dl></div></div>
+                <p><b>Left footswitch</b> On / bypass <span>·</span> <b>Right footswitch</b> Morph / Hold</p>
+            </section><section class="controls">
+                <h3>Down · Presets</h3>
+                <div class="bank"><div><h4>Knobs</h4><p>On this page, use the footswitches to step presets.</p></div>
+                <div><h4>Middle toggle · Mode</h4><dl><dt>Up</dt><dd>X1</dd><dt>Center</dt><dd>Matrix</dd><dt>Down</dt><dd>Nonlinear</dd></dl></div><div><h4>Right toggle · Wave</h4><dl><dt>Up</dt><dd>Sine</dd><dt>Center</dt><dd>Random</dd><dt>Down</dt><dd>Off</dd></dl></div></div>
+                <p><b>Left footswitch</b> Previous Preset <span>·</span> <b>Right footswitch</b> Next Preset</p>
+            </section>
+        </article>
+<article id="slot-25">
+            <header><span>BombDollar</span><span>Hothouse · Slot 25</span></header>
+            <h2>Soft Recall</h2><p class="category">Phrase capture and reverb</p>
+            <p class="orientation">The left toggle chooses the page. Knob numbers run left to right across each row.</p>
+            <section class="controls">
+                <h3>Up · Main</h3>
+                <div class="bank"><div><h4>Knobs</h4><ol><li>Fragments</li><li>Sustain</li><li>Reverb mix</li><li>Loop mix</li><li>Dream</li><li>Level</li></ol></div>
+                <div><h4>Middle toggle · Dynamics</h4><dl><dt>Up</dt><dd>Light touch</dd><dt>Center</dt><dd>Normal</dd><dt>Down</dt><dd>Hard hits</dd></dl></div><div><h4>Right toggle · Voice pool</h4><dl><dt>Up</dt><dd>Full</dd><dt>Center</dt><dd>Octaves</dd><dt>Down</dt><dd>Fifths</dd></dl></div></div>
+                <p><b>Left footswitch</b> Reverb <span>·</span> <b>Right footswitch</b> Micro-Loop / Hold</p>
+            </section><section class="controls">
+                <h3>Center · Shape</h3>
+                <div class="bank"><div><h4>Knobs</h4><ol><li>Reverb tone</li><li>Stereo width</li><li>Loop low cut</li><li>Predelay regen</li><li>Wobble</li><li>Voices</li></ol></div>
+                <div><h4>Middle toggle · Dynamics</h4><dl><dt>Up</dt><dd>Light touch</dd><dt>Center</dt><dd>Normal</dd><dt>Down</dt><dd>Hard hits</dd></dl></div><div><h4>Right toggle · Voice pool</h4><dl><dt>Up</dt><dd>Full</dd><dt>Center</dt><dd>Octaves</dd><dt>Down</dt><dd>Fifths</dd></dl></div></div>
+                <p><b>Left footswitch</b> Reverb <span>·</span> <b>Right footswitch</b> Micro-Loop / Hold</p>
+            </section><section class="controls">
+                <h3>Down · Presets</h3>
+                <div class="bank"><div><h4>Knobs</h4><p>On this page, use the footswitches to step presets.</p></div>
+                <div><h4>Middle toggle · Dynamics</h4><dl><dt>Up</dt><dd>Light touch</dd><dt>Center</dt><dd>Normal</dd><dt>Down</dt><dd>Hard hits</dd></dl></div><div><h4>Right toggle · Voice pool</h4><dl><dt>Up</dt><dd>Full</dd><dt>Center</dt><dd>Octaves</dd><dt>Down</dt><dd>Fifths</dd></dl></div></div>
+                <p><b>Left footswitch</b> Previous Preset <span>·</span> <b>Right footswitch</b> Next Preset</p>
+            </section>
+        </article>
+<article id="slot-26">
+            <header><span>BombDollar</span><span>Hothouse · Slot 26</span></header>
+            <h2>Air Debris</h2><p class="category">Stereo granular textures</p>
+            <p class="orientation">The left toggle chooses the page. Knob numbers run left to right across each row.</p>
+            <section class="controls">
+                <h3>Up · Main</h3>
+                <div class="bank"><div><h4>Knobs</h4><ol><li>Size</li><li>Density</li><li>Mix</li><li>Position</li><li>Scatter</li><li>Input</li></ol></div>
+                <div><h4>Middle toggle · Mode</h4><dl><dt>Up</dt><dd>1 · Freeze</dd><dt>Center</dt><dd>2 · Follow</dd><dt>Down</dt><dd>3 · Note</dd></dl></div><div><h4>Right toggle · Timing</h4><dl><dt>Up</dt><dd>Straight</dd><dt>Center</dt><dd>Dotted</dd><dt>Down</dt><dd>Tap tempo</dd></dl></div></div>
+                <p><b>Left footswitch</b> Bypass <span>·</span> <b>Right footswitch</b> Freeze / Alt</p>
+            </section><section class="controls">
+                <h3>Center · Shape</h3>
+                <div class="bank"><div><h4>Knobs</h4><ol><li>Length</li><li>Reverb</li><li>Filter</li><li>Drift</li><li>Failure</li><li>Direction</li></ol></div>
+                <div><h4>Middle toggle · Mode</h4><dl><dt>Up</dt><dd>1 · Freeze</dd><dt>Center</dt><dd>2 · Follow</dd><dt>Down</dt><dd>3 · Note</dd></dl></div><div><h4>Right toggle · Timing</h4><dl><dt>Up</dt><dd>Straight</dd><dt>Center</dt><dd>Dotted</dd><dt>Down</dt><dd>Tap tempo</dd></dl></div></div>
+                <p><b>Left footswitch</b> Bypass <span>·</span> <b>Right footswitch</b> Freeze / Alt</p>
+            </section><section class="controls">
+                <h3>Down · Presets</h3>
+                <div class="bank"><div><h4>Knobs</h4><ol><li>Stability</li><li>Shape</li><li>Shift</li><li>Width</li><li>Decay</li><li>Octave</li></ol></div>
+                <div><h4>Middle toggle · Mode</h4><dl><dt>Up</dt><dd>1 · Freeze</dd><dt>Center</dt><dd>2 · Follow</dd><dt>Down</dt><dd>3 · Note</dd></dl></div><div><h4>Right toggle · Timing</h4><dl><dt>Up</dt><dd>Straight</dd><dt>Center</dt><dd>Dotted</dd><dt>Down</dt><dd>Tap tempo</dd></dl></div></div>
+                <p><b>Left footswitch</b> Previous Preset <span>·</span> <b>Right footswitch</b> Next Preset</p>
+            </section>
+        </article>
+<article id="slot-27">
+            <header><span>BombDollar</span><span>Hothouse · Slot 27</span></header>
+            <h2>Rain Relay</h2><p class="category">Stereo multi-tap delay</p>
+            <p class="orientation">The left toggle chooses the page. Knob numbers run left to right across each row.</p>
+            <section class="controls">
+                <h3>Up · Main</h3>
+                <div class="bank"><div><h4>Knobs</h4><ol><li>Time</li><li>Length</li><li>Mix</li><li>Trem</li><li>Clock</li><li>Level</li></ol></div>
+                <div><h4>Middle toggle · Clock</h4><dl><dt>Up</dt><dd>Octaves</dd><dt>Center</dt><dd>Free</dd><dt>Down</dt><dd>Divisions</dd></dl></div><div><h4>Right toggle · Bypass</h4><dl><dt>Up</dt><dd>Cut</dd><dt>Center</dt><dd>Trails</dd><dt>Down</dt><dd>Steady</dd></dl></div></div>
+                <p><b>Left footswitch</b> Bypass <span>·</span> <b>Right footswitch</b> Next program / Swirl</p>
+            </section><section class="controls">
+                <h3>Center · Shape</h3>
+                <div class="bank"><div><h4>Knobs</h4><ol><li>Filter</li><li>Swirl</li><li>Sensitivity</li><li>Motion</li><li>Resonance</li><li>Span</li></ol></div>
+                <div><h4>Middle toggle · Clock</h4><dl><dt>Up</dt><dd>Octaves</dd><dt>Center</dt><dd>Free</dd><dt>Down</dt><dd>Divisions</dd></dl></div><div><h4>Right toggle · Clock extra</h4><dl><dt>Up</dt><dd>Random octaves</dd><dt>Center</dt><dd>Follow</dd><dt>Down</dt><dd>Play motion</dd></dl></div></div>
+                <p><b>Left footswitch</b> Bypass <span>·</span> <b>Right footswitch</b> Record clock</p>
+            </section><section class="controls">
+                <h3>Down · Presets</h3>
+                <div class="bank"><div><h4>Knobs</h4><ol><li>Time</li><li>Length</li><li>Mix</li><li>Trem</li><li>Clock</li><li>Level</li></ol></div>
+                <div><h4>Middle toggle · Clock</h4><dl><dt>Up</dt><dd>Octaves</dd><dt>Center</dt><dd>Free</dd><dt>Down</dt><dd>Divisions</dd></dl></div><div><h4>Right toggle · Input</h4><dl><dt>Up</dt><dd>Stereo</dd><dt>Center</dt><dd>Mono</dd><dt>Down</dt><dd>Left only</dd></dl></div></div>
+                <p><b>Left footswitch</b> Previous Preset <span>·</span> <b>Right footswitch</b> Next Preset</p>
+            </section>
+        </article>
+<article id="slot-28">
+            <header><span>BombDollar</span><span>Hothouse · Slot 28</span></header>
+            <h2>Glass Jaw</h2><p class="category">Pitch-tracking synth</p>
+            <p class="orientation">The left toggle chooses the page. Knob numbers run left to right across each row.</p>
+            <section class="controls">
+                <h3>Up · Sound</h3>
+                <div class="bank"><div><h4>Knobs</h4><ol><li>Wave</li><li>Pitch</li><li>Wet</li><li>Filter</li><li>Resonance</li><li>Glide</li></ol></div>
+                <div><h4>Middle toggle · Tracker</h4><dl><dt>Up</dt><dd>Full range</dd><dt>Center</dt><dd>Guitar fast</dd><dt>Down</dt><dd>Mono bass</dd></dl></div><div><h4>Right toggle · Wave family</h4><dl><dt>Up</dt><dd>Basic</dd><dt>Center</dt><dd>Morph table</dd><dt>Down</dt><dd>Sample</dd></dl></div></div>
+                <p><b>Left footswitch</b> Bypass / Previous <span>·</span> <b>Right footswitch</b> Hold notes / Next</p>
+            </section><section class="controls">
+                <h3>Center · Motion</h3>
+                <div class="bank"><div><h4>Knobs</h4><ol><li>OSC B level</li><li>Detune</li><li>Filter envelope</li><li>LFO speed</li><li>LFO to filter</li><li>Drive</li></ol></div>
+                <div><h4>Middle toggle · Tracker</h4><dl><dt>Up</dt><dd>Full range</dd><dt>Center</dt><dd>Guitar fast</dd><dt>Down</dt><dd>Mono bass</dd></dl></div><div><h4>Right toggle · Wave family</h4><dl><dt>Up</dt><dd>Basic</dd><dt>Center</dt><dd>Morph table</dd><dt>Down</dt><dd>Sample</dd></dl></div></div>
+                <p><b>Left footswitch</b> Bypass / Previous <span>·</span> <b>Right footswitch</b> Hold notes / Next</p>
+            </section><section class="controls">
+                <h3>Down · Presets</h3>
+                <div class="bank"><div><h4>Knobs</h4><ol><li>Dry</li><li>Sensitivity</li><li>Harmonics</li><li>Delay</li><li>Reverb</li><li>Attack</li></ol></div>
+                <div><h4>Middle toggle · Tracker</h4><dl><dt>Up</dt><dd>Full range</dd><dt>Center</dt><dd>Guitar fast</dd><dt>Down</dt><dd>Mono bass</dd></dl></div><div><h4>Right toggle · Wave family</h4><dl><dt>Up</dt><dd>Basic</dd><dt>Center</dt><dd>Morph table</dd><dt>Down</dt><dd>Sample</dd></dl></div></div>
+                <p><b>Left footswitch</b> Previous Preset <span>·</span> <b>Right footswitch</b> Next Preset</p>
+            </section>
+        </article>
+<article id="slot-29">
+            <header><span>BombDollar</span><span>Hothouse · Slot 29</span></header>
+            <h2>Memory Drift</h2><p class="category">Long-memory echo</p>
+            <p class="orientation">The left toggle chooses the page. Knob numbers run left to right across each row.</p>
+            <section class="controls">
+                <h3>Up · Main</h3>
+                <div class="bank"><div><h4>Knobs</h4><ol><li>Size (Delay)</li><li>Repeats</li><li>Mix / Dry Kill</li><li>Modify ±</li><li>Scan (3m)</li><li>Level</li></ol></div>
+                <div><h4>Middle toggle · Mod Bank</h4><dl><dt>Up</dt><dd>Bank A</dd><dt>Center</dt><dd>Off</dd><dt>Down</dt><dd>Bank B</dd></dl></div><div><h4>Right toggle · Modifier</h4><dl><dt>Up</dt><dd>1 · Speed</dd><dt>Center</dt><dd>2 · Stab / Filt</dd><dt>Down</dt><dd>3 · Trim / Drop</dd></dl></div></div>
+                <p><b>Left footswitch</b> Bypass (Trails) <span>·</span> <b>Right footswitch</b> Tap / Hold Loop</p>
+            </section><section class="controls">
+                <h3>Center · Memory</h3>
+                <div class="bank"><div><h4>Knobs</h4><ol><li>Spread Tap</li><li>Memory Depth</li><li>Scan Speed</li><li>Collect Gain</li><li>Tape Tone</li><li>Stereo Width</li></ol></div>
+                <div><h4>Middle toggle · Routing</h4><dl><dt>Up</dt><dd>In</dd><dt>Center</dt><dd>Out</dd><dt>Down</dt><dd>Feed</dd></dl></div><div><h4>Right toggle · Scan / Collect</h4><dl><dt>Up</dt><dd>Auto Scan</dd><dt>Center</dt><dd>Manual Scan</dd><dt>Down</dt><dd>Collect</dd></dl></div></div>
+                <p><b>Left footswitch</b> Collect / Wipe (Hold) <span>·</span> <b>Right footswitch</b> Loop Hold</p>
+            </section><section class="controls">
+                <h3>Down · Mod &amp; Presets</h3>
+                <div class="bank"><div><h4>Knobs</h4><ol><li>Mod Rate</li><li>Mod Depth</li><li>Filter Res</li><li>Grain Fade</li><li>Space Halo</li><li>Wet Duck</li></ol></div>
+                <div><h4>Middle toggle · Memory Reel</h4><dl><dt>Up</dt><dd>Rolling 3m</dd><dt>Center</dt><dd>Hold Reel</dd><dt>Down</dt><dd>Reverse Reel</dd></dl></div><div><h4>Right toggle · Spread Mode</h4><dl><dt>Up</dt><dd>Synced Tap</dd><dt>Center</dt><dd>Free Drift</dd><dt>Down</dt><dd>Ping-Pong</dd></dl></div></div>
+                <p><b>Left footswitch</b> Previous Preset <span>·</span> <b>Right footswitch</b> Next Preset</p>
+            </section>
+        </article>
+<article id="slot-30">
+            <header><span>BombDollar</span><span>Hothouse · Slot 30</span></header>
+            <h2>Bit Fallout</h2><p class="category">Digital distortion and wavefolding</p>
+            <p class="orientation">The left toggle chooses the page. Knob numbers run left to right across each row.</p>
+            <section class="controls">
+                <h3>Up · Main</h3>
+                <div class="bank"><div><h4>Knobs</h4><ol><li>Sample Rate</li><li>Bit Depth</li><li>Mix</li><li>Wave Table</li><li>Preamp Gain</li><li>Level</li></ol></div>
+                <div><h4>Middle toggle · Bit Mode</h4><dl><dt>Up</dt><dd>Bit Depth</dd><dt>Center</dt><dd>Bit Mask</dd><dt>Down</dt><dd>XOR / Fold</dd></dl></div><div><h4>Right toggle · Bit Order</h4><dl><dt>Up</dt><dd>Post-Table</dd><dt>Center</dt><dd>Pre-Table</dd><dt>Down</dt><dd>Pre + Post</dd></dl></div></div>
+                <p><b>Left footswitch</b> Bypass <span>·</span> <b>Right footswitch</b> Chaos (Tap / Hold)</p>
+            </section><section class="controls">
+                <h3>Center · Shape</h3>
+                <div class="bank"><div><h4>Knobs</h4><ol><li>Preamp Tone</li><li>Post Filter</li><li>Resonance</li><li>Table Morph</li><li>Noise Gate</li><li>Stereo Spread</li></ol></div>
+                <div><h4>Middle toggle · Preamp Tone</h4><dl><dt>Up</dt><dd>Tone On</dd><dt>Center</dt><dd>Tone Defeat</dd><dt>Down</dt><dd>Bass Boost</dd></dl></div><div><h4>Right toggle · Mix Source</h4><dl><dt>Up</dt><dd>Dry Mix</dd><dt>Center</dt><dd>Preamp Mix</dd><dt>Down</dt><dd>Clean Sub</dd></dl></div></div>
+                <p><b>Left footswitch</b> Bypass <span>·</span> <b>Right footswitch</b> Table +1 / Chaos</p>
+            </section><section class="controls">
+                <h3>Down · Mod &amp; Presets</h3>
+                <div class="bank"><div><h4>Knobs</h4><ol><li>Mod Rate</li><li>Mod → Rate ±</li><li>Mod → Table ±</li><li>Mod → Bits ±</li><li>Mod → Filter ±</li><li>Env Depth ±</li></ol></div>
+                <div><h4>Middle toggle · Mod Shape</h4><dl><dt>Up</dt><dd>Triangle</dd><dt>Center</dt><dd>Stepped S&amp;H</dd><dt>Down</dt><dd>Counter</dd></dl></div><div><h4>Right toggle · Chaos Target</h4><dl><dt>Up</dt><dd>Table Jump</dd><dt>Center</dt><dd>1-Bit Crush</dd><dt>Down</dt><dd>Meltdown</dd></dl></div></div>
+                <p><b>Left footswitch</b> Previous Preset <span>·</span> <b>Right footswitch</b> Next Preset</p>
+            </section>
+        </article>
+</main>
+</html>
