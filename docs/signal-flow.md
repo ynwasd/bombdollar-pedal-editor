@@ -8,6 +8,18 @@ Read from guitar input to output. A diagram shows clean and processed paths, ble
 
 Each processing block lists the knobs, toggles and footswitches that act on it (marked ⚙), using the editor's own control names. The blend and output boxes name Mix, Level and bypass. A dashed box marked ↺ shows each feedback loop. Every diagram ends with its source files and the public source revision it was checked against.
 
+## Wired diagram view (December 7, 2026)
+
+Choosing the **Signal Flow** tab opens a Signal Flow window over the editor. The drawer keeps the written summary, notes and sources, plus a button that reopens the window.
+
+- **Overview** fits the whole route on one screen at desktop size: guitar in at the left, the clean path along the top into the blend, the processing blocks left to right, and the output at the top right. Each block's second line shows a live value from the editor: a knob as a percentage of its travel (± knobs as −100% to +100%), or a toggle's position. Teal blocks below a stage group the other knobs, toggles and footswitches that act on it.
+- **Wiring** shows every block with its note and every control as its own teal block, wired to the stage it acts on. It scrolls.
+- **Controls** shows only the control-to-block wiring.
+- Gold solid lines are audio, teal dashed lines are control, and dotted lines are feedback. Click a wire or pick it from **Inspect wire** to highlight it and its two blocks. The panel below then shows the record's control text, the current value and the source files the route was traced in.
+- Dust Circuit follows its Engine and feedback-source toggles. Cut Sequence redraws its buffer, filter and delay in the order set by the Main right toggle and the Down page right toggle.
+
+A toggle shows its named position only when the editor's label matches the control named in the diagram. Otherwise it shows the physical position (Pos 1–3), because some editor toggle labels repeat another page's label. The diagram data is unchanged from the accuracy pass below. The window only adds each feedback loop's start and end blocks and the Cut Sequence order table. On a phone the window fills the screen; a wide diagram scrolls sideways at a readable size, and − / Fit / + zoom it.
+
 ## December 7, 2026 accuracy pass
 
 All 29 diagrams were re-traced against the effect engines, the Hothouse controls and `software/HothouseBundle/slots.cpp` at main `1bc1fd1`. The pass added control lines and missing feedback loops, and corrected routes that had drifted from the code. Examples: Shard keeps the filter and Halo reverb inside the feedback only in Loop mode; Bloom has no bit reduction; Lanes applies no texture saturation on Hothouse; Needle Skip's Scatter moves position, not speed; Longspan's Shape right toggle sets soft output. Dust Circuit's Delay mode plays at the original pitch.

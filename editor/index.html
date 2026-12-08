@@ -140,30 +140,71 @@ body{padding:max(8px,env(safe-area-inset-top)) 12px max(22px,env(safe-area-inset
 .drawer-tab{border:0;background:transparent;color:var(--muted);font-size:12px;font-weight:700;padding:11px 4px;cursor:pointer;border-bottom:2px solid transparent;min-width:0;white-space:normal;line-height:1.2;}
 .drawer-tab.active{color:var(--text);border-bottom-color:var(--accent);}
 .drawer-body{padding:12px;}
+/* Signal Flow: drawer notes plus the wired diagram dialog. Diagram colours follow the
+   reference wiring view (gold audio, teal control, mauve feedback); the dialog chrome
+   uses the editor's own accent. */
 .signal-flow{color:var(--text);font-size:.83rem;}
 .signal-flow h2{font-size:1rem;margin:0 0 .4rem;}
 .signal-flow p{line-height:1.45;margin:0 0 .75rem;}
-.signal-flow-map{display:grid;gap:6px;text-align:center;margin:12px 0;}
-.signal-flow-terminal,.signal-flow-stage{padding:8px 6px;border:1px solid var(--border);border-radius:6px;background:var(--surface2);overflow-wrap:break-word;}
-.signal-flow-terminal{font-weight:700;}
-.signal-flow-paths{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.45fr);gap:8px;}
-.signal-flow-paths.one-path{grid-template-columns:minmax(0,1fr);}
-.signal-flow-path{display:flex;flex-direction:column;min-width:0;padding:6px;border:1px solid var(--border);border-radius:6px;}
-.signal-flow-path h3{font-size:.75rem;margin:2px 0 7px;color:var(--muted);}
-.signal-flow-path ol{list-style:none;margin:0;padding:0;display:grid;gap:4px;}
-.signal-flow-path li{display:grid;gap:4px;}
-.signal-flow-arrow{color:var(--accent);line-height:1;}
-.signal-flow-stage small{display:block;margin-top:4px;line-height:1.35;color:var(--muted);}
-.signal-flow-return{margin:6px 0 0;padding:6px;border:1px dashed var(--accent);border-radius:6px;line-height:1.4;}
+.signal-flow-open{width:100%;margin:2px 0 12px;padding:11px 10px;font:inherit;font-weight:700;color:var(--bg);background:var(--accent);border:1px solid var(--accent);border-radius:6px;cursor:pointer;}
+.signal-flow-open:focus-visible{outline:2px solid var(--text);outline-offset:2px;}
 .signal-flow-details{margin:10px 0 0;padding:0;display:grid;gap:8px;}
 .signal-flow-details div{border-top:1px solid var(--border);padding-top:8px;}
 .signal-flow-details dt{font-weight:700;}
 .signal-flow-details dd{margin:3px 0 0;color:var(--muted);line-height:1.45;}
-.signal-flow-ctl{display:block;margin-top:5px;font:500 .64rem/1.35 var(--mono, ui-monospace, monospace);color:var(--accent);}
-.signal-flow-terminal .signal-flow-ctl{font-weight:500;}
-.signal-flow-legend{display:flex;flex-wrap:wrap;gap:4px 12px;margin:0 0 .5rem;font:500 .64rem/1.3 var(--mono, ui-monospace, monospace);color:var(--muted);}
-.signal-flow-legend b{color:var(--accent);font-weight:600;}
 .signal-flow-sources{margin:10px 0 0;color:var(--muted);font:400 .62rem/1.45 var(--mono, ui-monospace, monospace);overflow-wrap:anywhere;}
+html.sf-locked,html.sf-locked body{overflow:hidden;}
+.sf-dialog{position:fixed;inset:0;z-index:70;display:flex;align-items:center;justify-content:center;padding:14px;background:rgba(0,0,0,.72);}
+.sf-dialog[hidden]{display:none;}
+.sf-card{display:flex;flex-direction:column;gap:10px;width:min(1320px,100%);height:min(900px,100%);box-sizing:border-box;padding:16px 18px;background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:10px;box-shadow:0 24px 70px rgba(0,0,0,.6);}
+.sf-head,.sf-bar,.sf-foot,.sf-tabs,.sf-tools,.sf-zoom{display:flex;align-items:center;gap:8px;}
+.sf-head,.sf-bar,.sf-foot{justify-content:space-between;}
+.sf-bar,.sf-foot{flex-wrap:wrap;}
+.sf-head h2{margin:0;font-size:1.3rem;font-weight:650;line-height:1.2;}
+.sf-sub{padding-left:10px;font-size:.82rem;font-weight:400;color:var(--accent);}
+.sf-card button,.sf-card select{font:inherit;font-size:.78rem;color:var(--accent);background:var(--bg);border:1px solid color-mix(in srgb,var(--accent) 55%,transparent);border-radius:5px;padding:7px 12px;cursor:pointer;min-height:34px;}
+.sf-card select{max-width:min(330px,62vw);min-width:0;padding:6px 8px;}
+.sf-zoom button{padding:7px 10px;min-width:36px;}
+.sf-tabs button[aria-pressed="true"]{color:var(--bg);background:var(--accent);border-color:var(--accent);}
+.sf-card button:focus-visible,.sf-card select:focus-visible,.sf-view:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+.sf-view{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;background:#101212;border:1px solid #363a39;border-radius:7px;}
+.sf-view svg{display:block;margin:0 auto;}
+.sf-view.sf-fits{display:flex;align-items:center;justify-content:center;}
+.sf-view.overview.sf-fits svg{margin:auto;}
+.sf-empty{margin:24px;color:#bbc3bf;}
+.sf-view .flow-node rect{fill:#1b1e1e;stroke:#666e6b;stroke-width:1.2;}
+.sf-view .flow-node text{font:600 13px -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;fill:#eeeeee;}
+.sf-view .flow-node .sub{font-size:11px;font-weight:400;fill:#bbc3bf;}
+.sf-view .flow-node.control rect{fill:#102122;stroke:#508684;}
+.sf-view .flow-node.control .sub{fill:#9fcdc6;}
+.sf-view .flow-wire{fill:none;stroke:#d1b583;stroke-width:1.8;stroke-linejoin:round;cursor:pointer;}
+.sf-view .flow-wire.control{stroke:#81beb7;stroke-dasharray:5 3;}
+.sf-view .flow-wire.return{stroke:#c79ebc;stroke-dasharray:2 3;stroke-linecap:round;}
+.sf-view .flow-wire-hit{fill:none;stroke:transparent;stroke-width:11;pointer-events:stroke;cursor:pointer;}
+.sf-view .sf-arrow-audio{fill:#d1b583;}.sf-view .sf-arrow-control{fill:#81beb7;}.sf-view .sf-arrow-return{fill:#c79ebc;}
+.sf-view .flow-wire.selected{stroke-width:3.5;}
+.sf-view svg.tracing .flow-wire:not(.selected){opacity:.16;}
+.sf-view svg.tracing .flow-node:not(.endpoint){opacity:.4;}
+.sf-view .flow-node.endpoint rect{stroke:#f5e5bc;stroke-width:2.5;}
+.sf-proof{margin:0;max-height:96px;overflow:auto;user-select:text;color:#cad7d5;font:.72rem/1.45 var(--mono, ui-monospace, monospace);white-space:pre-wrap;}
+.sf-proof:empty{display:none;}
+.sf-foot{font-size:.72rem;}
+.sf-chip{padding:5px 10px;color:var(--accent);border:1px solid color-mix(in srgb,var(--accent) 45%,transparent);border-radius:5px;}
+.sf-key{display:flex;align-items:center;gap:7px;color:var(--muted);}
+.sf-key i{display:inline-block;width:22px;border-top:2px solid #d1b583;}
+.sf-key i.control{border-top:2px dashed #81beb7;}
+.sf-key i.return{border-top:2px dotted #c79ebc;}
+@media (max-width:640px){
+  .sf-dialog{padding:0;}
+  .sf-card{width:100%;height:100%;height:100dvh;border-radius:0;padding:12px 10px calc(10px + env(safe-area-inset-bottom));padding-top:calc(12px + env(safe-area-inset-top));gap:8px;}
+  .sf-head h2{font-size:1.1rem;}
+  .sf-sub{display:block;padding-left:0;margin-top:2px;}
+  .sf-tools{width:100%;}
+  .sf-card select{flex:1 1 0;min-width:0;width:0;max-width:none;}
+  .sf-tools{flex-wrap:nowrap;}
+  .sf-bar{gap:6px;}
+  .sf-foot{justify-content:center;}
+}
 .fav-heart{appearance:none;border:0;background:transparent;color:var(--muted);font-size:16px;line-height:1;padding:2px 5px;border-radius:6px;cursor:pointer;flex-shrink:0;transition:transform .12s,color .12s;}
 .fav-heart:hover{color:#fb7185;transform:scale(1.15);}
 .fav-heart.on{color:#fb7185;}
@@ -883,7 +924,13 @@ body { background: radial-gradient(ellipse at 46% -2%, #302a20, #15130f 44rem); 
       "Master EQ"
      ]
     ],
-    "returnPath": "Time engine repeats -> Feedback -> back into the time engine"
+    "returnPath": "Time engine repeats -> Feedback -> back into the time engine",
+    "loops": [
+     [
+      4,
+      4
+     ]
+    ]
    }
   ],
   "merge": "Blend clean guitar and effect",
@@ -947,7 +994,13 @@ body { background: radial-gradient(ellipse at 46% -2%, #302a20, #15130f 44rem); 
       "Controls: Tone (Shape)"
      ]
     ],
-    "returnPath": "Loop clockwise: stored audio repeats in memory. Loop counter-clockwise: slice playback -> back into memory"
+    "returnPath": "Loop clockwise: stored audio repeats in memory. Loop counter-clockwise: slice playback -> back into memory",
+    "loops": [
+     [
+      2,
+      1
+     ]
+    ]
    }
   ],
   "merge": "Mix clean guitar and effect",
@@ -1003,7 +1056,13 @@ body { background: radial-gradient(ellipse at 46% -2%, #302a20, #15130f 44rem); 
       "Controls: Time, Density, Size / Delay, Shape (Main) · Pitch, Time rand, Size rand, Pitch rand (Shape) · Right toggle: Seed · Right foot hold: seed grains"
      ]
     ],
-    "returnPath": "Grain output -> DC filter and low-pass -> Feedback -> back into the memory input"
+    "returnPath": "Grain output -> DC filter and low-pass -> Feedback -> back into the memory input",
+    "loops": [
+     [
+      2,
+      0
+     ]
+    ]
    }
   ],
   "merge": "Blend dry guitar and grains",
@@ -1073,7 +1132,13 @@ body { background: radial-gradient(ellipse at 46% -2%, #302a20, #15130f 44rem); 
       "Controls: Room decay, Room (Shape)"
      ]
     ],
-    "returnPath": "Darkened echo -> Feedback -> back into delay memory"
+    "returnPath": "Darkened echo -> Feedback -> back into delay memory",
+    "loops": [
+     [
+      2,
+      0
+     ]
+    ]
    }
   ],
   "merge": "Mix clean guitar and effect",
@@ -1144,7 +1209,13 @@ body { background: radial-gradient(ellipse at 46% -2%, #302a20, #15130f 44rem); 
       "Controls: Tilt EQ (Shape)"
      ]
     ],
-    "returnPath": "Delay repeats cross left/right -> Diff feedback -> back into delay (Cascade and Reverse); Space recirculates inside its reverb"
+    "returnPath": "Delay repeats cross left/right -> Diff feedback -> back into delay (Cascade and Reverse); Space recirculates inside its reverb",
+    "loops": [
+     [
+      3,
+      3
+     ]
+    ]
    }
   ],
   "merge": "Blend clean guitar and effect",
@@ -1204,7 +1275,13 @@ body { background: radial-gradient(ellipse at 46% -2%, #302a20, #15130f 44rem); 
       "Controls: Space (Main) · Space decay, Filter (Shape)"
      ]
     ],
-    "returnPath": "Filtered fragments -> Repeats -> back into memory"
+    "returnPath": "Filtered fragments -> Repeats -> back into memory",
+    "loops": [
+     [
+      2,
+      0
+     ]
+    ]
    }
   ],
   "merge": "Mix clean guitar and effect",
@@ -1264,7 +1341,13 @@ body { background: radial-gradient(ellipse at 46% -2%, #302a20, #15130f 44rem); 
       "Controls: Loop · EQ (Shape)"
      ]
     ],
-    "returnPath": "Gated and EQ'd playback -> FEEB -> rolling memory"
+    "returnPath": "Gated and EQ'd playback -> FEEB -> rolling memory",
+    "loops": [
+     [
+      3,
+      1
+     ]
+    ]
    }
   ],
   "merge": "Blend clean guitar and effect",
@@ -1329,7 +1412,13 @@ body { background: radial-gradient(ellipse at 46% -2%, #302a20, #15130f 44rem); 
       "Controls: Room decay, Room (Shape) · Shape Mid toggle: room path"
      ]
     ],
-    "returnPath": "Toned fragments + part of the room -> DC filter -> Feedback -> back into delay memory"
+    "returnPath": "Toned fragments + part of the room -> DC filter -> Feedback -> back into delay memory",
+    "loops": [
+     [
+      3,
+      0
+     ]
+    ]
    }
   ],
   "merge": "Blend clean guitar and effect",
@@ -1394,7 +1483,13 @@ body { background: radial-gradient(ellipse at 46% -2%, #302a20, #15130f 44rem); 
       "Controls: Reverb decay, Reverb (Shape)"
      ]
     ],
-    "returnPath": "Effect output (hall included) -> Feedback -> back into fragment and delay memory"
+    "returnPath": "Effect output (hall included) -> Feedback -> back into fragment and delay memory",
+    "loops": [
+     [
+      3,
+      0
+     ]
+    ]
    }
   ],
   "merge": "Mix clean guitar and effect",
@@ -1455,7 +1550,13 @@ body { background: radial-gradient(ellipse at 46% -2%, #302a20, #15130f 44rem); 
       "Controls: Level (Main)"
      ]
     ],
-    "returnPath": "Delay out -> Delay Feed -> back into delay"
+    "returnPath": "Delay out -> Delay Feed -> back into delay",
+    "loops": [
+     [
+      2,
+      2
+     ]
+    ]
    }
   ],
   "merge": "Blend clean guitar and effect",
@@ -1481,7 +1582,47 @@ body { background: radial-gradient(ellipse at 46% -2%, #302a20, #15130f 44rem); 
    "software/HothouseCutSequence/controls.h",
    "software/HothouseCutSequence/engine.h"
   ],
-  "revision": "checked against public source at main 1bc1fd1 (2026-12-07)"
+  "revision": "checked against public source at main 1bc1fd1 (2026-12-07)",
+  "dynamic": {
+   "path": 1,
+   "orderSwitch": 1,
+   "bankSwitch": 5,
+   "bankPosition": 1,
+   "orders": [
+    [
+     0,
+     1,
+     2
+    ],
+    [
+     0,
+     2,
+     1
+    ],
+    [
+     1,
+     0,
+     2
+    ]
+   ],
+   "bankOrders": [
+    [
+     1,
+     2,
+     0
+    ],
+    [
+     2,
+     1,
+     0
+    ],
+    [
+     2,
+     0,
+     1
+    ]
+   ]
+  }
  },
  "HothouseColdArchive": {
   "summary": "The left input feeds a stereo Drift reverb and two independent loopers that wear down over time.",
@@ -1776,7 +1917,13 @@ body { background: radial-gradient(ellipse at 46% -2%, #302a20, #15130f 44rem); 
       "Keeps the effect from jumping in volume."
      ]
     ],
-    "returnPath": "Delayed read or blended slices -> repeat filter -> feedback -> back to memory"
+    "returnPath": "Delayed read or blended slices -> repeat filter -> feedback -> back to memory",
+    "loops": [
+     [
+      1,
+      0
+     ]
+    ]
    }
   ],
   "merge": "Mix clean guitar and effect",
@@ -1819,7 +1966,22 @@ body { background: radial-gradient(ellipse at 46% -2%, #302a20, #15130f 44rem); 
     "Blended slices",
     "Blended slices"
    ],
-   "returnPathTemplate": "{source} -> repeat filter -> feedback -> back to memory"
+   "returnPathTemplate": "{source} -> repeat filter -> feedback -> back to memory",
+   "modeStage": 1,
+   "loopBySwitch": [
+    [
+     1,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ]
+   ]
   },
   "sources": [
    "software/HothouseBundle/slots.cpp",
@@ -1859,7 +2021,13 @@ body { background: radial-gradient(ellipse at 46% -2%, #302a20, #15130f 44rem); 
       "Controls: Reverb (Main)"
      ]
     ],
-    "returnPath": "Delay read -> Smear and Erosion -> tone filter -> Feedback -> back into delay"
+    "returnPath": "Delay read -> Smear and Erosion -> tone filter -> Feedback -> back into delay",
+    "loops": [
+     [
+      1,
+      0
+     ]
+    ]
    },
    {
     "label": "Freeze path",
@@ -1926,7 +2094,13 @@ body { background: radial-gradient(ellipse at 46% -2%, #302a20, #15130f 44rem); 
       "Controls: Delay time, Delay filter (Main) · Mid toggle (Main): Delay mode · Right toggle (Main): Delay filter"
      ]
     ],
-    "returnPath": "Filtered echo -> Feedback -> echo memory"
+    "returnPath": "Filtered echo -> Feedback -> echo memory",
+    "loops": [
+     [
+      4,
+      4
+     ]
+    ]
    }
   ],
   "merge": "Sum guitar and loop with the enabled echo",
@@ -1986,7 +2160,13 @@ body { background: radial-gradient(ellipse at 46% -2%, #302a20, #15130f 44rem); 
       "Controls: Size, Decay, Diffusion (Main) · Tank low cut, Tank high cut, Mod speed, Mod depth (Shape) · Mod shape, Tuned size, Freeze amt (Presets page) · Mid toggle: Size mode · Right foot: Freeze"
      ]
     ],
-    "returnPath": "Tank delays -> damping and decay -> opposite tank lane"
+    "returnPath": "Tank delays -> damping and decay -> opposite tank lane",
+    "loops": [
+     [
+      3,
+      3
+     ]
+    ]
    }
   ],
   "merge": "Blend clean guitar and reverb",
@@ -2056,7 +2236,13 @@ body { background: radial-gradient(ellipse at 46% -2%, #302a20, #15130f 44rem); 
       "Controls: Bloom (Main)"
      ]
     ],
-    "returnPath": "Bloom echo -> tape loss and squash -> back into Bloom echo (amount rises with Bloom)"
+    "returnPath": "Bloom echo -> tape loss and squash -> back into Bloom echo (amount rises with Bloom)",
+    "loops": [
+     [
+      4,
+      4
+     ]
+    ]
    }
   ],
   "merge": "Mix clean guitar and effect",
@@ -2116,7 +2302,13 @@ body { background: radial-gradient(ellipse at 46% -2%, #302a20, #15130f 44rem); 
       "Controls: Input Env ± (Down)"
      ]
     ],
-    "returnPath": "Delay taps (crossed left/right by Stereo Spread) -> Feedback -> back into delay memory; on Loop they pass through Filter and Grit and Halo first"
+    "returnPath": "Delay taps (crossed left/right by Stereo Spread) -> Feedback -> back into delay memory; on Loop they pass through Filter and Grit and Halo first",
+    "loops": [
+     [
+      2,
+      2
+     ]
+    ]
    }
   ],
   "merge": "Blend clean guitar and effect",
@@ -2181,7 +2373,13 @@ body { background: radial-gradient(ellipse at 46% -2%, #302a20, #15130f 44rem); 
       "Controls: Tone, Gated space (Shape) · Shape right toggle: Extras (bit-crush)"
      ]
     ],
-    "returnPath": "Echo out -> Feedback -> back into echo memory"
+    "returnPath": "Echo out -> Feedback -> back into echo memory",
+    "loops": [
+     [
+      3,
+      3
+     ]
+    ]
    }
   ],
   "merge": "Mix clean guitar and effect",
@@ -2246,7 +2444,13 @@ body { background: radial-gradient(ellipse at 46% -2%, #302a20, #15130f 44rem); 
       "Controls: Filter (Main) · Resonance (Shape) · Noise, Stereo Width (Tape & Presets) · Right toggle (Shape): Filter Env"
      ]
     ],
-    "returnPath": "VHS Delay mode: echo -> VHS Decay -> back into the echo (Freeze holds it)"
+    "returnPath": "VHS Delay mode: echo -> VHS Decay -> back into the echo (Freeze holds it)",
+    "loops": [
+     [
+      2,
+      2
+     ]
+    ]
    }
   ],
   "merge": "Blend clean guitar and effect",
@@ -2305,7 +2509,13 @@ body { background: radial-gradient(ellipse at 46% -2%, #302a20, #15130f 44rem); 
       "Controls: Filter (Main)"
      ]
     ],
-    "returnPath": "Network taps -> damping (Filter) -> Dwell -> back into the delay network"
+    "returnPath": "Network taps -> damping (Filter) -> Dwell -> back into the delay network",
+    "loops": [
+     [
+      1,
+      1
+     ]
+    ]
    }
   ],
   "merge": "Blend clean guitar and effect",
@@ -2374,7 +2584,17 @@ body { background: radial-gradient(ellipse at 46% -2%, #302a20, #15130f 44rem); 
       "Controls: Dream (Main) · Reverb tone, Predelay regen (Shape) · Left foot: Reverb"
      ]
     ],
-    "returnPath": "Sustain and pre-delay each cross-feed left and right"
+    "returnPath": "Sustain and pre-delay each cross-feed left and right",
+    "loops": [
+     [
+      2,
+      2
+     ],
+     [
+      4,
+      4
+     ]
+    ]
    }
   ],
   "merge": "Mix clean guitar, loops and room",
@@ -2497,7 +2717,13 @@ body { background: radial-gradient(ellipse at 46% -2%, #302a20, #15130f 44rem); 
       "Controls: Trem (Main) · Filter (Shape)"
      ]
     ],
-    "returnPath": "Delay taps -> Length -> back onto the delay (some programs cross sides)"
+    "returnPath": "Delay taps -> Length -> back onto the delay (some programs cross sides)",
+    "loops": [
+     [
+      1,
+      0
+     ]
+    ]
    }
   ],
   "merge": "Mix clean guitar and effect",
@@ -2624,7 +2850,17 @@ body { background: radial-gradient(ellipse at 46% -2%, #302a20, #15130f 44rem); 
       "Controls: Wet Duck (Mod)"
      ]
     ],
-    "returnPath": "Primary delay -> Repeats -> back into the delay (crossed left/right in Ping-Pong); in Feed routing the shaped echoes -> Repeats -> back into the delay and the reel"
+    "returnPath": "Primary delay -> Repeats -> back into the delay (crossed left/right in Ping-Pong); in Feed routing the shaped echoes -> Repeats -> back into the delay and the reel",
+    "loops": [
+     [
+      1,
+      0
+     ],
+     [
+      2,
+      0
+     ]
+    ]
    }
   ],
   "merge": "Blend clean guitar and effect (Mix at full removes the dry guitar)",
@@ -2722,97 +2958,724 @@ const EFFECTS = [{"slot":0,"name":"Signal Wreck","folder":"HothouseSignalWreck",
 const PUBLIC_EFFECTS = EFFECTS.filter(Boolean);
 // The public slot and label can change. Keep diagrams keyed by the engine folder.
 const SIGNAL_FLOW_CATALOG = JSON.parse(document.getElementById('signal-flow-catalog').textContent);
-const SIGNAL_FLOWS = {
-  // Dust Circuit follows its mode and feedback-source toggles live.
-  HothouseDustCircuit: switches => {
-    const base = SIGNAL_FLOW_CATALOG.HothouseDustCircuit;
-    const dyn = base.dynamic;
-    const [mode, read] = dyn.modes[switches[dyn.modeSwitch]] ?? dyn.modes[0];
-    const source = dyn.feedbackSourceBySwitch[switches[dyn.feedbackSwitch]] ?? dyn.feedbackSourceBySwitch[0];
-    const paths = base.paths.map(path => {
-      if (!path.returnPath) return path;
-      const stages = path.stages.map(stage => stage[0] === 'Read short slices' ? [stage[0], read, stage[2]] : stage);
-      return { ...path, stages, returnPath: dyn.returnPathTemplate.replace('{source}', source) };
-    });
-    return { ...base, summary: `${mode} mode. ${base.summary}`, paths };
-  }
-};
+// Signal Flow: a wired graph of each effect's audio route, controls and feedback loops.
+// This renderer holds no effect data. SIGNAL_FLOW_CATALOG supplies one record per engine
+// folder: input, paths of stages ([name, note, "Controls: …"]), merge, output, the
+// feedback loops of each path (path.loops = [[fromStage, toStage], …]) and, for effects
+// whose route follows a toggle, a `dynamic` table. Live values come from the editor's
+// own state (knob values 0–127, toggle positions) and its knob and toggle labels.
 
-function renderSignalFlow(body, effect) {
-  if (state.connected && excludedSlotActive) {
-    const message = document.createElement('p');
-    message.className = 'signal-flow';
-    message.textContent = 'The active pedal effect is unavailable in this editor.';
-    body.appendChild(message);
+const SF_NS = 'http://www.w3.org/2000/svg';
+const SF_FONT = '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+const SF_TITLE_FONT = `600 13px ${SF_FONT}`;
+const SF_SUB_FONT = `400 11px ${SF_FONT}`;
+const SF_VIEWS = ['Overview', 'Wiring', 'Controls'];
+let sfMeasureCtx = null;
+
+function sfTextWidth(text, font) {
+  if (!sfMeasureCtx) sfMeasureCtx = document.createElement('canvas').getContext('2d');
+  sfMeasureCtx.font = font;
+  return sfMeasureCtx.measureText(text).width;
+}
+
+function sfWrap(text, font, maxWidth) {
+  const lines = [];
+  for (const word of String(text || '').split(/\s+/).filter(Boolean)) {
+    const last = lines[lines.length - 1];
+    if (last !== undefined && sfTextWidth(`${last} ${word}`, font) <= maxWidth) lines[lines.length - 1] = `${last} ${word}`;
+    else lines.push(word);
+  }
+  return lines;
+}
+
+// ——— Controls text → items with live values ———
+function sfNorm(text) {
+  return String(text || '').toLowerCase().replace(/\(\d+\)/g, '').replace(/±/g, '').replace(/[^a-z0-9&/]+/g, ' ').trim();
+}
+function sfSameName(a, b) {
+  const x = sfNorm(a), y = sfNorm(b);
+  return !!x && !!y && (x === y || (x.length > 3 && y.length > 3 && (x.includes(y) || y.includes(x))));
+}
+function sfPageShort(effect, page) {
+  const label = effect.pages?.[page] || ['Up · Main', 'Center · Shape', 'Down · Presets'][page] || '';
+  return label.split('·').pop().trim();
+}
+function sfPageIndex(effect, token) {
+  const t = String(token || '').toLowerCase().replace(/\bpage\b/g, '').trim();
+  if (!t) return null;
+  if (t === 'up' || t === 'main') return 0;
+  if (t === 'center' || t === 'shape') return 1;
+  if (t === 'down') return 2;
+  const pages = effect.pages || [];
+  const index = pages.findIndex(p => p.toLowerCase().split('·').pop().trim().split(/\s*&\s*|\s+/).includes(t)
+    || p.toLowerCase().split('·').pop().trim() === t);
+  return index >= 0 ? index : null;
+}
+function sfKnobValue(effect, page, k, values) {
+  const raw = values.params?.[page * 6 + k];
+  if (raw === undefined || raw === null) return '';
+  const label = effect.knobs?.[page]?.[k] || '';
+  if (label.includes('±')) {
+    const signed = Math.round((raw / 127 - 0.5) * 200);
+    return signed > 0 ? `+${signed}%` : `${signed}%`;
+  }
+  return `${Math.round((raw / 127) * 100)}%`;
+}
+function sfFindKnob(effect, name, page) {
+  const order = page === null || page === undefined ? [0, 1, 2] : [page, ...[0, 1, 2].filter(p => p !== page)];
+  for (const exact of [true, false]) {
+    for (const p of order) {
+      const row = effect.knobs?.[p] || [];
+      const k = row.findIndex(label => exact ? sfNorm(label) === sfNorm(name) : sfSameName(label, name));
+      if (k >= 0) return { page: p, k };
+    }
+  }
+  return null;
+}
+function sfSwitchValue(effect, index, name, values) {
+  const def = effect.switches?.[index];
+  const pos = values.switches?.[index] ?? 0;
+  // Some editor toggle labels repeat another page's label while the firmware uses that
+  // toggle for a different job. Show the named position only when the labels agree.
+  if (def && sfSameName(def[0], name) && def[pos + 1]) return def[pos + 1];
+  return `Pos ${pos + 1}`;
+}
+
+function sfParseSegment(segment, effect, values) {
+  const seg = segment.trim();
+  if (!seg) return [];
+  if (/\bfoot\b/i.test(seg)) {
+    const m = seg.match(/^(.*?\bfoot\b(?:\s+hold)?)\s*(?:\(([^)]*)\))?\s*(?::\s*(.*))?$/i);
+    const where = m ? (m[1] + (m[2] ? ` (${m[2]})` : '')) : 'Footswitch';
+    const name = m?.[3] || seg;
+    return [{ kind: 'foot', name, where, value: '', raw: seg }];
+  }
+  if (/\btoggles?\b/i.test(seg)) {
+    const m = seg.match(/^(.*?\btoggles?\b)\s*(?:\(([^)]*)\))?\s*(?::\s*(.*))?$/i);
+    const prefix = m ? m[1] : seg;
+    const paren = m?.[2] || '';
+    const rest = m?.[3] || '';
+    const words = prefix.replace(/\btoggles?\b/i, '').trim();
+    const posMatch = words.match(/\b(mid|middle|right)\s*$/i);
+    if (!posMatch) {
+      // Named toggles, e.g. "Preamp Tone toggle" or "Bit Mode, Bit Order toggles".
+      return (rest ? [rest] : words.split(/,\s+/)).map(name => {
+        const index = (effect.switches || []).findIndex(def => sfSameName(def?.[0], name));
+        return { kind: 'toggle', name, where: 'Toggle', value: index >= 0 ? sfSwitchValue(effect, index, name, values) : '', raw: seg };
+      });
+    }
+    const pageWords = words.slice(0, posMatch.index).trim();
+    let page = sfPageIndex(effect, pageWords);
+    const parenPage = sfPageIndex(effect, paren.split(',')[0]);
+    if (parenPage !== null) page = parenPage;
+    const name = rest || (parenPage === null && paren ? `${prefix} (${paren})` : '') || prefix;
+    const right = /right/i.test(posMatch[1]);
+    const index = (page ?? 0) * 2 + (right ? 1 : 0);
+    const where = `${pageWords ? pageWords + ' ' : (page !== null && parenPage !== null ? sfPageShort(effect, page) + ' ' : '')}${right ? 'right' : 'mid'} toggle`;
+    return [{ kind: 'toggle', name, where: where.charAt(0).toUpperCase() + where.slice(1), value: sfSwitchValue(effect, index, name, values), raw: seg }];
+  }
+  const m = seg.match(/^(.*?)(?:\s*\(([^()]*)\))?$/);
+  let names = seg, page = null, note = '';
+  if (m && m[2] !== undefined) {
+    const first = m[2].split(',')[0];
+    page = sfPageIndex(effect, first);
+    names = m[1];
+    note = page === null ? m[2] : m[2].split(',').slice(1).join(',').trim();
+  }
+  return names.split(/,\s+/).map(name => {
+    const hit = sfFindKnob(effect, name, page);
+    const where = hit ? sfPageShort(effect, hit.page) : (page !== null ? sfPageShort(effect, page) : 'Knob');
+    return { kind: 'knob', name, where: note ? `${where}, ${note}` : where, value: hit ? sfKnobValue(effect, hit.page, hit.k, values) : '', raw: seg };
+  });
+}
+
+function sfParseControls(text, effect, values) {
+  if (!text) return [];
+  return text.replace(/^Controls:\s*/, '').split(/\s+·\s+/).flatMap(segment => sfParseSegment(segment, effect, values));
+}
+function sfItemText(item) {
+  if (item.kind === 'foot') return `${item.where}: ${item.name}`;
+  if (!item.value) return item.name;
+  return item.kind === 'toggle' ? `${item.name}: ${item.value}` : `${item.name} ${item.value}`;
+}
+
+// ——— Route-following records ———
+function sfResolveFlow(base, switches) {
+  const dyn = base.dynamic;
+  const flow = { ...base, paths: base.paths.map(p => ({ ...p, loops: p.loops ? p.loops.map(l => l.slice()) : undefined })) };
+  const chips = [];
+  if (!dyn) return { flow, chips };
+  if (dyn.modes) {
+    const [mode, read] = dyn.modes[switches[dyn.modeSwitch]] ?? dyn.modes[0];
+    const position = switches[dyn.feedbackSwitch];
+    const source = dyn.feedbackSourceBySwitch?.[position] ?? dyn.feedbackSourceBySwitch?.[0];
+    flow.paths = flow.paths.map(path => {
+      if (!path.returnPath) return path;
+      const stages = path.stages.map((stage, i) => i === dyn.modeStage ? [stage[0], read, stage[2]] : stage);
+      const loops = dyn.loopBySwitch ? [(dyn.loopBySwitch[position] ?? dyn.loopBySwitch[0]).slice()] : path.loops;
+      return { ...path, stages, loops, returnPath: source ? dyn.returnPathTemplate.replace('{source}', source) : path.returnPath };
+    });
+    flow.summary = `${mode} mode. ${base.summary}`;
+    chips.push(`Mode: ${mode}`);
+    if (source) chips.push(`Feedback from: ${source}`);
+  }
+  if (dyn.orders) {
+    const banked = switches[dyn.bankSwitch] === dyn.bankPosition;
+    const table = banked ? dyn.bankOrders : dyn.orders;
+    const order = table[switches[dyn.orderSwitch]] ?? table[0];
+    flow.paths = flow.paths.map((path, pi) => {
+      if (pi !== dyn.path) return path;
+      const rest = path.stages.map((_, i) => i).filter(i => !order.includes(i));
+      const sequence = [...order, ...rest];
+      const where = new Map(sequence.map((original, now) => [original, now]));
+      return { ...path, stages: sequence.map(i => path.stages[i]), loops: path.loops?.map(([a, b]) => [where.get(a), where.get(b)]) };
+    });
+    const names = order.map(i => base.paths[dyn.path].stages[i][0].replace(/\s*\(.*\)$/, ''));
+    chips.push(`Chain: ${names.join(' → ')}`);
+  }
+  return { flow, chips };
+}
+
+// ——— Graph model: blocks and cables, shared by every view ———
+function sfModel(effect, values) {
+  const { flow, chips } = sfResolveFlow(SIGNAL_FLOW_CATALOG[effect.folder], values.switches || []);
+  const source = `${(flow.sources || []).join(' · ')}${flow.revision ? ` (${flow.revision})` : ''}`;
+  const clean = flow.paths.find(p => /clean/i.test(p.label));
+  const others = flow.paths.filter(p => p !== clean);
+  const main = others.reduce((a, b) => (b.stages.length > a.stages.length ? b : a), others[0]);
+  const extras = others.filter(p => p !== main);
+  const stage = (path, pi, si) => {
+    const [name, note, ctl] = path.stages[si];
+    return { id: `p${pi}s${si}`, title: name, note: note || '', items: sfParseControls(ctl, effect, values), path: path.label, ctlText: ctl || '' };
+  };
+  const pathIndex = p => flow.paths.indexOf(p);
+  const model = {
+    flow, chips, source,
+    input: { id: 'in', title: flow.input, note: '', items: [] },
+    dry: clean ? { ...stage(clean, pathIndex(clean), 0), id: 'dry', note: clean.stages[0][1] || '', label: clean.label } : null,
+    main: main ? main.stages.map((_, si) => stage(main, pathIndex(main), si)) : [],
+    mainPath: main,
+    extras: extras.map(p => ({ label: p.label, path: p, stages: p.stages.map((_, si) => stage(p, pathIndex(p), si)) })),
+    merge: flow.merge ? { id: 'merge', title: flow.merge, note: '', items: sfParseControls(flow.mergeControls, effect, values), ctlText: flow.mergeControls || '' } : null,
+    output: { id: 'out', title: String(flow.output || 'Output').replace(/\s*->\s*/g, ' → '), note: '', items: sfParseControls(flow.outputControls, effect, values), ctlText: flow.outputControls || '' },
+    loops: []
+  };
+  const loopList = (path, blocks) => {
+    if (!path?.returnPath) return;
+    const loops = path.loops?.length ? path.loops : [[blocks.length - 1, 0]];
+    for (const [a, b] of loops) {
+      if (!blocks[a] || !blocks[b]) continue;
+      model.loops.push({ from: blocks[a], to: blocks[b], text: path.returnPath.replace(/\s*->\s*/g, ' → '), inferred: !path.loops?.length });
+    }
+  };
+  loopList(main, model.main);
+  for (const extra of model.extras) loopList(extra.path, extra.stages);
+  return model;
+}
+
+function sfLiveLine(block) {
+  const item = block.items.find(i => i.value);
+  return item ? sfItemText(item) : '';
+}
+
+// ——— Block sizing ———
+function sfBlock(node, { maxWidth = 150, minWidth = 92, sub = [], control = false } = {}) {
+  const titleLines = sfWrap(node.title, SF_TITLE_FONT, maxWidth);
+  const subLines = sub.flatMap(line => sfWrap(line, SF_SUB_FONT, maxWidth));
+  const widest = Math.max(...titleLines.map(l => sfTextWidth(l, SF_TITLE_FONT)), ...subLines.map(l => sfTextWidth(l, SF_SUB_FONT)), 0);
+  const w = Math.ceil(Math.max(minWidth, widest + 22));
+  const h = Math.ceil(14 + titleLines.length * 16 + subLines.length * 14);
+  return { ...node, titleLines, subLines, w, h, control };
+}
+
+function sfGroupLines(items) {
+  const lines = [];
+  for (const text of items.map(sfItemText)) {
+    const last = lines[lines.length - 1];
+    if (last && sfTextWidth(`${last} · ${text}`, SF_SUB_FONT) <= 196) lines[lines.length - 1] = `${last} · ${text}`;
+    else lines.push(text);
+  }
+  return lines;
+}
+function sfGroupTitle(effect, items) {
+  return items.length === 1 ? items[0].name : `Controls (${items.length})`;
+}
+
+// ——— Overview: the whole audio route and grouped controls on one screen ———
+function sfOverview(model, effect) {
+  const nodes = [], wires = [];
+  const add = n => { nodes.push(n); return n; };
+  const GAP = 38, MARGIN = 18, PORT = 12;
+  const stageBlocks = model.main.map(s => add(sfBlock({ ...s, sub: undefined }, { sub: [sfLiveLine(s)].filter(Boolean) })));
+  const merge = model.merge ? add(sfBlock(model.merge, { maxWidth: 170, minWidth: 150, sub: [sfLiveLine(model.merge)].filter(Boolean) })) : null;
+  const input = add(sfBlock(model.input, { minWidth: 96 }));
+  const output = add(sfBlock(model.output, { maxWidth: 160, minWidth: 116, sub: [sfLiveLine(model.output)].filter(Boolean) }));
+  const dry = model.dry ? add(sfBlock(model.dry, { maxWidth: 150, sub: [model.dry.label] })) : null;
+  const extras = model.extras.map(extra => extra.stages.map(s => add(sfBlock(s, { sub: [extra.label, sfLiveLine(s)].filter(Boolean) }))));
+
+  // Control groups: everything not already shown as the block's live line.
+  const group = (block, owner) => {
+    const shown = sfLiveLine(owner);
+    const items = owner.items.filter(i => sfItemText(i) !== shown);
+    if (!items.length) return null;
+    const single = items.length === 1 ? [[items[0].kind === 'knob' ? items[0].where.split(',')[0] : items[0].where, items[0].value].filter(Boolean).join(' · ')] : sfGroupLines(items);
+    return add(sfBlock({ id: `${owner.id}-ctl`, title: sfGroupTitle(effect, items), items, owner: owner.id }, { maxWidth: 200, minWidth: 96, sub: single, control: true }));
+  };
+  const columns = [...stageBlocks, ...(merge ? [merge] : [])];
+  const groups = columns.map((block, i) => group(block, i < model.main.length ? model.main[i] : model.merge));
+
+  // Horizontal placement: stages left to right; control groups below them, on one of two
+  // tiers so that wide groups never overlap and a lower tier's wire never runs through a box.
+  input.x = MARGIN + input.w / 2;
+  let prevX = input.x, prevW = input.w;
+  const lastInTier = [null, null];
+  columns.forEach((block, i) => {
+    let x = prevX + (prevW + block.w) / 2 + GAP;
+    const g = groups[i];
+    if (g) {
+      const need = tier => {
+        let nx = Math.max(x, MARGIN + g.w / 2);
+        const same = lastInTier[tier], other = lastInTier[1 - tier];
+        if (same) nx = Math.max(nx, same.x + (same.w + g.w) / 2 + 16);
+        if (other) {
+          if (tier === 1) nx = Math.max(nx, other.x + other.w / 2 + 12);
+          else nx = Math.max(nx, other.x + g.w / 2 + 12);
+        }
+        return nx;
+      };
+      const t0 = need(0), t1 = need(1);
+      g.tier = t1 < t0 - 1 ? 1 : 0;
+      x = g.tier ? t1 : t0;
+      g.x = x;
+      lastInTier[g.tier] = g;
+    }
+    block.x = x;
+    prevX = x; prevW = block.w;
+  });
+  const extraRows = extras.map(row => row.map((block, k) => {
+    block.x = (columns[k] || columns[0]).x;
+    return block;
+  }));
+  const lastStage = stageBlocks[stageBlocks.length - 1];
+  const sink = merge || output;
+
+  // Merge ports: extra paths join at the left, the clean path in the middle, output on the right.
+  const portX = merge ? {
+    extra: merge.x - merge.w / 2 + PORT, dry: merge.x - merge.w * 0.08, out: merge.x + merge.w / 2 - PORT
+  } : null;
+
+  // Vertical placement, top down.
+  let y = MARGIN;
+  const outGroup = group(output, model.output);
+  if (merge) {
+    output.x = Math.max(portX.out, (dry ? portX.dry : portX.extra) + 16 + output.w / 2);
+  }
+  if (outGroup) {
+    outGroup.x = output.x;
+    outGroup.y = y + outGroup.h / 2;
+    y += outGroup.h + 30;
+  }
+  const rowA = Math.max(output.h, dry ? dry.h : 0);
+  const yA = y + rowA / 2;
+  output.y = merge ? yA : 0;
+  y += rowA + 26;
+  if (dry) {
+    const lo = input.x + input.w / 2 + 24 + dry.w / 2;
+    const hi = (merge ? portX.dry : output.x - output.w / 2) - 24 - dry.w / 2;
+    dry.x = Math.max(lo, Math.min(hi, (columns[0].x + lastStage.x) / 2));
+    dry.y = yA;
+  }
+  const extraGroups = [];
+  extraRows.forEach((row, r) => {
+    const gs = row.map((block, k) => group(block, model.extras[r].stages[k]));
+    const gh = Math.max(0, ...gs.filter(Boolean).map(g => g.h));
+    gs.forEach(g => { if (g) { g.x = row[gs.indexOf(g)].x; g.y = y + gh / 2; extraGroups.push(g); } });
+    if (gh) y += gh + 26;
+    const h = Math.max(...row.map(b => b.h));
+    row.forEach(b => { b.y = y + h / 2; });
+    y += h + 26;
+  });
+  // Feedback lanes sit between the upper rows and the stage row.
+  const loops = model.loops.filter(l => model.main.includes(l.from));
+  loops.sort((a, b) => Math.abs(model.main.indexOf(a.from) - model.main.indexOf(a.to)) - Math.abs(model.main.indexOf(b.from) - model.main.indexOf(b.to)));
+  const lanes = loops.length;
+  y += lanes ? 12 + lanes * 11 : 0;
+  const rowS = Math.max(input.h, ...columns.map(b => b.h));
+  const yS = y + rowS / 2;
+  columns.forEach(b => { b.y = yS; });
+  input.y = yS;
+  if (!merge) { output.y = yS; output.x = lastStage.x + (lastStage.w + output.w) / 2 + GAP; }
+  y += rowS + 30;
+  const tierTop = [y, 0];
+  const tier0 = Math.max(0, ...groups.filter(g => g && g.tier === 0).map(g => g.h));
+  tierTop[1] = y + tier0 + 20;
+  groups.forEach(g => { if (g) g.y = tierTop[g.tier] + g.h / 2; });
+  const tier1 = Math.max(0, ...groups.filter(g => g && g.tier === 1).map(g => g.h));
+  const bottom = tier1 ? tierTop[1] + tier1 : tier0 ? tierTop[0] + tier0 : y - 30;
+
+  // Cables.
+  const top = b => b.y - b.h / 2, bot = b => b.y + b.h / 2, left = b => b.x - b.w / 2, right = b => b.x + b.w / 2;
+  const wire = (from, to, kind, points, extra = {}) => wires.push({ from: from.id, to: to.id, kind, points, ...extra });
+  const chain = [input, ...stageBlocks, ...(merge ? [merge] : [])];
+  for (let i = 0; i + 1 < chain.length; i++) wire(chain[i], chain[i + 1], 'audio', [[right(chain[i]), yS], [left(chain[i + 1]), yS]]);
+  if (merge) wire(merge, output, 'audio', output.x === portX.out
+    ? [[portX.out, top(merge)], [portX.out, bot(output)]]
+    : [[portX.out, top(merge)], [portX.out, (bot(output) + top(merge)) / 2], [output.x, (bot(output) + top(merge)) / 2], [output.x, bot(output)]]);
+  else if (!stageBlocks.length) wire(input, output, 'audio', [[right(input), yS], [left(output), yS]]);
+  else wire(lastStage, output, 'audio', [[right(lastStage), yS], [left(output), yS]]);
+  if (dry) {
+    wire(input, dry, 'audio', [[input.x, top(input)], [input.x, dry.y], [left(dry), dry.y]]);
+    wire(dry, sink, 'audio', merge ? [[right(dry), dry.y], [portX.dry, dry.y], [portX.dry, top(merge)]] : [[right(dry), dry.y], [output.x, dry.y], [output.x, top(output)]]);
+  }
+  extraRows.forEach(row => {
+    if (!row.length) return;
+    const ey = row[0].y;
+    wire(input, row[0], 'audio', [[input.x, top(input)], [input.x, ey], [left(row[0]), ey]]);
+    for (let k = 0; k + 1 < row.length; k++) wire(row[k], row[k + 1], 'audio', [[right(row[k]), ey], [left(row[k + 1]), ey]]);
+    const last = row[row.length - 1];
+    wire(last, sink, 'audio', merge ? [[right(last), ey], [portX.extra, ey], [portX.extra, top(merge)]] : [[right(last), ey], [output.x - 10, ey], [output.x - 10, top(output)]]);
+  });
+  loops.forEach((loop, k) => {
+    const a = nodes.find(n => n.id === loop.from.id), b = nodes.find(n => n.id === loop.to.id);
+    const lane = yS - rowS / 2 - 12 - k * 11;
+    const ax = right(a) - 14 - k * 6, bx = left(b) + 14 + k * 6;
+    wire(a, b, 'return', [[ax, top(a)], [ax, lane], [bx, lane], [bx, top(b)]], { note: loop.text });
+  });
+  const ctlWire = (g, target) => {
+    if (target === output && outGroup === g) wire(g, target, 'control', [[g.x, bot(g)], [target.x, top(target)]]);
+    else if (extraGroups.includes(g)) wire(g, target, 'control', [[g.x, bot(g)], [target.x, top(target)]]);
+    else wire(g, target, 'control', [[g.x, top(g)], [target.x, bot(target)]]);
+  };
+  groups.forEach((g, i) => { if (g) ctlWire(g, columns[i]); });
+  extraRows.forEach(row => row.forEach(block => { const g = nodes.find(n => n.id === `${block.id}-ctl`); if (g) ctlWire(g, block); }));
+  if (outGroup) ctlWire(outGroup, output);
+
+  const width = Math.max(...nodes.map(n => n.x + n.w / 2)) + MARGIN;
+  return { nodes, wires, width, height: bottom + MARGIN };
+}
+
+// ——— Wiring and Controls: every block, every control, top to bottom ———
+function sfColumnSheet(model, effect, controlsOnly) {
+  const nodes = [], wires = [];
+  const LEAF_W = 196, MAIN_W = 230, SIDE_W = 206, MARGIN = 18, ROW_GAP = 30;
+  const loops = controlsOnly ? [] : model.loops;
+  const leafX = MARGIN + LEAF_W / 2;
+  const mainX = leafX + LEAF_W / 2 + 64 + MAIN_W / 2;
+  const railStart = mainX + MAIN_W / 2 + 16;
+  const side1X = railStart + Math.max(1, loops.length) * 11 + 26 + SIDE_W / 2;
+  const side2X = side1X + SIDE_W + 34;
+  const blockOf = (node, width, extra = {}) => sfBlock(node, { maxWidth: width - 22, minWidth: width, sub: node.note ? [node.note] : [], ...extra });
+  const leaf = item => sfBlock({ id: '', title: item.name, item }, { maxWidth: LEAF_W - 22, minWidth: LEAF_W, sub: [[item.where, item.value].filter(Boolean).join(' · ')], control: true });
+  let rows = [model.input, ...model.main, ...(model.merge ? [model.merge] : []), model.output];
+  const extraStages = controlsOnly ? [] : model.extras.flatMap(e => e.stages);
+  if (controlsOnly) rows = [...model.main, ...model.extras.flatMap(e => e.stages), ...(model.merge ? [model.merge] : []), model.output, ...(model.dry ? [model.dry] : [])].filter(r => r.items.length);
+  let y = MARGIN;
+  const placed = new Map();
+  for (const row of rows) {
+    const block = blockOf(row, MAIN_W, controlsOnly && row.path ? { sub: [row.path, row.note].filter(Boolean) } : {});
+    const leaves = row.items.map((item, j) => ({ ...leaf(item), id: `${row.id} / ${j}` }));
+    const leafH = leaves.reduce((h, l) => h + l.h, 0) + Math.max(0, leaves.length - 1) * 8;
+    const h = Math.max(block.h, leafH);
+    block.x = mainX; block.y = y + h / 2;
+    nodes.push(block); placed.set(row.id, block);
+    let ly = y + (h - leafH) / 2;
+    leaves.forEach((l, j) => {
+      l.x = leafX; l.y = ly + l.h / 2; ly += l.h + 8;
+      nodes.push(l);
+      // Outer leaves turn nearest the block so the dashed wires never cross each other.
+      const n = leaves.length, step = n > 1 ? Math.min(7, (block.h - 14) / (n - 1)) : 0;
+      const stagger = (j - (n - 1) / 2) * step;
+      const rank = j < (n - 1) / 2 ? j : n - 1 - j;
+      const ex = mainX - MAIN_W / 2, mid = ex - 14 - rank * 6;
+      wires.push({ from: l.id, to: block.id, kind: 'control', item: l.item,
+        points: [[l.x + LEAF_W / 2, l.y], [mid, l.y], [mid, block.y + stagger], [ex, block.y + stagger]] });
+    });
+    y += h + ROW_GAP;
+  }
+  const top = b => b.y - b.h / 2, bot = b => b.y + b.h / 2, right = b => b.x + b.w / 2;
+  if (!controlsOnly) {
+    const chain = rows.map(r => placed.get(r.id));
+    for (let i = 0; i + 1 < chain.length; i++) wires.push({ from: chain[i].id, to: chain[i + 1].id, kind: 'audio', points: [[mainX, bot(chain[i])], [mainX, top(chain[i + 1])]] });
+    const input = placed.get('in'), merge = placed.get('merge') || placed.get('out');
+    const first = placed.get(model.main[0]?.id) || merge;
+    if (model.dry) {
+      const dry = blockOf(model.dry, SIDE_W, { sub: [model.dry.label, model.dry.note].filter(Boolean) });
+      dry.x = side1X; dry.y = first.y;
+      nodes.push(dry);
+      wires.push({ from: 'in', to: 'dry', kind: 'audio', points: [[right(input), input.y + 6], [side1X, input.y + 6], [side1X, top(dry)]] });
+      wires.push({ from: 'dry', to: merge.id, kind: 'audio', points: [[side1X, bot(dry)], [side1X, merge.y - 8], [right(merge), merge.y - 8]] });
+    }
+    let sy = first.y - first.h / 2;
+    model.extras.forEach(extra => {
+      let prev = null;
+      extra.stages.forEach(stage => {
+        const block = blockOf(stage, SIDE_W, { sub: [extra.label, stage.note].filter(Boolean) });
+        block.x = side2X; block.y = sy + block.h / 2; sy += block.h + ROW_GAP;
+        nodes.push(block);
+        if (prev) wires.push({ from: prev.id, to: block.id, kind: 'audio', points: [[side2X, bot(prev)], [side2X, top(block)]] });
+        else wires.push({ from: 'in', to: block.id, kind: 'audio', points: [[right(input), input.y - 6], [side2X, input.y - 6], [side2X, top(block)]] });
+        // Controls of a side path sit to its right.
+        let ly = top(block);
+        stage.items.forEach((item, j) => {
+          const l = { ...leaf(item), id: `${stage.id} / ${j}` };
+          l.x = side2X + SIDE_W / 2 + 60 + LEAF_W / 2; l.y = ly + l.h / 2; ly += l.h + 8;
+          nodes.push(l);
+          const ex = side2X + SIDE_W / 2, mid = ex + 24;
+          wires.push({ from: l.id, to: block.id, kind: 'control', item, points: [[l.x - LEAF_W / 2, l.y], [mid, l.y], [mid, block.y], [ex, block.y]] });
+        });
+        sy = Math.max(sy, ly + ROW_GAP - 8);
+        prev = block;
+      });
+      if (prev) wires.push({ from: prev.id, to: merge.id, kind: 'audio', points: [[side2X, bot(prev)], [side2X, merge.y + 8], [right(merge), merge.y + 8]] });
+    });
+    loops.forEach((loop, k) => {
+      const a = placed.get(loop.from.id) || nodes.find(n => n.id === loop.from.id), b = placed.get(loop.to.id) || nodes.find(n => n.id === loop.to.id);
+      const rail = railStart + k * 11 + 6;
+      const ay = a === b ? a.y + 8 : a.y + 5, by = a === b ? b.y - 8 : b.y - 5;
+      wires.push({ from: a.id, to: b.id, kind: 'return', note: loop.text, points: [[right(a), ay], [rail, ay], [rail, by], [right(b), by]] });
+    });
+    void extraStages;
+  }
+  const width = Math.max(...nodes.map(n => n.x + n.w / 2)) + MARGIN;
+  const height = Math.max(...nodes.map(n => n.y + n.h / 2)) + MARGIN;
+  return { nodes, wires, width, height };
+}
+
+// ——— SVG ———
+function sfSvg(sheet, label) {
+  const make = (parent, tag, attrs = {}) => {
+    const el = document.createElementNS(SF_NS, tag);
+    for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
+    if (parent) parent.appendChild(el);
+    return el;
+  };
+  const svg = make(null, 'svg', { role: 'group', 'aria-label': label, viewBox: `0 0 ${Math.ceil(sheet.width)} ${Math.ceil(sheet.height)}` });
+  const defs = make(svg, 'defs');
+  for (const kind of ['audio', 'control', 'return']) {
+    const marker = make(defs, 'marker', { id: `sf-arrow-${kind}`, viewBox: '0 0 8 8', refX: 7, refY: 4, markerWidth: 5, markerHeight: 5, orient: 'auto' });
+    make(marker, 'path', { d: 'M0 0 L8 4 L0 8 z', class: `sf-arrow-${kind}` });
+  }
+  const wireLayer = make(svg, 'g'), blockLayer = make(svg, 'g');
+  for (const n of sheet.nodes) {
+    const g = make(blockLayer, 'g', { class: `flow-node${n.control ? ' control' : ''}`, 'data-node': n.id, transform: `translate(${n.x} ${n.y})` });
+    make(g, 'rect', { x: -n.w / 2, y: -n.h / 2, width: n.w, height: n.h, rx: 7 });
+    const total = n.titleLines.length * 16 + n.subLines.length * 14;
+    let ty = -total / 2 + 12;
+    for (const line of n.titleLines) { make(g, 'text', { 'text-anchor': 'middle', y: ty }).textContent = line; ty += 16; }
+    for (const line of n.subLines) { make(g, 'text', { 'text-anchor': 'middle', y: ty - 1, class: 'sub' }).textContent = line; ty += 14; }
+  }
+  sheet.wires.forEach((w, i) => {
+    const points = w.points.map(p => p.map(v => Math.round(v * 10) / 10).join(',')).join(' ');
+    const line = make(wireLayer, 'polyline', { points, class: `flow-wire ${w.kind}`, 'data-wire': i, 'data-from': w.from, 'data-to': w.to, 'marker-end': `url(#sf-arrow-${w.kind})` });
+    make(line, 'title').textContent = w.title;
+    make(wireLayer, 'polyline', { points, class: 'flow-wire-hit', 'data-wire': i }).appendChild(document.createElementNS(SF_NS, 'title')).textContent = w.title;
+  });
+  return svg;
+}
+
+function sfDescribeWires(sheet, model) {
+  const name = id => sheet.nodes.find(n => n.id === id)?.title || id;
+  const kindName = { audio: 'Audio', control: 'Control', return: 'Feedback' };
+  sheet.wires.forEach(w => {
+    w.title = `${name(w.from)} → ${name(w.to)}`;
+    const target = sheet.nodes.find(n => n.id === w.to);
+    const lines = [`${w.title}  ·  ${kindName[w.kind]}`];
+    if (w.kind === 'return') lines.push(`Loop: ${w.note}`);
+    else if (w.kind === 'control') {
+      const from = sheet.nodes.find(n => n.id === w.from);
+      const items = w.item ? [w.item] : from?.items || [];
+      lines.push(...items.map(i => `${i.raw}${i.value ? `  →  now ${i.value}` : ''}`));
+    } else if (target?.note) lines.push(target.note);
+    if (model.source) lines.push(`Traced in: ${model.source}`);
+    w.proof = lines.join('\n');
+  });
+}
+
+// ——— Dialog ———
+const sfDialog = { open: false, view: 'Overview', zoom: 1, key: '', selected: null, el: null, sheet: null };
+
+function sfCurrentEffect() {
+  return EFFECTS[state.slot] || EFFECTS[0];
+}
+
+function sfBuildDialog() {
+  if (sfDialog.el) return sfDialog.el;
+  const box = document.createElement('div');
+  box.className = 'sf-dialog';
+  box.setAttribute('role', 'dialog');
+  box.setAttribute('aria-modal', 'true');
+  box.setAttribute('aria-labelledby', 'sf-heading');
+  box.hidden = true;
+  box.innerHTML = '<div class="sf-card">'
+    + '<div class="sf-head"><h2 id="sf-heading">Signal Flow <span class="sf-sub"></span></h2><button type="button" class="sf-close">Close</button></div>'
+    + '<div class="sf-bar"><div class="sf-tabs" role="group" aria-label="Diagram view"></div>'
+    + '<div class="sf-tools"><select class="sf-inspect" aria-label="Inspect a wire"></select>'
+    + '<span class="sf-zoom" role="group" aria-label="Zoom"><button type="button" data-zoom="-1" aria-label="Zoom out">−</button><button type="button" data-zoom="0">Fit</button><button type="button" data-zoom="1" aria-label="Zoom in">+</button></span></div></div>'
+    + '<div class="sf-view" tabindex="0" aria-label="Wiring diagram"></div>'
+    + '<pre class="sf-proof" aria-live="polite"></pre>'
+    + '<div class="sf-foot"><span class="sf-chip sf-chip-left"></span><span class="sf-key"><i></i>Audio <i class="control"></i>Control <i class="return"></i>Feedback</span><span class="sf-chip sf-chip-right"></span></div>'
+    + '</div>';
+  document.body.appendChild(box);
+  const tabs = box.querySelector('.sf-tabs');
+  for (const view of SF_VIEWS) {
+    const b = document.createElement('button');
+    b.type = 'button'; b.textContent = view; b.dataset.view = view;
+    b.onclick = () => { sfDialog.view = view; sfDialog.zoom = 1; sfDialog.selected = null; sfRefresh(true); box.querySelector('.sf-view').scrollTo(0, 0); };
+    tabs.appendChild(b);
+  }
+  box.querySelector('.sf-close').onclick = closeSignalFlowDialog;
+  box.onclick = ev => { if (ev.target === box) closeSignalFlowDialog(); };
+  box.querySelector('.sf-inspect').onchange = ev => sfSelect(ev.target.value === '' ? null : Number(ev.target.value));
+  box.querySelector('.sf-view').onclick = ev => {
+    const hit = ev.target.closest('[data-wire]');
+    sfSelect(hit ? Number(hit.dataset.wire) : null);
+  };
+  box.querySelectorAll('[data-zoom]').forEach(b => {
+    b.onclick = () => {
+      const step = Number(b.dataset.zoom);
+      sfDialog.zoom = step === 0 ? 1 : Math.max(0.5, Math.min(3, sfDialog.zoom * (step > 0 ? 1.25 : 0.8)));
+      sfSize();
+    };
+  });
+  document.addEventListener('keydown', ev => { if (ev.key === 'Escape' && sfDialog.open) closeSignalFlowDialog(); });
+  window.addEventListener('resize', () => { if (sfDialog.open) sfSize(); });
+  sfDialog.el = box;
+  return box;
+}
+
+function sfSize() {
+  const box = sfDialog.el, sheet = sfDialog.sheet;
+  if (!box || !sheet) return;
+  const view = box.querySelector('.sf-view'), svg = view.querySelector('svg');
+  if (!svg) return;
+  const cw = view.clientWidth - 2, ch = view.clientHeight - 2;
+  let fit = cw / sheet.width;
+  if (sfDialog.view === 'Overview') fit = Math.min(fit, ch / sheet.height);
+  // Below 0.75 the labels get too small to read: keep them legible and let the canvas scroll.
+  const scale = Math.max(0.75, Math.min(1.25, fit)) * sfDialog.zoom;
+  svg.setAttribute('width', Math.round(sheet.width * scale));
+  svg.setAttribute('height', Math.round(sheet.height * scale));
+  view.classList.toggle('sf-fits', sheet.width * scale <= cw + 1 && sheet.height * scale <= ch + 1);
+}
+
+function sfSelect(index) {
+  const box = sfDialog.el, svg = box?.querySelector('.sf-view svg'), sheet = sfDialog.sheet;
+  if (!svg || !sheet) return;
+  const w = index === null || index === undefined ? null : sheet.wires[index];
+  svg.classList.toggle('tracing', !!w);
+  svg.querySelectorAll('.selected,.endpoint').forEach(el => el.classList.remove('selected', 'endpoint'));
+  const proof = box.querySelector('.sf-proof'), inspect = box.querySelector('.sf-inspect');
+  sfDialog.selected = w ? [w.from, w.to, w.kind] : null;
+  if (!w) { proof.textContent = ''; inspect.value = ''; return; }
+  inspect.value = String(index);
+  svg.querySelector(`.flow-wire[data-wire="${index}"]`)?.classList.add('selected');
+  svg.querySelectorAll('.flow-node').forEach(n => { if (n.dataset.node === w.from || n.dataset.node === w.to) n.classList.add('endpoint'); });
+  proof.textContent = w.proof;
+}
+
+function sfRefresh(force = false) {
+  if (!sfDialog.open) return;
+  const box = sfBuildDialog();
+  const effect = sfCurrentEffect();
+  const unavailable = state.connected && typeof excludedSlotActive !== 'undefined' && excludedSlotActive;
+  const values = { params: state.params || [], switches: state.switches || [] };
+  const key = [sfDialog.view, effect?.folder, unavailable, values.params.join(','), values.switches.join(','), state.connected, window.innerWidth].join('|');
+  if (!force && key === sfDialog.key) return;
+  sfDialog.key = key;
+  const view = box.querySelector('.sf-view'), proof = box.querySelector('.sf-proof'), inspect = box.querySelector('.sf-inspect');
+  box.querySelectorAll('.sf-tabs button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.view === sfDialog.view)));
+  view.classList.toggle('overview', sfDialog.view === 'Overview');
+  inspect.replaceChildren(new Option('Inspect wire…', ''));
+  proof.textContent = '';
+  if (unavailable || !effect || !SIGNAL_FLOW_CATALOG[effect.folder]) {
+    box.querySelector('.sf-sub').textContent = effect && !unavailable ? effect.name : '';
+    const p = document.createElement('p');
+    p.className = 'sf-empty';
+    p.textContent = unavailable ? 'The active pedal effect is unavailable in this editor.' : 'Signal flow is not documented for this effect yet.';
+    view.replaceChildren(p);
+    sfDialog.sheet = null;
     return;
   }
-  const flow = SIGNAL_FLOWS[effect.folder]?.(state.switches) ?? SIGNAL_FLOW_CATALOG[effect.folder];
-  const add = (parent, tag, label, className) => {
+  const model = sfModel(effect, values);
+  box.querySelector('.sf-sub').textContent = [effect.name, ...model.chips.filter(c => c.startsWith('Mode') || c.startsWith('Chain'))].join(' · ');
+  const sheet = sfDialog.view === 'Overview' ? sfOverview(model, effect) : sfColumnSheet(model, effect, sfDialog.view === 'Controls');
+  sfDescribeWires(sheet, model);
+  sfDialog.sheet = sheet;
+  const svg = sfSvg(sheet, `${effect.name} · ${sfDialog.view}`);
+  const scroll = [view.scrollLeft, view.scrollTop];
+  view.replaceChildren(svg);
+  sfSize();
+  [view.scrollLeft, view.scrollTop] = scroll;
+  sheet.wires.forEach((w, i) => inspect.add(new Option(w.title + (w.kind === 'return' ? ' (feedback)' : w.kind === 'control' ? ' (control)' : ''), String(i))));
+  const pathChip = model.chips.find(c => !c.startsWith('Feedback')) || model.flow.paths.map(p => p.label).join(' + ');
+  box.querySelector('.sf-chip-left').textContent = pathChip;
+  box.querySelector('.sf-chip-right').textContent = state.connected ? 'Values: live from pedal' : 'Values: editor';
+  if (sfDialog.selected) {
+    const [from, to, kind] = sfDialog.selected;
+    const index = sheet.wires.findIndex(w => w.from === from && w.to === to && w.kind === kind);
+    sfSelect(index >= 0 ? index : null);
+  }
+}
+
+function openSignalFlowDialog(view = 'Overview') {
+  const box = sfBuildDialog();
+  sfDialog.open = true; sfDialog.view = view; sfDialog.zoom = 1; sfDialog.selected = null;
+  box.hidden = false;
+  document.documentElement.classList.add('sf-locked');
+  sfRefresh(true);
+  box.querySelector('.sf-close').focus();
+}
+
+function closeSignalFlowDialog() {
+  if (!sfDialog.el) return;
+  sfDialog.open = false;
+  sfDialog.el.hidden = true;
+  document.documentElement.classList.remove('sf-locked');
+  document.querySelector('[data-tab="signal"]')?.focus();
+}
+
+// Called from render(): keeps the open diagram in step with knobs, toggles and slot.
+function refreshSignalFlowDialog() {
+  sfRefresh(false);
+}
+
+// Drawer tab: summary, the button that opens the diagram, and the written notes.
+function renderSignalFlow(body, effect) {
+  const add = (parent, tag, text, className) => {
     const node = document.createElement(tag);
-    if (label) node.textContent = label;
+    if (text) node.textContent = text;
     if (className) node.className = className;
     parent.appendChild(node);
     return node;
   };
-  // Each block can name the knobs, toggles and footswitches that act on it.
-  const controls = (parent, text) => {
-    if (text) add(parent, 'span', text.replace(/^Controls:\s*/, '⚙ '), 'signal-flow-ctl');
-  };
   const section = add(body, 'section', '', 'signal-flow');
+  if (state.connected && typeof excludedSlotActive !== 'undefined' && excludedSlotActive) {
+    add(section, 'p', 'The active pedal effect is unavailable in this editor.');
+    return;
+  }
   section.setAttribute('aria-label', `${effect.name} signal flow`);
   add(section, 'h2', effect.name);
-  if (!flow) {
+  const base = SIGNAL_FLOW_CATALOG[effect.folder];
+  if (!base) {
     add(section, 'p', 'Signal flow is not documented for this effect yet.');
     return;
   }
-
-  const arrow = (parent, symbol) => {
-    add(parent, 'span', symbol, 'signal-flow-arrow').setAttribute('aria-hidden', 'true');
-  };
+  const { flow } = sfResolveFlow(base, state.switches || []);
   add(section, 'p', flow.summary);
-  const legend = add(section, 'div', '', 'signal-flow-legend');
-  for (const [mark, text] of [['↓', 'audio'], ['⚙', 'controls on that block'], ['↺', 'feedback loop (dashed box)']]) {
-    const item = add(legend, 'span');
-    add(item, 'b', mark);
-    item.append(` ${text}`);
-  }
-  const map = add(section, 'div', '', 'signal-flow-map');
-  add(map, 'div', flow.input, 'signal-flow-terminal');
-  const parallel = flow.paths.length > 1;
-  arrow(map, parallel ? '↙  ↘' : '↓');
-  const paths = add(map, 'div', '', parallel ? 'signal-flow-paths' : 'signal-flow-paths one-path');
-  for (const { label, stages, returnPath } of flow.paths) {
-    const path = add(paths, 'section', '', 'signal-flow-path');
-    add(path, 'h3', label);
-    const list = add(path, 'ol');
-    stages.forEach(([name, note, ctl], index) => {
-      const item = add(list, 'li');
-      if (index) arrow(item, '↓');
-      const stage = add(item, 'div', '', 'signal-flow-stage');
-      add(stage, 'strong', name);
-      if (note) add(stage, 'small', note);
-      controls(stage, ctl);
-    });
-    if (returnPath) add(path, 'div', `↺ ${returnPath}`, 'signal-flow-return');
-  }
-  if (flow.merge) {
-    arrow(map, parallel ? '↘  ↙' : '↓');
-    const merge = add(map, 'div', flow.merge, 'signal-flow-terminal');
-    controls(merge, flow.mergeControls);
-  }
-  arrow(map, '↓');
-  const output = add(map, 'div', flow.output, 'signal-flow-terminal');
-  controls(output, flow.outputControls);
+  const open = add(section, 'button', 'Open Signal Flow diagram', 'signal-flow-open');
+  open.type = 'button';
+  open.onclick = () => openSignalFlowDialog();
   const details = add(section, 'dl', '', 'signal-flow-details');
   for (const [label, description] of flow.details || []) {
     const item = add(details, 'div');
     add(item, 'dt', label);
     add(item, 'dd', description);
   }
-  if (flow.sources?.length) {
-    add(section, 'p', `Sources: ${flow.sources.join(' · ')}${flow.revision ? ` · ${flow.revision}` : ''}`, 'signal-flow-sources');
-  }
+  if (flow.sources?.length) add(section, 'p', `Sources: ${flow.sources.join(' · ')}${flow.revision ? ` · ${flow.revision}` : ''}`, 'signal-flow-sources');
 }
+
+// Choosing the Signal Flow tab opens the diagram straight away.
+document.querySelector('[data-tab="signal"]')?.addEventListener('click', () => setTimeout(() => openSignalFlowDialog(), 0));
 let excludedSlotActive = false;
 let effectSelection = null;
 
@@ -3534,7 +4397,7 @@ function render() {
         : state.activeTab === 'signal'
           ? state.connected && excludedSlotActive
             ? 'signal:unavailable'
-            : `signal:${eff.folder}:${SIGNAL_FLOWS[eff.folder] ? state.switches.join(',') : ''}`
+            : `signal:${eff.folder}:${state.switches.join(',')}`
           : `presets:${state.slot}:${userPresetsRev}:${favoritesRev}`;
 
   if (drawerKey !== renderedDrawerKey) {
@@ -3809,6 +4672,7 @@ function render() {
       effectButtons[i].el.classList.toggle('active', effectButtons[i].slot === state.slot);
     }
   }
+  refreshSignalFlowDialog();
 }
 
 // Event wiring
