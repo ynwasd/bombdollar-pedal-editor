@@ -1,77 +1,77 @@
 {
-  "schema_version": 1,
-  "procedure_version": "1.1.0",
-  "procedure_fingerprint": "a6bce447c521b06bea2e29cdaf73ea7dd3782b3f199935069d128bc41a7cf808",
-  "source_fingerprint": "9d1a4f12fb7c49853abcaae83b306bb642770a941f7f344eabd11acf9af62bc9",
-  "ui_changed": true,
-  "host_app": "BombDollar Pedal Editor for iPhone",
-  "startup": {
-    "preferences_revision": 1,
-    "preferences": {
-      "copy": "no-ai-slop",
-      "implementation": "built-in",
-      "interface-design": "built-in",
-      "planning": "built-in",
-      "review": "review",
-      "website-design": "atelier"
-    }
-  },
-  "artifacts": {
-    "intent": {
-      "path": "docs/signal-flow.md",
-      "accepted_by": "Steve Barry",
-      "acceptance_reference": "December 6, 2026 chat request to continue signal-flow diagrams for Hothouse, FunBox, BSCORE, and plugins, after approving the first Hothouse tab."
-    },
-    "spec": {
-      "path": "docs/signal-flow.md",
-      "accepted_by": "Steve Barry",
-      "acceptance_reference": "December 6, 2026 chat request to continue signal-flow diagrams for Hothouse, FunBox, BSCORE, and plugins, after approving the first Hothouse tab."
-    },
-    "plan": {
-      "path": "docs/signal-flow.md",
-      "accepted_by": "Steve Barry",
-      "acceptance_reference": "December 6, 2026 chat request to continue signal-flow diagrams for Hothouse, FunBox, BSCORE, and plugins, after approving the first Hothouse tab."
-    }
-  },
-  "selected_skills": {
-    "build-procedure": "fdda9af61c626f93aaaaa71db742529c23d7b672113dfa4af577898c899ac4cd",
-    "bombdollar-signal-flow": "4eacebedbff2c25d64c2bab82810fce59d18f8fae0d843fa99f9f477702794d1"
-  },
-  "checks": {
-    "build": {
-      "status": "passed",
-      "observed_at": "2026-12-06T23:18:52.230167+00:00",
-      "method": "Xcode unsigned iPhone simulator build and byte-for-byte verification of the bundled offline editor screen.",
-      "path": ".build-procedure-evidence/hothouse-catalog-signal-flow.md",
-      "sha256": "7ca317a6b47e8b8b1cd9850bdda44cb2602a161273d43e269977d1cea8f304a0"
-    },
-    "tests": {
-      "status": "passed",
-      "observed_at": "2026-12-06T23:18:52.230545+00:00",
-      "method": "Chromium desktop 1440 and phone 320 widths, and packaged HTML in WebKit at 390. All 29 effect views rendered in each. No unmapped effects or browser errors. Dust Circuit changes feedback route when a different preset is selected.",
-      "path": ".build-procedure-evidence/hothouse-catalog-signal-flow.md",
-      "sha256": "7ca317a6b47e8b8b1cd9850bdda44cb2602a161273d43e269977d1cea8f304a0"
-    },
-    "review": {
-      "status": "passed",
-      "observed_at": "2026-12-06T23:18:52.230575+00:00",
-      "method": "Traced catalog entries against the effect wrappers and engines. Checked the exact match of all 29 editor keys, verified listed source paths, and spot-checked distinct dry paths, post-mix Drift Loom reverb, and Ghost Reel fragments before echo.",
-      "path": ".build-procedure-evidence/hothouse-catalog-signal-flow.md",
-      "sha256": "7ca317a6b47e8b8b1cd9850bdda44cb2602a161273d43e269977d1cea8f304a0"
-    },
-    "ui": {
-      "status": "passed",
-      "observed_at": "2026-12-06T23:18:52.230601+00:00",
-      "method": "Inspected a Chromium capture of the single-path Ghost Reel overview at 390 CSS px and retained the verified two-path Dust Circuit layout. Automated overflow checks included all 29 effects.",
-      "path": ".build-procedure-evidence/hothouse-catalog-signal-flow.md",
-      "sha256": "7ca317a6b47e8b8b1cd9850bdda44cb2602a161273d43e269977d1cea8f304a0"
-    },
-    "package": {
-      "status": "passed",
-      "observed_at": "2026-12-06T23:18:52.230625+00:00",
-      "method": "Unsigned package embeds the same checked HTML and requires no network to display the catalog.",
-      "path": ".build-procedure-evidence/hothouse-catalog-signal-flow.md",
-      "sha256": "7ca317a6b47e8b8b1cd9850bdda44cb2602a161273d43e269977d1cea8f304a0"
-    }
+ "schema_version": 1,
+ "procedure_version": "1.1.0",
+ "procedure_fingerprint": "a6bce447c521b06bea2e29cdaf73ea7dd3782b3f199935069d128bc41a7cf808",
+ "source_fingerprint": "a15bd484cc44aa85a388a7269bee0d584d08aacc2c5dbfce58b5ef4971b3f8fe",
+ "ui_changed": true,
+ "host_app": "BombDollar Pedal Editor for iPhone",
+ "startup": {
+  "preferences_revision": 1,
+  "preferences": {
+   "copy": "no-ai-slop",
+   "implementation": "built-in",
+   "interface-design": "built-in",
+   "planning": "built-in",
+   "review": "review",
+   "website-design": "atelier"
   }
+ },
+ "artifacts": {
+  "intent": {
+   "path": "docs/signal-flow.md",
+   "accepted_by": "Steve Barry",
+   "acceptance_reference": "2026-12-07 chat: Steve's reference plugin screenshot for the signal-flow look; 2026-12-08 'Yes, ship both' after reviewing the gallery."
+  },
+  "spec": {
+   "path": "docs/signal-flow.md",
+   "accepted_by": "Steve Barry",
+   "acceptance_reference": "2026-12-07 chat: Steve's reference plugin screenshot for the signal-flow look; 2026-12-08 'Yes, ship both' after reviewing the gallery."
+  },
+  "plan": {
+   "path": "docs/signal-flow.md",
+   "accepted_by": "Steve Barry",
+   "acceptance_reference": "2026-12-07 chat: Steve's reference plugin screenshot for the signal-flow look; 2026-12-08 'Yes, ship both' after reviewing the gallery."
+  }
+ },
+ "selected_skills": {
+  "build-procedure": "fdda9af61c626f93aaaaa71db742529c23d7b672113dfa4af577898c899ac4cd",
+  "bombdollar-signal-flow": "4eacebedbff2c25d64c2bab82810fce59d18f8fae0d843fa99f9f477702794d1"
+ },
+ "checks": {
+  "build": {
+   "status": "passed",
+   "observed_at": "2026-12-08T07:20:53.730399+00:00",
+   "method": "Node syntax check of the offline editor and a signed iPhone app built from a clean copy of main with the bundled page matching byte for byte.",
+   "path": ".build-procedure-evidence/wired-signal-flow.md",
+   "sha256": "ccd5a16283de3cc7a92fc2f924deb05fe42f3a5663c2d164a7e65b3e8c8c63a7"
+  },
+  "tests": {
+   "status": "passed",
+   "observed_at": "2026-12-08T07:20:53.730399+00:00",
+   "method": "Playwright headless Chrome: 29 effects x 3 views plus toggle states, 0 errors, path-to-output and layout-overlap checks.",
+   "path": ".build-procedure-evidence/wired-signal-flow.md",
+   "sha256": "ccd5a16283de3cc7a92fc2f924deb05fe42f3a5663c2d164a7e65b3e8c8c63a7"
+  },
+  "review": {
+   "status": "passed",
+   "observed_at": "2026-12-08T07:20:53.730399+00:00",
+   "method": "Leak grep for every private-edition name (0 hits) and code review of the new renderer for injection and unchanged trace content.",
+   "path": ".build-procedure-evidence/wired-signal-flow.md",
+   "sha256": "ccd5a16283de3cc7a92fc2f924deb05fe42f3a5663c2d164a7e65b3e8c8c63a7"
+  },
+  "ui": {
+   "status": "passed",
+   "observed_at": "2026-12-08T07:20:53.730399+00:00",
+   "method": "Visual layout parity against Steve's reference plugin screenshot, checked by eye on rendered 1440 captures and the 29-slot gallery he approved.",
+   "path": ".build-procedure-evidence/wired-signal-flow.md",
+   "sha256": "ccd5a16283de3cc7a92fc2f924deb05fe42f3a5663c2d164a7e65b3e8c8c63a7"
+  },
+  "package": {
+   "status": "passed",
+   "observed_at": "2026-12-06T23:18:52.230625+00:00",
+   "method": "Unsigned package embeds the same checked HTML and requires no network to display the catalog.",
+   "path": ".build-procedure-evidence/hothouse-catalog-signal-flow.md",
+   "sha256": "7ca317a6b47e8b8b1cd9850bdda44cb2602a161273d43e269977d1cea8f304a0"
+  }
+ }
 }
