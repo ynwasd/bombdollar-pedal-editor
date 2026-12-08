@@ -159,6 +159,11 @@ body{padding:max(8px,env(safe-area-inset-top)) 12px max(22px,env(safe-area-inset
 .signal-flow-details div{border-top:1px solid var(--border);padding-top:8px;}
 .signal-flow-details dt{font-weight:700;}
 .signal-flow-details dd{margin:3px 0 0;color:var(--muted);line-height:1.45;}
+.signal-flow-ctl{display:block;margin-top:5px;font:500 .64rem/1.35 var(--mono, ui-monospace, monospace);color:var(--accent);}
+.signal-flow-terminal .signal-flow-ctl{font-weight:500;}
+.signal-flow-legend{display:flex;flex-wrap:wrap;gap:4px 12px;margin:0 0 .5rem;font:500 .64rem/1.3 var(--mono, ui-monospace, monospace);color:var(--muted);}
+.signal-flow-legend b{color:var(--accent);font-weight:600;}
+.signal-flow-sources{margin:10px 0 0;color:var(--muted);font:400 .62rem/1.45 var(--mono, ui-monospace, monospace);overflow-wrap:anywhere;}
 .fav-heart{appearance:none;border:0;background:transparent;color:var(--muted);font-size:16px;line-height:1;padding:2px 5px;border-radius:6px;cursor:pointer;flex-shrink:0;transition:transform .12s,color .12s;}
 .fav-heart:hover{color:#fb7185;transform:scale(1.15);}
 .fav-heart.on{color:#fb7185;}
@@ -834,1388 +839,1882 @@ body { background: radial-gradient(ellipse at 46% -2%, #302a20, #15130f 44rem); 
 
 <script id="signal-flow-catalog" type="application/json">
 {
-  "HothouseSignalWreck": {
-    "summary": "A lo-fi chain shapes the processed guitar before the master blend. Individual sections depend on the selected settings.",
-    "input": "Guitar in",
-    "paths": [
-      {
-        "label": "Clean path",
-        "stages": [
-          [
-            "Original guitar"
-          ]
-        ]
-      },
-      {
-        "label": "Effect path",
-        "stages": [
-          [
-            "Input and optional compressor",
-            "Compressor can run at the front or after the noise and time effects."
-          ],
-          [
-            "Glitch and old-gear voicing",
-            "The glitch section captures or repeats audio before the vintage tone curves."
-          ],
-          [
-            "Destruction mixer",
-            "Optional ring, frequency, or comb effects blend with the dirt and digital degradation."
-          ],
-          [
-            "Failure, tremolo, and filter",
-            "Dropouts, motion, and the resonant filter shape the damaged signal."
-          ],
-          [
-            "Time engine and noise",
-            "The chosen echo, modulation, or space engine runs here, followed by noise and optional post compression."
-          ],
-          [
-            "Master EQ"
-          ]
-        ]
-      }
-    ],
-    "merge": "Blend clean guitar and effect",
-    "output": "Master Level → stereo out",
-    "details": [
-      [
-        "Input envelope",
-        "Your pick attack can drive multiple controls while the guitar follows its audio path."
-      ],
-      [
-        "Trails",
-        "A preset can preserve the processed tail after bypass."
-      ]
-    ],
-    "sources": [
-      "software/HothouseBundle/slots.cpp",
-      "software/HothouseSignalWreck/engine.h",
-      "software/HothouseSignalWreck/controls.h"
+ "HothouseSignalWreck": {
+  "summary": "A long lo-fi chain damages the guitar in stages, then a time engine adds echo, warble or space before the master blend. The Engine knob picks one of 12 lo-fi characters, which changes what several knobs do.",
+  "input": "Guitar in",
+  "paths": [
+   {
+    "label": "Clean path",
+    "stages": [
+     [
+      "Original guitar"
+     ]
     ]
+   },
+   {
+    "label": "Effect path",
+    "stages": [
+     [
+      "Input and optional compressor",
+      "Compressor runs at the front, or after the time effects and noise when Bus Route is set to Post-Comp.",
+      "Controls: Vary (Main, per engine) · Main right toggle: Bus Route"
+     ],
+     [
+      "Glitch and old-gear voicing",
+      "The glitch section captures or repeats audio, then a vintage tone curve colors it.",
+      "Controls: Old Gear (Shape) · Down right toggle: Glitch Scale · Main mid toggle: Bandwidth (per engine)"
+     ],
+     [
+      "Destruction mixer",
+      "Dirt, bit and sample-rate crushing, plus optional ring, FM or comb effects, blend back with the cleaner signal.",
+      "Controls: Destruct (Main) · Shape mid toggle: Dist Family · Main right toggle: Bus Route"
+     ],
+     [
+      "Failure, tremolo, and filter",
+      "Dropouts, motion and the resonant ladder filter shape the damaged signal.",
+      "Controls: Filter, Mod Depth (Main) · Main LFO Rate, Ladder LFO ±, Main Shape (Down)"
+     ],
+     [
+      "Time engine and noise",
+      "The chosen echo, modulation or space engine runs here, followed by vinyl crackle and noise, then the compressor if it is set to Post-Comp.",
+      "Controls: Time / Decay, Feedback, Vinyl / Noise (Shape) · Time LFO Rate, Time LFO Depth, Time Shape (Down) · Shape right toggle: Time Engine · Down mid toggle: Clock Subdiv · Center left foot: Tap Tempo"
+     ],
+     [
+      "Master EQ"
+     ]
+    ],
+    "returnPath": "Time engine repeats -> Feedback -> back into the time engine"
+   }
+  ],
+  "merge": "Blend clean guitar and effect",
+  "mergeControls": "Mix",
+  "output": "Level -> stereo out",
+  "outputControls": "Level · Left foot: Bypass (Trails)",
+  "details": [
+   [
+    "Engine and envelope",
+    "Engine (12) loads that engine's starting sound. Env Sens lets your pick attack push several settings while you play."
+   ],
+   [
+    "Footswitches",
+    "Main right foot: tap for the engine's Option, hold for its Hold effect. Center right foot hold: Freeze/Brake blends in a frozen reverb cloud. Down page feet step through presets."
+   ],
+   [
+    "Trails",
+    "With Tape, µVerb, delay-type, Storybook or Méteore engines, the echo or reverb tail keeps ringing after bypass."
+   ]
+  ],
+  "sources": [
+   "software/HothouseBundle/slots.cpp",
+   "software/HothouseSignalWreck/controls.h",
+   "software/HothouseSignalWreck/engine.h"
+  ],
+  "revision": "checked against public source at main 1bc1fd1 (2026-12-07)"
+ },
+ "HothouseBackscatter": {
+  "summary": "Each side of the stereo signal has its own clocked memory. Two fading slices read the memory back, forward, reversed or shuffled.",
+  "input": "Stereo in",
+  "paths": [
+   {
+    "label": "Clean path",
+    "stages": [
+     [
+      "Original guitar"
+     ]
+    ]
+   },
+   {
+    "label": "Effect path",
+    "stages": [
+     [
+      "Clocked sampling",
+      "Guitar is sampled at the clock speed. A slow clock sounds darker and rougher.",
+      "Controls: Clock (Main)"
+     ],
+     [
+      "Record into memory",
+      "New guitar plus any Loop feedback is written into memory. Grit lowers the bit depth of what is stored.",
+      "Controls: Loop (Main) · Grit (Shape) · Right foot: Hold, Hold type (Shape)"
+     ],
+     [
+      "Read two fading slices",
+      "Time sets the delay below noon and stretches toward a freeze above noon. Mod wobbles pitch.",
+      "Controls: Time, Mod (Main) · Grain size, Spread, Mod speed (Shape) · Mid toggle: Direction · Right toggle: Octave"
+     ],
+     [
+      "Smooth and filter",
+      "The playback is smoothed and passed through a low-pass tone filter.",
+      "Controls: Tone (Shape)"
+     ]
+    ],
+    "returnPath": "Loop clockwise: stored audio repeats in memory. Loop counter-clockwise: slice playback -> back into memory"
+   }
+  ],
+  "merge": "Mix clean guitar and effect",
+  "mergeControls": "Mix",
+  "output": "Level -> soft limit -> stereo out",
+  "outputControls": "Level · Left foot: Bypass",
+  "details": [
+   [
+    "Hold",
+    "Right foot holds the memory. Hold type picks direct feedback, a repeating loop, or a loop with new guitar muted. Tap to latch, hold over 0.5 s for momentary."
+   ],
+   [
+    "Shape toggles",
+    "Shape mid toggle is Bypass trails (Trails on or Hard cut). Shape right toggle is Memory: on Clear, changing Direction wipes the memory; on Keep it stays."
+   ]
+  ],
+  "sources": [
+   "software/HothouseBundle/slots.cpp",
+   "software/HothouseBackscatter/controls.h",
+   "software/Backscatter/engine.h",
+   "software/Backscatter/controls.h"
+  ],
+  "revision": "checked against public source at main 1bc1fd1 (2026-12-07)"
+ },
+ "HothouseDriftLoom": {
+  "summary": "The Mutable Instruments Beads engine records your guitar into memory and plays it back as grains, or as a stereo delay when Size / Delay is at 100%. The grains are blended with the dry guitar, then pass through a limiter and reverb.",
+  "input": "Guitar in",
+  "paths": [
+   {
+    "label": "Clean path",
+    "stages": [
+     [
+      "Original guitar (12-bit in Clouds 32k, mu-law coloured in dirty tape)"
+     ]
+    ]
+   },
+   {
+    "label": "Effect path",
+    "stages": [
+     [
+      "Feedback mix",
+      "The incoming guitar is added to the grain output fed back from memory, then limited.",
+      "Controls: Feedback (Shape)"
+     ],
+     [
+      "Record into memory",
+      "Quality sets the sample rate and grit of the memory. Freeze stops recording so the grains keep replaying what is held.",
+      "Controls: Mid toggle: Quality · Shape Mid toggle: clean or dirty tape · Shape Right toggle: stereo, mono memory, or one grain at a time · Right foot: Freeze"
+     ],
+     [
+      "Play grains or delay taps",
+      "Density sets how often grains start. Time, Size and Shape set where each grain reads, how long it is and its envelope. Pitch transposes it. Size at 100% switches to a stereo delay.",
+      "Controls: Time, Density, Size / Delay, Shape (Main) · Pitch, Time rand, Size rand, Pitch rand (Shape) · Right toggle: Seed · Right foot hold: seed grains"
+     ]
+    ],
+    "returnPath": "Grain output -> DC filter and low-pass -> Feedback -> back into the memory input"
+   }
+  ],
+  "merge": "Blend dry guitar and grains",
+  "mergeControls": "Mix",
+  "output": "Tape wow and flutter (dirty tape only) -> limiter -> reverb -> limiter -> Level -> stereo out",
+  "outputControls": "Reverb (Shape) · Level (Main) · Left foot: Bypass",
+  "details": [
+   [
+    "Quality",
+    "Clean 48k is clean digital, Clouds 32k is gritty vintage digital, Tape 24k is tape. The Shape page Mid toggle picks clean tape (up) or dirty tape with wow and flutter (center or down)."
+   ],
+   [
+    "Seed",
+    "Latched (up or down) starts grains automatically. Manual (center) only seeds grains while you hold the Right footswitch."
+   ],
+   [
+    "Footswitches",
+    "Tap Left for Bypass: the original guitar passes with no trails. Tap Right to toggle Freeze."
+   ]
+  ],
+  "sources": [
+   "software/HothouseBundle/slot_driftloom.cpp",
+   "software/HothouseDriftLoom/controls.h",
+   "software/HothouseDriftLoom/upstream/beads/dsp/processor.cc",
+   "software/HothouseDriftLoom/upstream/beads/dsp/granular_processor.h"
+  ],
+  "revision": "checked against public source at main 1bc1fd1 (2026-12-07)"
+ },
+ "HothouseBloom": {
+  "summary": "Forward and reverse tape-style echoes pass through grit and a room sound. Left and right each run their own copy, slightly offset for width.",
+  "input": "Guitar in",
+  "paths": [
+   {
+    "label": "Clean path",
+    "stages": [
+     [
+      "Original guitar"
+     ]
+    ]
+   },
+   {
+    "label": "Effect path",
+    "stages": [
+     [
+      "Record into delay memory",
+      "Guitar plus the echo return is written to tape. Freeze or Stutter stops new writing.",
+      "Controls: Delay (Main) · Right foot: Freeze / Stutter"
+     ],
+     [
+      "Read echoes forward, backward or both",
+      "Direction picks forward, an even weave of both, or reverse. Tape depth wobbles the echo time.",
+      "Controls: Reverse span (Main) · Reverse pitch, Tape depth, Tape / repeat rate (Shape) · Mid toggle: Direction"
+     ],
+     [
+      "Smear and darken the repeats",
+      "Smear adds two nearby echo taps. A filter darkens the sound before it feeds back.",
+      "Controls: Erosion tone (Shape) · Right toggle: Smear"
+     ],
+     [
+      "Add frozen layers and fuzz",
+      "Freeze lets three short loops of the guitar keep circling. Fuzz drives everything that follows.",
+      "Controls: Fuzz (Main) · Right foot: Freeze / Stutter"
+     ],
+     [
+      "Room reverb",
+      "The room is blended in on top of the echoes.",
+      "Controls: Room decay, Room (Shape)"
+     ]
+    ],
+    "returnPath": "Darkened echo -> Feedback -> back into delay memory"
+   }
+  ],
+  "merge": "Mix clean guitar and effect",
+  "mergeControls": "Mix",
+  "output": "Level -> stereo out",
+  "outputControls": "Level · Left foot: Bypass / Slam",
+  "details": [
+   [
+    "Hold gestures",
+    "Hold Left for Slam, which pushes the echo return close to runaway. Hold Right for Stutter, which repeats a short slice of the delay memory; Tape / repeat rate sets the slice length."
+   ],
+   [
+    "Room path toggle",
+    "On the Shape page the Mid toggle sets where the room sits: after the echoes, hearing the guitar before the delay, or after the echoes with a pulsing swell. The Shape page Right toggle does nothing."
+   ]
+  ],
+  "sources": [
+   "software/HothouseBundle/slots.cpp",
+   "software/HothouseBloom/controls.h",
+   "software/MemoryBloom/engine.h",
+   "software/series/audio-support.h"
+  ],
+  "revision": "checked against public source at main 1bc1fd1 (2026-12-07)"
+ },
+ "HothouseAfterimage": {
+  "summary": "Four effect sections run in a fixed order: Character, Movement, Diffusion, Texture. A clean path sits beside them, and a tone tilt finishes the effect before the blend.",
+  "input": "Guitar in",
+  "paths": [
+   {
+    "label": "Clean path",
+    "stages": [
+     [
+      "Original guitar"
+     ]
+    ]
+   },
+   {
+    "label": "Effect path",
+    "stages": [
+     [
+      "Sweeten",
+      "Gentle tape warmth and glue compression.",
+      "Controls: Sweeten (Shape)"
+     ],
+     [
+      "Character",
+      "Drive, Fuzz or Swell.",
+      "Controls: Character (Main) · Main mid toggle: Character"
+     ],
+     [
+      "Movement",
+      "Vibrato, Phaser or Tremolo.",
+      "Controls: Movement (Main) · Move speed, Drift (Shape) · Main right toggle: Movement"
+     ],
+     [
+      "Diffusion",
+      "Cascade delay, Space reverb, or reverse delay.",
+      "Controls: Diff time, Diff feedback (Main) · Diffusion (Shape) · Shape mid toggle (code: Cascade / Space / Reverse)"
+     ],
+     [
+      "Texture",
+      "Cassette, Broken or Filter.",
+      "Controls: Texture (Shape) · Shape right toggle (code: Cassette / Broken / Filter)"
+     ],
+     [
+      "Tone tilt",
+      "Darker or brighter.",
+      "Controls: Tilt EQ (Shape)"
+     ]
+    ],
+    "returnPath": "Delay repeats cross left/right -> Diff feedback -> back into delay (Cascade and Reverse); Space recirculates inside its reverb"
+   }
+  ],
+  "merge": "Blend clean guitar and effect",
+  "mergeControls": "Mix",
+  "output": "Level -> stereo out",
+  "outputControls": "Level · Left foot: Bypass",
+  "details": [
+   [
+    "Gesture",
+    "Right foot tap turns Gesture on or off. It adds Movement, Diffusion and Texture, freezes the Cascade or Reverse delay memory, and pushes Space toward an endless hold."
+   ],
+   [
+    "Drift",
+    "Slowly wobbles the Movement speed and the Cascade delay time."
+   ]
+  ],
+  "sources": [
+   "software/HothouseBundle/slots.cpp",
+   "software/HothouseAfterimage/controls.h",
+   "software/HothouseAfterimage/engine.h"
+  ],
+  "revision": "checked against public source at main 1bc1fd1 (2026-12-07)"
+ },
+ "HothousePrismWake": {
+  "summary": "Records guitar into a stereo memory, then replays short fragments in one of 12 patterns and sends them into a stereo reverb.",
+  "input": "Stereo in",
+  "paths": [
+   {
+    "label": "Clean path",
+    "stages": [
+     [
+      "Original guitar"
+     ]
+    ]
+   },
+   {
+    "label": "Effect path",
+    "stages": [
+     [
+      "Record into memory",
+      "Guitar plus filtered fragment playback is written into a 4-second stereo memory. Hold/Freeze stops new writing.",
+      "Controls: Repeats (Main) · Right foot: Hold / Freeze"
+     ],
+     [
+      "Play and place fragments",
+      "The pattern sets when fragments start, how long they last, their pitch and direction, and where they sit in stereo. Some patterns also start a fragment on each new note.",
+      "Controls: Time, Activity (Main) · Shimmer, Spread, Mod depth, Mod rate (Shape) · Mid toggle: Family · Right toggle: Style · Shape mid toggle: Engine bank"
+     ],
+     [
+      "Warm low-pass filter",
+      "A darkening filter shapes the mixed fragments.",
+      "Controls: Filter (Shape)"
+     ],
+     [
+      "Stereo space",
+      "Fragments and a little live guitar feed the reverb. Space blends the reverb in.",
+      "Controls: Space (Main) · Space decay, Filter (Shape)"
+     ]
+    ],
+    "returnPath": "Filtered fragments -> Repeats -> back into memory"
+   }
+  ],
+  "merge": "Mix clean guitar and effect",
+  "mergeControls": "Mix",
+  "output": "Level -> stereo out",
+  "outputControls": "Level · Left foot: Bypass",
+  "details": [
+   [
+    "Patterns",
+    "Family (Micro-Loop, Granule, Glitch) and Style (A, B, C) pick 9 core patterns. Engine bank on the Shape page switches to Multi-Delay (Pattern, Warp) or Reverse."
+   ],
+   [
+    "Trails",
+    "Shape right toggle: Trails on lets fragments fade after bypass; Hard cut stops them."
+   ]
+  ],
+  "sources": [
+   "software/HothouseBundle/slots.cpp",
+   "software/HothousePrismWake/controls.h",
+   "software/HothousePrismWake/engine.h"
+  ],
+  "revision": "checked against public source at main 1bc1fd1 (2026-12-07)"
+ },
+ "HothouseSpliceRelay": {
+  "summary": "The wrapper sums left and right into one rolling recording, plays it back as slices, pitched reads or grains (16 algorithms), and sends the same result to both outputs.",
+  "input": "Left and right summed",
+  "paths": [
+   {
+    "label": "Clean path",
+    "stages": [
+     [
+      "Input after trim"
+     ]
+    ]
+   },
+   {
+    "label": "Effect path",
+    "stages": [
+     [
+      "Input trim",
+      "Sets the level going into both the recording and the clean blend.",
+      "Controls: Input trim (Shape)"
+     ],
+     [
+      "Write into rolling memory",
+      "Loop sets how much stored audio stays in the recording. Full Loop freezes new writes.",
+      "Controls: Loop · Right toggle: Infinity (Freeze / Loop knob / Overdub) · Right foot: Infinity"
+     ],
+     [
+      "Read fragments or playheads",
+      "The chosen algorithm reads one-shot slices, speed-controlled heads, or overlapping grains. P1 and P2 set that algorithm's two hidden parameters.",
+      "Controls: P1, P2 (Main) · Browse page center: Algorithms"
+     ],
+     [
+      "Apply Loop output gate, then tone",
+      "In this version the gate changes what you hear and what reaches the processed feedback path. EQ tilts the tone darker or brighter.",
+      "Controls: Loop · EQ (Shape)"
+     ]
+    ],
+    "returnPath": "Gated and EQ'd playback -> FEEB -> rolling memory"
+   }
+  ],
+  "merge": "Blend clean guitar and effect",
+  "mergeControls": "Mix",
+  "output": "Volume -> same mix to both outputs",
+  "outputControls": "Volume · Left foot: Bypass",
+  "details": [
+   [
+    "Two returns",
+    "Loop preserves stored audio. FEEB separately returns filtered playback into the recording."
+   ],
+   [
+    "Infinity",
+    "Tap the right foot to latch Infinity or hold it for a momentary override. With the right toggle up it freezes the recording; down it overdubs quietly on top; center leaves the Loop knob in charge (Infinity off)."
+   ],
+   [
+    "Browse page",
+    "On the Browse page the middle toggle picks what the feet do: up steps presets, center steps the 16 algorithms, down holds Infinity on. On Main and Shape the middle toggle has no effect."
+   ]
+  ],
+  "sources": [
+   "software/HothouseBundle/slots.cpp",
+   "software/HothouseSpliceRelay/controls.h",
+   "software/SpliceRelayPedal/controls.h",
+   "software/SpliceRelay/engine.h"
+  ],
+  "revision": "checked against public source at main 1bc1fd1 (2026-12-07)"
+ },
+ "HothouseFaultGarden": {
+  "summary": "A delay reader makes intentional skips, stalls, repeats and dropouts. Bit crush, drive, a tone filter and a small room shape the damaged repeats.",
+  "input": "Guitar in",
+  "paths": [
+   {
+    "label": "Clean path",
+    "stages": [
+     [
+      "Original guitar"
+     ]
+    ]
+   },
+   {
+    "label": "Effect path",
+    "stages": [
+     [
+      "Record into delay memory",
+      "Guitar plus the feedback return, gently saturated. Recording pauses on Freeze or Burst.",
+      "Controls: Feedback (Main) · Right foot: Freeze (tap) / Burst (hold)"
+     ],
+     [
+      "Read two overlapping fragments",
+      "Two crossfaded heads read back from Delay time. Grain span sets fragment length and Grain pitch the playback speed. Timed faults can drop out, repeat, skip, desync, bit-slip or stall a fragment.",
+      "Controls: Delay, Grain span (Main) · Grain pitch, Fault rate, Fault duration (Shape) · Mid toggle: Direction · Right toggle: Fault palette · Shape Right toggle: octave up · Left foot hold: Slam"
+     ],
+     [
+      "Add grit and tone",
+      "Optional bit crush, then drive matched to the incoming level, then a low-pass tone filter. Word damage sets the drive and bit depth.",
+      "Controls: Word damage (Main) · Tone (Shape) · Shape Right toggle: bit crush"
+     ],
+     [
+      "Blend room reverb",
+      "A small room hears either the processed fragments or the sound entering the delay. Room sets how much room is heard.",
+      "Controls: Room decay, Room (Shape) · Shape Mid toggle: room path"
+     ]
+    ],
+    "returnPath": "Toned fragments + part of the room -> DC filter -> Feedback -> back into delay memory"
+   }
+  ],
+  "merge": "Blend clean guitar and effect",
+  "mergeControls": "Mix",
+  "output": "Soft limiter -> Level -> stereo out",
+  "outputControls": "Level (Main) · Left foot: Bypass (tap) / Slam (hold)",
+  "details": [
+   [
+    "Slam and Burst",
+    "Hold Left for Slam: faults fire rapidly and feedback jumps up. Hold Right for Burst: recording stops and one fragment repeats."
+   ],
+   [
+    "Room path",
+    "Shape page Mid toggle: up sends the processed fragments to the room, center sends the sound entering the delay, down sends the fragments and dips the room during dropouts and stalls."
+   ],
+   [
+    "Bit slips",
+    "A bit slip is heard once. It never goes into the room or the feedback loop."
+   ]
+  ],
+  "sources": [
+   "software/HothouseBundle/slots.cpp",
+   "software/HothouseFaultGarden/controls.h",
+   "software/FaultGarden/engine.h",
+   "software/series/audio-support.h"
+  ],
+  "revision": "checked against public source at main 1bc1fd1 (2026-12-07)"
+ },
+ "HothouseFractureHall": {
+  "summary": "Granular fragments and a hall reverb share a feedback path. The Shape page Mid toggle moves the hall before, after or beside the fragments.",
+  "input": "Guitar in",
+  "paths": [
+   {
+    "label": "Clean path",
+    "stages": [
+     [
+      "Original guitar"
+     ]
+    ]
+   },
+   {
+    "label": "Effect path",
+    "stages": [
+     [
+      "Write the fragment and delay memory",
+      "Guitar plus the effect return is recorded. Freeze or Stutter stops new writing.",
+      "Controls: Delay time (Main) · Right foot: Freeze / Stutter"
+     ],
+     [
+      "Read and assemble fragments",
+      "Forward blends a plain delay tap with the grains. The other directions use only the grains.",
+      "Controls: Grain size (Main) · Pitch, Disorder, Repeat length (Shape) · Mid toggle: Direction · Right toggle: Texture"
+     ],
+     [
+      "Fuzz, optional bit crush, and tone",
+      "Fuzz drives the fragments. Bit crush only runs when the Shape page Right toggle selects it.",
+      "Controls: Fuzz (Main) · Tone (Shape)"
+     ],
+     [
+      "Hall reverb on the chosen route",
+      "The hall can feed the memory, follow the fragments, or hear the input in parallel.",
+      "Controls: Reverb decay, Reverb (Shape)"
+     ]
+    ],
+    "returnPath": "Effect output (hall included) -> Feedback -> back into fragment and delay memory"
+   }
+  ],
+  "merge": "Mix clean guitar and effect",
+  "mergeControls": "Mix",
+  "output": "Soft limiter -> Level -> stereo out",
+  "outputControls": "Level · Left foot: Bypass / Slam",
+  "details": [
+   [
+    "Freeze and hold gestures",
+    "Freeze holds the fragment memory and lets the hall ring on. Hold Left for Slam (more feedback and disorder); hold Right for Stutter, which re-grabs and repeats a slice."
+   ],
+   [
+    "Shape page toggles",
+    "On the Shape page the Mid toggle sets the hall route and the Right toggle adds extras: none, bit crush, or random octave grains. The editor labels these Direction and Texture."
+   ]
+  ],
+  "sources": [
+   "software/HothouseBundle/slots.cpp",
+   "software/HothouseFractureHall/controls.h",
+   "software/FractureHall/engine.h",
+   "software/FractureHall/grains.h"
+  ],
+  "revision": "checked against public source at main 1bc1fd1 (2026-12-07)"
+ },
+ "HothouseCutSequence": {
+  "summary": "A slice repeater, a resonant filter and a delay run in one of six orders, then the effect level is set before the blend with the clean guitar.",
+  "input": "Guitar in",
+  "paths": [
+   {
+    "label": "Clean path",
+    "stages": [
+     [
+      "Original guitar"
+     ]
+    ]
+   },
+   {
+    "label": "Effect path",
+    "stages": [
+     [
+      "Buffer (slice repeater)",
+      "Captures a slice and repeats it, at -2x to +2x speed.",
+      "Controls: Buf Size, Repeats, Speed Ratio (Main) · Size Mod ±, Speed Mod ± (Shape) · LFO 1 Rate, Rep Mod ± (Down) · Right foot: Re-Slice / Hold Freeze"
+     ],
+     [
+      "Filter",
+      "Resonant lowpass, bandpass, highpass or notch.",
+      "Controls: Cutoff (Main) · Resonance (Shape) · LFO 2 Rate, Filter Mod ± (Down) · Mid toggle: Filter Type"
+     ],
+     [
+      "Delay",
+      "Up to about 950 ms, with its own feedback and blend.",
+      "Controls: Delay Time, Delay Feed, Delay Mix (Shape) · LFO 3 Rate, Delay Mod ± (Down)"
+     ],
+     [
+      "Effect level",
+      "The processed chain has its own gain before Mix.",
+      "Controls: Level (Main)"
+     ]
+    ],
+    "returnPath": "Delay out -> Delay Feed -> back into delay"
+   }
+  ],
+  "merge": "Blend clean guitar and effect",
+  "mergeControls": "Mix",
+  "output": "Stereo out",
+  "outputControls": "Left foot: Bypass",
+  "details": [
+   [
+    "Orders",
+    "Main right toggle picks Buffer -> Filter -> Delay, Buffer -> Delay -> Filter, or Filter -> Buffer -> Delay. With the Down page right toggle in the center, it picks Filter -> Delay -> Buffer, Delay -> Filter -> Buffer, or Delay -> Buffer -> Filter instead."
+   ],
+   [
+    "LFO shapes",
+    "Shape right toggle sets the shape of LFOs 1 and 2 (drift, sine/triangle, stepped/saw). Down right toggle sets LFO 3's shape; in its down position Filter Type's third choice becomes notch instead of highpass."
+   ],
+   [
+    "Buffer",
+    "Tap the right foot for a fresh slice; hold it to freeze the current slice."
+   ]
+  ],
+  "sources": [
+   "software/HothouseBundle/slots.cpp",
+   "software/HothouseCutSequence/controls.h",
+   "software/HothouseCutSequence/engine.h"
+  ],
+  "revision": "checked against public source at main 1bc1fd1 (2026-12-07)"
+ },
+ "HothouseColdArchive": {
+  "summary": "The left input feeds a stereo Drift reverb and two independent loopers that wear down over time.",
+  "input": "Left guitar input",
+  "paths": [
+   {
+    "label": "Clean path",
+    "stages": [
+     [
+      "Original guitar unless Kill dry is on"
+     ]
+    ]
+   },
+   {
+    "label": "Effect path",
+    "stages": [
+     [
+      "Drift reverb",
+      "A stereo plate-style reverb. It can also feed the loop recorders.",
+      "Controls: Drift mix (Main) · Shape right toggle: Dry & Stereo (mono option)"
+     ],
+     [
+      "Record two loops",
+      "Each loop records clean guitar or guitar with Drift.",
+      "Controls: Shape mid toggle: Record source · Left foot: Loop 1 Rec / Clear · Right foot: Loop 2 Rec / Clear"
+     ],
+     [
+      "Play Loop 1",
+      "Plays at one or two speeds at once.",
+      "Controls: Loop 1 mode (Main)"
+     ],
+     [
+      "Play Loop 2",
+      "Sequence cycles half, normal and double speed. Chop plays sections in random order. Plus reverses Sequence or gives each Chop section a random speed and direction.",
+      "Controls: Loop 2 mode (Main) · Mid toggle: Loop 2 style · Right toggle: Loop 2 extra"
+     ],
+     [
+      "Refract wear",
+      "Slowly dulls, roughens and drops out a working copy of each loop. Unbend restores the original.",
+      "Controls: Refract (Main)"
+     ]
+    ]
+   }
+  ],
+  "merge": "Sum direct guitar, Drift reverb, and both loops",
+  "mergeControls": "Drift mix, Loop 1 mix (Main) · Loop 2 mix (Shape)",
+  "output": "Level -> stereo out",
+  "outputControls": "Level",
+  "details": [
+   [
+    "Footswitches",
+    "Tap to record, play, or overdub each loop. Hold 2 s to clear. Press both together to Unbend."
+   ],
+   [
+    "Dry & Stereo",
+    "Shape right toggle: dry on with stereo Drift, Kill dry, or dry on with mono Drift. Both loops play in the centre of both outputs."
+   ]
+  ],
+  "sources": [
+   "software/HothouseBundle/slots.cpp",
+   "software/HothouseColdArchive/controls.h",
+   "software/ColdArchiveSeed12/engine.h"
+  ],
+  "revision": "checked against public source at main 1bc1fd1 (2026-12-07)"
+ },
+ "HothouseLanes": {
+  "summary": "Each channel has two capture voices triggered by guitar attacks: a longer Glitch voice and a short Freeze voice, each played back plain and pitch-shifted by a musical interval.",
+  "input": "Guitar in (left and right processed separately)",
+  "paths": [
+   {
+    "label": "Clean path",
+    "stages": [
+     [
+      "Original guitar"
+     ]
+    ]
+   },
+   {
+    "label": "Effect path",
+    "stages": [
+     [
+      "Detect attacks and capture",
+      "Each new note starts a fresh Glitch capture (Size long) and a short 60 ms Freeze capture. The voices record independently.",
+      "Controls: Size (Main) · Sensitivity (Shape) · Right toggle (Shape): Capture range"
+     ],
+     [
+      "Play normal and shifted reads",
+      "Interval picks one of 11 musical steps in the chosen key; Pitch mix blends the plain and shifted readings. Animation can add a slow wobble or a doubled read.",
+      "Controls: Interval (Main) · Pitch mix (Shape) · Mid toggle (Main): Key · Mid toggle (Shape): Animation"
+     ],
+     [
+      "Loop errors and sustain",
+      "At each loop boundary Error can jump the playhead, mute a pass, or change speed and direction. Sustain sets how long a voice keeps playing after its capture.",
+      "Controls: Error, Sustain (Main) · Right toggle (Main): Error type"
+     ],
+     [
+      "Blend and duck the voices",
+      "Glitch / Freeze balances the two voices and Ducking turns playback down while you play loudly.",
+      "Controls: Glitch / Freeze, Ducking (Shape)"
+     ]
+    ]
+   }
+  ],
+  "merge": "Blend clean guitar and effect",
+  "mergeControls": "Mix",
+  "output": "Level -> stereo out",
+  "outputControls": "Level · Left foot: Glitch / Lock · Right foot: Freeze / Lock",
+  "details": [
+   [
+    "Feet",
+    "Tap the left foot to turn the Glitch voice on or off and the right foot for the Freeze voice. With both off the pedal passes clean guitar."
+   ],
+   [
+    "Hold",
+    "Holding a foot for 0.3 s locks that voice, so it keeps its current capture when the next attack arrives, until you let go."
+   ],
+   [
+    "Shape toggles",
+    "On Shape the middle toggle sets Animation (up wobble, center off, down doubled read) and the right toggle's center position doubles the capture length (Capture range)."
+   ]
+  ],
+  "sources": [
+   "software/HothouseBundle/slots.cpp",
+   "software/HothouseLanes/controls.h",
+   "software/Lanes/controls.h",
+   "software/Lanes/engine.h"
+  ],
+  "revision": "checked against public source at main 1bc1fd1 (2026-12-07)"
+ },
+ "HothouseStillCurrent": {
+  "summary": "Each picked note captures fresh audio into two voices: a Glitch loop that can jump, mute or change speed, and a short Freeze loop smoothed into a pad. The voices are blended, ducked under your playing and mixed with the dry guitar.",
+  "input": "Guitar in",
+  "paths": [
+   {
+    "label": "Clean path",
+    "stages": [
+     [
+      "Original guitar"
+     ]
+    ]
+   },
+   {
+    "label": "Effect path",
+    "stages": [
+     [
+      "Capture Glitch and Freeze voices",
+      "A new note makes both voices record. Glitch records a length set by Size; Freeze records a short fixed slice. Holding a footswitch locks that voice so new notes do not replace it.",
+      "Controls: Sensitivity (Shape) · Size (Main) · Shape Right toggle: capture range · Left foot hold: lock Glitch · Right foot hold: lock Freeze"
+     ],
+     [
+      "Read loops and octave voices",
+      "Each voice loops its recording. Octave blends in an octave down (left) or up (right). Error sets how often Glitch jumps, mutes or changes speed at its loop edge.",
+      "Controls: Octave, Error (Main) · Mid toggle: Error type · Shape Mid toggle: animation"
+     ],
+     [
+      "Smooth Freeze into a pad",
+      "Freeze crossfades its loop edges, then a small diffuser and low-pass soften it into a pad."
+     ],
+     [
+      "Shape the texture",
+      "Above noon adds drive; below noon lowers the update rate for a crunchy sound.",
+      "Controls: Texture (Shape)"
+     ],
+     [
+      "Voice length and blend",
+      "Sustain sets how long a voice plays after capture (full = forever) and Fade how fast it fades. Glitch / Freeze balances the voices; Ducking lowers them while you play.",
+      "Controls: Sustain (Main) · Glitch / Freeze, Ducking (Shape) · Right toggle: Fade · Left foot: Glitch on/off · Right foot: Freeze on/off"
+     ]
+    ]
+   }
+  ],
+  "merge": "Blend clean guitar and effect",
+  "mergeControls": "Mix (same knob on Main and Shape)",
+  "output": "Level -> stereo out",
+  "outputControls": "Level (same knob on Main and Shape)",
+  "details": [
+   [
+    "Footswitches",
+    "Tap Left or Right to switch the Glitch or Freeze voice on or off. With both off, only the dry guitar passes."
+   ],
+   [
+    "Hold",
+    "While you hold a footswitch, that voice keeps its recording and keeps playing. Release to unlock."
+   ],
+   [
+    "Shape page toggles",
+    "Mid sets animation: up is a slow pitch wobble, center is none, down is chorus. Right in the center doubles the capture lengths."
+   ]
+  ],
+  "sources": [
+   "software/HothouseBundle/slots.cpp",
+   "software/HothouseStillCurrent/controls.h",
+   "software/StillCurrent/engine.h"
+  ],
+  "revision": "checked against public source at main 1bc1fd1 (2026-12-07)"
+ },
+ "HothouseArcadeRelay": {
+  "summary": "A six-step sequencer animates pitch, filter or sample rate while a stutter, drive, bit crusher and resonant filter shape the guitar.",
+  "input": "Guitar in",
+  "paths": [
+   {
+    "label": "Clean path",
+    "stages": [
+     [
+      "Original guitar"
+     ]
+    ]
+   },
+   {
+    "label": "Effect path",
+    "stages": [
+     [
+      "Stutter buffer",
+      "A hard pick triggers a repeat of the freshest slice. Holding Right freezes the buffer.",
+      "Controls: Stutter (Main) · Right foot: Tap / Hold Freeze"
+     ],
+     [
+      "Six-step sequencer",
+      "Steps can be skipped or muted. Seq Type picks what the steps move.",
+      "Controls: Pattern, Seq Depth, Tempo, Seq Rate (Shape) · Mid toggle: Seq Type · Right toggle: Play · Right foot: Tap tempo"
+     ],
+     [
+      "Pitch shift and drive",
+      "Pitch shift only runs when the sequencer moves pitch. Drive then saturates the signal.",
+      "Controls: Drive (Shape)"
+     ],
+     [
+      "Sample-rate and bit reduction",
+      "Rate lowers the sample clock; Bits lowers the resolution.",
+      "Controls: Rate, Bits (Main)"
+     ],
+     [
+      "Resonant filter, step gate and stereo",
+      "A 4-pole filter shapes the result, then muted steps gate it.",
+      "Controls: Filter (Main) · Reso (Shape)"
+     ]
+    ]
+   }
+  ],
+  "merge": "Mix clean guitar and effect",
+  "mergeControls": "Mix",
+  "output": "Level and soft clipping -> stereo out",
+  "outputControls": "Level · Left foot: Bypass",
+  "details": [
+   [
+    "Right foot",
+    "Tap Right twice to set the tempo; turning Tempo clears it. Hold Right to freeze the stutter buffer."
+   ],
+   [
+    "Shape page toggles",
+    "On the Shape page the Mid toggle picks the filter type (low-pass, band-pass, or envelope wah) and the Right toggle picks stereo (wide, ping-pong, or mono). The editor labels these Seq Type and Play."
+   ]
+  ],
+  "sources": [
+   "software/HothouseBundle/slots.cpp",
+   "software/HothouseArcadeRelay/controls.h",
+   "software/HothouseArcadeRelay/engine.h"
+  ],
+  "revision": "checked against public source at main 1bc1fd1 (2026-12-07)"
+ },
+ "HothouseDustCircuit": {
+  "summary": "A short memory records the guitar, and overlapping slices are read back, optionally pitch-shifted. Left and right follow the same route independently.",
+  "input": "Guitar in",
+  "paths": [
+   {
+    "label": "Clean path",
+    "stages": [
+     [
+      "Original guitar"
+     ]
+    ]
+   },
+   {
+    "label": "Effect path",
+    "stages": [
+     [
+      "Record into short memory",
+      "Freeze holds what is already recorded.",
+      "Controls: Auto-freeze (Shape) · Right foot: Freeze / Stutter"
+     ],
+     [
+      "Read short slices",
+      "Engine sets where slices are read and whether their pitch changes.",
+      "Controls: Delay time, Grain size, Density (Main) · Pitch, Motion rate, Reverse chance, Modulation (Shape) · Main mid toggle: Engine · Main right toggle: Motion · Shape mid toggle (code: pitch steps) · Left foot hold: Scatter"
+     ],
+     [
+      "Blend the slices",
+      "The ends fade in and out so slices overlap smoothly."
+     ],
+     [
+      "Soften peaks",
+      "Keeps the effect from jumping in volume."
+     ]
+    ],
+    "returnPath": "Delayed read or blended slices -> repeat filter -> feedback -> back to memory"
+   }
+  ],
+  "merge": "Mix clean guitar and effect",
+  "mergeControls": "Mix",
+  "output": "Level -> stereo out",
+  "outputControls": "Level · Left foot: Bypass",
+  "details": [
+   [
+    "Feedback loop",
+    "Feedback and Repeat filter shape the loop. The Shape page right toggle picks the source: up feeds back a read at the delay time, center or down feeds back the blended slices (cascading pitch)."
+   ],
+   [
+    "Motion",
+    "Random scatters slice positions and can jump between pitches. Density alternates a slight pitch wobble. LFO sweeps the read position and, in the pitch engines, bends pitch."
+   ],
+   [
+    "Freeze, Stutter and Scatter",
+    "Freeze pauses recording while playback continues. Hold the right foot to Stutter on one spot, hold the left foot to Scatter. After bypass the slices already playing ring out."
+   ]
+  ],
+  "dynamic": {
+   "modeSwitch": 0,
+   "modes": [
+    [
+     "Delay",
+     "Read from the delay time at the original pitch. Motion can scatter or sweep the starting point."
+    ],
+    [
+     "Pitch delay",
+     "Read from the delay time and change the pitch of the slices."
+    ],
+    [
+     "Pitch",
+     "Read from recent audio in the memory and change the pitch of the slices."
+    ]
+   ],
+   "feedbackSwitch": 3,
+   "feedbackSourceBySwitch": [
+    "Delayed read",
+    "Blended slices",
+    "Blended slices"
+   ],
+   "returnPathTemplate": "{source} -> repeat filter -> feedback -> back to memory"
   },
-  "HothouseBackscatter": {
-    "summary": "Each guitar channel has its own clocked playback memory.",
-    "input": "Guitar in",
-    "paths": [
-      {
-        "label": "Clean path",
-        "stages": [
-          [
-            "Original guitar"
-          ]
-        ]
-      },
-      {
-        "label": "Effect path",
-        "stages": [
-          [
-            "Record into memory",
-            "Clock sets the speed of recording and reading."
-          ],
-          [
-            "Read two fading slices",
-            "Direction selects forward, shuffle, or reverse. Octave sets their playback speed."
-          ],
-          [
-            "Smooth and filter the slices",
-            "The playback is interpolated and filtered before Mix."
-          ]
-        ],
-        "returnPath": "Stored audio or processed playback → record into memory"
-      }
-    ],
-    "merge": "Blend clean guitar and effect",
-    "output": "Output gain → stereo out",
-    "details": [
-      [
-        "Loop",
-        "Turn one way to repeat stored audio. Turn the other way to feed processed playback back into memory."
-      ]
-    ],
-    "sources": [
-      "software/HothouseBundle/slots.cpp",
-      "software/Backscatter/engine.h"
+  "sources": [
+   "software/HothouseBundle/slots.cpp",
+   "software/HothouseDustCircuit/controls.h",
+   "software/DustCircuit/engine.h"
+  ],
+  "revision": "checked against public source at main 1bc1fd1 (2026-12-07)"
+ },
+ "HothousePhantasmagoria": {
+  "summary": "Left and right are summed into a tape-style echo with smear, erosion and an echo-chamber reverb, plus a separate freeze layer. The same mix goes to both outputs.",
+  "input": "Left and right summed",
+  "paths": [
+   {
+    "label": "Clean path",
+    "stages": [
+     [
+      "Original guitar"
+     ]
     ]
-  },
-  "HothouseDriftLoom": {
-    "summary": "A granular processor reshapes recorded audio. The reverb follows the dry and effect blend.",
-    "input": "Guitar in",
-    "paths": [
-      {
-        "label": "Clean path",
-        "stages": [
-          [
-            "Guitar reference shaped by the media setting"
-          ]
-        ]
-      },
-      {
-        "label": "Effect path",
-        "stages": [
-          [
-            "Record and read fragments",
-            "Pitch, time, size, and density shape slices in delay memory."
-          ],
-          [
-            "Select storage character",
-            "Digital, vintage digital, clean tape, and dirty tape use different media settings and feedback behavior."
-          ]
-        ]
-      }
+   },
+   {
+    "label": "Effect path",
+    "stages": [
+     [
+      "Tape-style echo",
+      "Forward and reverse reads share one delay memory. Tape depth and LFO speed add warble.",
+      "Controls: Delay time, Tape depth (Main) · LFO speed (Shape) · Mid toggle: Direction"
+     ],
+     [
+      "Smear and erode repeats",
+      "Smear blends in nearby taps. Erosion darkens and quietens later repeats.",
+      "Controls: Right toggle: Smear · Shape mid toggle: Erosion"
+     ],
+     [
+      "Echo-chamber reverb",
+      "The repeats feed a separate four-tap chamber.",
+      "Controls: Reverb (Main)"
+     ]
     ],
-    "merge": "Blend reference guitar and grains",
-    "output": "Tape wobble if selected → limiter → reverb → Level → stereo out",
-    "details": [
-      [
-        "After the blend",
-        "Dirty Tape adds wow and flutter to the blended signal. The limiter and reverb follow it."
-      ],
-      [
-        "Freeze",
-        "Holds recorded audio for continued playback. The processor can use mono or stereo memory."
-      ]
-    ],
-    "sources": [
-      "software/HothouseBundle/slot_driftloom.cpp",
-      "software/HothouseDriftLoom/upstream/beads/dsp/processor.cc",
-      "software/HothouseDriftLoom/controls.h"
+    "returnPath": "Delay read -> Smear and Erosion -> tone filter -> Feedback -> back into delay"
+   },
+   {
+    "label": "Freeze path",
+    "stages": [
+     [
+      "Freeze voices",
+      "Three short loops hold the incoming guitar. They are added after the clean/effect blend.",
+      "Controls: Right foot: Freeze / Accum · Shape right toggle: Freeze evolution"
+     ]
     ]
-  },
-  "HothouseBloom": {
-    "summary": "Forward and reverse echoes pass through a room sound. The two guitar channels run separately.",
-    "input": "Guitar in",
-    "paths": [
-      {
-        "label": "Clean path",
-        "stages": [
-          [
-            "Original guitar"
-          ]
-        ]
-      },
-      {
-        "label": "Effect path",
-        "stages": [
-          [
-            "Record into delay memory",
-            "Freeze or Burst pauses new writes to the main delay."
-          ],
-          [
-            "Read echoes and spread the repeats",
-            "Direction blends or selects forward and reverse readings. Pattern adds short nearby taps."
-          ],
-          [
-            "Tone and repeat return",
-            "A filter darkens the delay before it feeds back."
-          ],
-          [
-            "Add frozen layers and grit",
-            "Optional drive and bit reduction change the texture."
-          ],
-          [
-            "Blend with the room reverb",
-            "Routing chooses the sound that enters the room."
-          ]
-        ],
-        "returnPath": "Filtered echo → Feedback → delay memory"
-      }
+   }
+  ],
+  "merge": "Mix clean guitar and effect, then add the freeze layer",
+  "mergeControls": "Mix",
+  "output": "Level -> same mix to both outputs",
+  "outputControls": "Level · Left foot: Bypass",
+  "details": [
+   [
+    "Freeze / Accum",
+    "Tap Right to freeze. Hold it while frozen to keep adding new guitar into the held sound."
+   ],
+   [
+    "Feedback",
+    "Smear and Erosion change what goes back into the delay as well as what you hear. High Feedback also adds gentle saturation."
+   ]
+  ],
+  "sources": [
+   "software/HothouseBundle/slots.cpp",
+   "software/HothousePhantasmagoria/controls.h",
+   "software/Phantasmagoria/engine.h"
+  ],
+  "revision": "checked against public source at main 1bc1fd1 (2026-12-07)"
+ },
+ "HothouseGhostReel": {
+  "summary": "A rolling 60-second memory feeds random fragment voices. The fragments join the live guitar, and that combined signal goes into the final echo.",
+  "input": "Guitar in",
+  "paths": [
+   {
+    "label": "Effect path",
+    "stages": [
+     [
+      "Record the live guitar",
+      "Freeze holds the history. The fragment voices read from this memory.",
+      "Controls: Right foot: Loop / Freeze"
+     ],
+     [
+      "Spawn fragment voices",
+      "Up to nine voices pick random pieces of the memory, some at octave or other pitches, some reversed.",
+      "Controls: Fragment length (Main) · Loop speed, Density, Memory pos, Reverse chance, Chance (Shape) · Mid toggle (Shape): Loop pitches"
+     ],
+     [
+      "Shape the fragments",
+      "Bit reduction, a fixed softening filter, and loop reverb only affect the fragment voices.",
+      "Controls: Loop reverb (Shape) · Right toggle (Shape): Grit"
+     ],
+     [
+      "Join fragments with live guitar",
+      "Loop mix sets the fragment level. Turning Loop off removes fragment playback.",
+      "Controls: Loop mix"
+     ],
+     [
+      "Add the echo",
+      "Delay mode can add chorus-like reads or replay little pieces of the echo. Its filter shapes the return.",
+      "Controls: Delay time, Delay filter (Main) · Mid toggle (Main): Delay mode · Right toggle (Main): Delay filter"
+     ]
     ],
-    "merge": "Blend clean guitar and effect",
-    "output": "Level → stereo out",
-    "details": [
-      [
-        "Freeze layers",
-        "Three loops keep recording while off. Freeze lets the captured audio circulate in them."
-      ],
-      [
-        "Burst",
-        "Repeats a short slice from the main delay memory."
-      ]
-    ],
-    "sources": [
-      "software/HothouseBundle/slots.cpp",
-      "software/MemoryBloom/engine.h",
-      "software/HothouseBloom/controls.h"
+    "returnPath": "Filtered echo -> Feedback -> echo memory"
+   }
+  ],
+  "merge": "Sum guitar and loop with the enabled echo",
+  "output": "Level -> stereo out",
+  "outputControls": "Level · Left foot: Delay on/off · Right foot: Loop / Freeze",
+  "details": [
+   [
+    "Freeze",
+    "Hold the right foot for 0.4 s to hold the last 10 s for the fragment voices; it fades back out over 1.5 s on release. The delay is a separate memory."
+   ],
+   [
+    "Delay switch",
+    "Takes the echo out of the output while the combined guitar and loop remain. With both Delay and Loop off the pedal passes clean guitar."
+   ]
+  ],
+  "sources": [
+   "software/HothouseBundle/slots.cpp",
+   "software/HothouseGhostReel/controls.h",
+   "software/GhostReelGuarded/engine.h",
+   "software/GhostReelGuarded/optimized-engine.h"
+  ],
+  "revision": "checked against public source at main 1bc1fd1 (2026-12-07)"
+ },
+ "HothouseLongspan": {
+  "summary": "An independent dry path sits beside a stereo plate reverb (Dattorro design). Dry and Wet are set separately.",
+  "input": "Guitar in",
+  "paths": [
+   {
+    "label": "Clean path",
+    "stages": [
+     [
+      "Original guitar"
+     ]
     ]
-  },
-  "HothouseAfterimage": {
-    "summary": "Four effect sections run in order, with a clean path beside them.",
-    "input": "Guitar in",
-    "paths": [
-      {
-        "label": "Clean path",
-        "stages": [
-          [
-            "Original guitar"
-          ]
-        ]
-      },
-      {
-        "label": "Effect path",
-        "stages": [
-          [
-            "Input compression"
-          ],
-          [
-            "Character",
-            "Drive, Fuzz, or Swell."
-          ],
-          [
-            "Movement",
-            "Vibrato, Phaser, or Tremolo."
-          ],
-          [
-            "Diffusion",
-            "Delay, reverb, or reverse playback."
-          ],
-          [
-            "Texture",
-            "Cassette, Broken, or Filter."
-          ],
-          [
-            "Tone tilt"
-          ]
-        ]
-      }
+   },
+   {
+    "label": "Effect path",
+    "stages": [
+     [
+      "Trim and filter the input",
+      "Left and right are summed, then low-cut and high-cut filters shape the tank feed.",
+      "Controls: Input low cut, Input high cut (Shape) · Input trim (Presets page, cuts 18 dB above half)"
+     ],
+     [
+      "Pre-delay",
+      "Sets the time before the reverb starts.",
+      "Controls: Pre-delay (Main)"
+     ],
+     [
+      "Diffuse the input",
+      "Optional diffusion scatters the feed before it enters the tank.",
+      "Controls: Diffuse input (Presets page) · Right toggle: Input diffuse"
+     ],
+     [
+      "Run the two cross-fed tank lanes",
+      "Size sets the tank length, Decay the sustain and Diffusion the smear. Tank filters and modulation shape the stereo decay.",
+      "Controls: Size, Decay, Diffusion (Main) · Tank low cut, Tank high cut, Mod speed, Mod depth (Shape) · Mod shape, Tuned size, Freeze amt (Presets page) · Mid toggle: Size mode · Right foot: Freeze"
+     ]
     ],
-    "merge": "Blend clean guitar and effect",
-    "output": "Level → stereo out",
-    "details": [
-      [
-        "Gesture",
-        "Adds more Movement, Diffusion, and Texture while held."
-      ],
-      [
-        "Diffusion",
-        "The selected mode determines whether the sound circulates through a delay or a reverb."
-      ]
-    ],
-    "sources": [
-      "software/HothouseBundle/slots.cpp",
-      "software/HothouseAfterimage/engine.h"
+    "returnPath": "Tank delays -> damping and decay -> opposite tank lane"
+   }
+  ],
+  "merge": "Blend clean guitar and reverb",
+  "mergeControls": "Dry, Wet",
+  "output": "Soft saturation (if Soft output is on) or clip -> stereo out",
+  "outputControls": "Soft output (Presets page) · Shape Right toggle: soft output · Left foot: Bypass",
+  "details": [
+   [
+    "Freeze",
+    "Tap Right to latch Freeze, or hold it for a momentary freeze that ends on release. Freeze amt above half also freezes the tank."
+   ],
+   [
+    "Bypass",
+    "The Hothouse wrapper outputs the original stereo guitar directly; the reverb is cut, with no trails."
+   ],
+   [
+    "Presets page",
+    "On Down · Presets the knobs are the fine controls and the footswitches step through presets."
+   ]
+  ],
+  "sources": [
+   "software/HothouseBundle/slot_longspan.cpp",
+   "software/HothouseLongspan/controls.h",
+   "software/LongspanFunBox/engine.h",
+   "software/Longspan/engine.h",
+   "software/Longspan/upstream/src/Plateau/Dattorro.cpp"
+  ],
+  "revision": "checked against public source at main 1bc1fd1 (2026-12-07)"
+ },
+ "NeedleSkip": {
+  "summary": "A recorded or rolling loop is chopped and rearranged in time with the tempo. Left and right each run their own copy.",
+  "input": "Guitar in",
+  "paths": [
+   {
+    "label": "Clean path",
+    "stages": [
+     [
+      "Original guitar"
+     ]
     ]
-  },
-  "HothousePrismWake": {
-    "summary": "The effect records guitar, then rearranges short fragments and adds space.",
-    "input": "Guitar in",
-    "paths": [
-      {
-        "label": "Clean path",
-        "stages": [
-          [
-            "Original guitar"
-          ]
-        ]
-      },
-      {
-        "label": "Effect path",
-        "stages": [
-          [
-            "Record into history",
-            "A small amount of filtered playback feeds back into the individual channel memories."
-          ],
-          [
-            "Read and place fragments",
-            "The pattern sets when slices start, how they play, and where they sit in stereo."
-          ],
-          [
-            "Smooth and filter the fragments",
-            "A darkening filter shapes the mixed fragments."
-          ],
-          [
-            "Send to stereo space",
-            "Fragment playback and a little live guitar feed the reverb. Space blends the reverb back in."
-          ]
-        ],
-        "returnPath": "Filtered fragments → recording history"
-      }
+   },
+   {
+    "label": "Effect path",
+    "stages": [
+     [
+      "Capture loop or rolling input",
+      "Left foot records a phrase. Rolling Buffer keeps listening to the last one or two bars.",
+      "Controls: Tempo (Main) · Mid toggle: Mode · Left foot: Rec / Play"
+     ],
+     [
+      "Read a 16-step scatter pattern",
+      "Each step can jump to another slice, play backward, retrigger, or gate.",
+      "Controls: Depth, Type (Main) · Right foot: Scatter"
+     ],
+     [
+      "Fade the slice edges",
+      "Short fades stop clicks at jumps and gates."
+     ],
+     [
+      "Filter",
+      "Left of noon is a dark low-pass, noon is open, right of noon is a high-pass.",
+      "Controls: Filter (Main)"
+     ],
+     [
+      "Bloom",
+      "A tempo-locked tape echo with warble is added on top of the slices.",
+      "Controls: Bloom (Main)"
+     ]
     ],
-    "merge": "Blend clean guitar and effect",
-    "output": "Level → stereo out",
-    "details": [
-      [
-        "Trails",
-        "The preset can let playback decay after bypass rather than cutting it immediately."
-      ]
-    ],
-    "sources": [
-      "software/HothouseBundle/slots.cpp",
-      "software/HothousePrismWake/engine.h"
+    "returnPath": "Bloom echo -> tape loss and squash -> back into Bloom echo (amount rises with Bloom)"
+   }
+  ],
+  "merge": "Mix clean guitar and effect",
+  "mergeControls": "Mix",
+  "output": "Stereo out",
+  "outputControls": "Left foot: Rec / Play (hold to clear)",
+  "details": [
+   [
+    "Right foot",
+    "The Right foot toggle sets the Right foot to Latching Scatter, Momentary Scatter, or Tap Tempo (hold toggles Scatter). With Scatter off in rolling mode, the guitar passes straight through."
+   ],
+   [
+    "Shape page",
+    "On the Shape page the Mid toggle sets the slice grid (16th, 8th, or 32nd) and the Right toggle sets the layer. The B knobs (Depth B through Tempo B) only take over when the layer is Intense; the third position halves Depth. The editor labels these toggles Mode and Right foot."
+   ]
+  ],
+  "sources": [
+   "software/HothouseBundle/slots.cpp",
+   "software/NeedleSkip/controls.h",
+   "software/NeedleSkip/engine.h"
+  ],
+  "revision": "checked against public source at main 1bc1fd1 (2026-12-07)"
+ },
+ "HothouseShard": {
+  "summary": "Triggered bursts of captured guitar slices feed a stereo delay, a filter-and-grit stage and Halo reverb. Routing changes where the filter and reverb sit around the delay.",
+  "input": "Guitar in",
+  "paths": [
+   {
+    "label": "Clean path",
+    "stages": [
+     [
+      "Original guitar"
+     ]
     ]
-  },
-  "HothouseSpliceRelay": {
-    "summary": "The wrapper sums left and right, and the same result goes to both outputs.",
-    "input": "Left and right summed",
-    "paths": [
-      {
-        "label": "Clean path",
-        "stages": [
-          [
-            "Input after trim"
-          ]
-        ]
-      },
-      {
-        "label": "Effect path",
-        "stages": [
-          [
-            "Write into rolling memory",
-            "Loop sets how much stored audio stays in the recording. Full Loop freezes new writes."
-          ],
-          [
-            "Read fragments or playheads",
-            "Program chooses one-shot slices, speed-controlled reads, or overlapping grains."
-          ],
-          [
-            "Apply Loop output gate, then tone",
-            "In this version the gate changes what you hear and what reaches the processed feedback path."
-          ]
-        ],
-        "returnPath": "Gated and filtered playback → Feedback → rolling memory"
-      }
+   },
+   {
+    "label": "Effect path",
+    "stages": [
+     [
+      "Capture guitar fragments",
+      "The buffer listens continually. Live grabs new audio after a stomp; Lock reuses the held slice.",
+      "Controls: Up right toggle: Capture"
+     ],
+     [
+      "Play overlapping bursts",
+      "Slice order, pitch and placement come from the pattern. Trigger plays the full burst louder; while you play, a quieter version runs underneath.",
+      "Controls: Slice Length, Pattern Rate, Burst Length, Pitch Curve, Glitch (Up) · Mod Rate, Mod-Pitch ±, Mod-Glitch ±, Cross-Mod (Down) · Up mid toggle: Pattern · Down mid toggle: Mod Source · Down right toggle: Quantize · Up right foot: Trigger / Hold Loop"
+     ],
+     [
+      "Route delay, Filter and Grit, and Halo reverb",
+      "Post puts filter and Halo after the delay. Loop puts them inside the delay's feedback. Split keeps a crisp center burst with the filtered delay and Halo on the sides.",
+      "Controls: Delay Time, Feedback, Halo, Filter Cutoff, Res & Grit, Stereo Spread (Center) · Mod-Filter ± (Down) · Center mid toggle: Filter Type · Center right toggle: Routing · Center left foot: Tap Tempo · Center right foot: Freeze (Hold)"
+     ],
+     [
+      "Duck the effect",
+      "The input envelope can pull the effect down for a fresh note, or at the far end trigger bursts on hard strums.",
+      "Controls: Input Env ± (Down)"
+     ]
     ],
-    "merge": "Blend clean guitar and effect",
-    "output": "Level → same mix to both outputs",
-    "details": [
-      [
-        "Two returns",
-        "Loop preserves stored audio. Feedback separately returns filtered playback into the recording."
-      ]
-    ],
-    "sources": [
-      "software/HothouseBundle/slots.cpp",
-      "software/SpliceRelay/engine.h",
-      "software/HothouseSpliceRelay/controls.h"
+    "returnPath": "Delay taps (crossed left/right by Stereo Spread) -> Feedback -> back into delay memory; on Loop they pass through Filter and Grit and Halo first"
+   }
+  ],
+  "merge": "Blend clean guitar and effect",
+  "mergeControls": "Wet / Dry Mix",
+  "output": "Stereo out",
+  "outputControls": "Up left foot: Bypass (Trails)",
+  "details": [
+   [
+    "Post / Loop / Split",
+    "Post shapes what comes out. Loop puts the shaped sound back into delay memory. Split keeps a crisp center burst with a wider effect."
+   ],
+   [
+    "Freeze and trails",
+    "Holding Freeze locks the delay and Halo tail. In bypass the dry guitar passes and existing tails fade out."
+   ]
+  ],
+  "sources": [
+   "software/HothouseBundle/slots.cpp",
+   "software/HothouseShard/controls.h",
+   "software/HothouseShard/engine.h"
+  ],
+  "revision": "checked against public source at main 1bc1fd1 (2026-12-07)"
+ },
+ "HothouseShatterbox": {
+  "summary": "Each side records a phrase, chops it into slices on a step grid, then feeds an echo and a gated reverb.",
+  "input": "Stereo in",
+  "paths": [
+   {
+    "label": "Clean path",
+    "stages": [
+     [
+      "Original guitar"
+     ]
     ]
-  },
-  "HothouseFaultGarden": {
-    "summary": "A delay reader makes intentional skips, stalls, and dropouts. Distortion and reverb shape the damaged repeats.",
-    "input": "Guitar in",
-    "paths": [
-      {
-        "label": "Clean path",
-        "stages": [
-          [
-            "Original guitar"
-          ]
-        ]
-      },
-      {
-        "label": "Effect path",
-        "stages": [
-          [
-            "Record into delay memory",
-            "Recording pauses on Freeze or Burst."
-          ],
-          [
-            "Read two overlapping fragments",
-            "Pitch and Direction change playback. Timed fault events can skip, stall, or repeat a fragment."
-          ],
-          [
-            "Add grit and tone",
-            "Optional bit reduction and drive shape the result."
-          ],
-          [
-            "Blend room reverb",
-            "Routing determines whether the room hears the sound entering the delay or the processed fragments."
-          ]
-        ],
-        "returnPath": "Filtered fragments and room return → Feedback → delay memory"
-      }
+   },
+   {
+    "label": "Effect path",
+    "stages": [
+     [
+      "Fuzz and synth voice",
+      "Fuzz and a guitar-driven synth voice are blended in before recording.",
+      "Controls: Fuzz (Main) · Synth voice, Tone, Pitch (Shape) · Shape mid toggle: Fuzz route"
+     ],
+     [
+      "Record a phrase",
+      "Phrase length sets how much is captured. Freeze stops new recording.",
+      "Controls: Phrase length (Main) · Right foot: Freeze / Burst"
+     ],
+     [
+      "Choose and play a slice",
+      "Slice length sets how many slices. Sequence plays them in order, shuffled, or ratcheted. Pitch sets playback speed.",
+      "Controls: Slice length (Main) · Pitch, Shuffle chance, Ratchet length (Shape) · Mid toggle: Direction · Right toggle: Sequence · Shape right toggle: Extras (octave jumps)"
+     ],
+     [
+      "Repeating echo",
+      "The slices enter a feedback delay whose time follows Phrase length.",
+      "Controls: Feedback, Phrase length (Main)"
+     ],
+     [
+      "Tone and gated space",
+      "Optional bit-crush, then the tone filter. The reverb opens for part of each step.",
+      "Controls: Tone, Gated space (Shape) · Shape right toggle: Extras (bit-crush)"
+     ]
     ],
-    "merge": "Blend clean guitar and effect",
-    "output": "Level → stereo out",
-    "details": [
-      [
-        "Feedback",
-        "The repeat path returns filtered sound and part of the room to memory."
-      ]
-    ],
-    "sources": [
-      "software/HothouseBundle/slots.cpp",
-      "software/FaultGarden/engine.h",
-      "software/HothouseFaultGarden/controls.h"
+    "returnPath": "Echo out -> Feedback -> back into echo memory"
+   }
+  ],
+  "merge": "Mix clean guitar and effect",
+  "mergeControls": "Mix",
+  "output": "Level -> stereo out",
+  "outputControls": "Level · Left foot: Bypass / Slam",
+  "details": [
+   [
+    "Slam and Burst",
+    "Hold Left for Slam: steps run three times faster with more echo. Hold Right for Burst: very short stuttered slices."
+   ],
+   [
+    "Fuzz route",
+    "Before delay fuzzes what is recorded. After delay fuzzes the sliced result. Parallel blends some of the source back in."
+   ]
+  ],
+  "sources": [
+   "software/HothouseBundle/slots.cpp",
+   "software/HothouseShatterbox/controls.h",
+   "software/Shatterbox/engine.h"
+  ],
+  "revision": "checked against public source at main 1bc1fd1 (2026-12-07)"
+ },
+ "HothouseStorybook": {
+  "summary": "Tape movement affects the reverb tails along with the played notes, because it comes after the ambience block.",
+  "input": "Guitar in",
+  "paths": [
+   {
+    "label": "Clean path",
+    "stages": [
+     [
+      "Original guitar"
+     ]
     ]
-  },
-  "HothouseFractureHall": {
-    "summary": "Granular fragments and a reverb share a feedback path. Routing changes where the reverb sits.",
-    "input": "Guitar in",
-    "paths": [
-      {
-        "label": "Clean path",
-        "stages": [
-          [
-            "Original guitar"
-          ]
-        ]
-      },
-      {
-        "label": "Effect path",
-        "stages": [
-          [
-            "Write the delay and fragment memory",
-            "Freeze or Burst pauses writes to the fragment memory."
-          ],
-          [
-            "Read and assemble fragments",
-            "Forward adds a regular delay tap. Other directions emphasize the sliced audio."
-          ],
-          [
-            "Add drive, bit reduction, and tone",
-            "These stages shape the sliced audio before final mixing."
-          ],
-          [
-            "Use the hall on the chosen route",
-            "The hall can feed the memory, follow the fragments, or hear the input in parallel."
-          ]
-        ],
-        "returnPath": "Effect return → Feedback → delay and fragments"
-      }
+   },
+   {
+    "label": "Effect path",
+    "stages": [
+     [
+      "Preamp character",
+      "Choose vinyl, tube, or clean. Vinyl can add surface noise.",
+      "Controls: Preamp Gain, Dust Level (Tape & Presets) · Mid toggle (Main): Preamp · Mid toggle (Tape & Presets): Dust Amt"
+     ],
+     [
+      "Digital wear and glitch",
+      "Bit and sample-rate reduction lead into stutter or tape braking.",
+      "Controls: Sample Rate (Main) · Bit Depth (Shape) · Right toggle (Tape & Presets): Hold Mode · Right foot (Main): Hold Mod"
+     ],
+     [
+      "VHS ambience",
+      "Adds time-based echoes or reverb before the tape stage.",
+      "Controls: VHS Decay (Main) · VHS Mix, VHS Speed, Delay Time (Shape) · Right toggle (Main): Ambience · Left foot (Shape): Tap Tempo · Right foot (Shape): Freeze"
+     ],
+     [
+      "Tape motion and lo-fi pitch",
+      "Wow, flutter, and pitch treatment bend the combined guitar and ambience.",
+      "Controls: Warble (Main) · Micro-Tune (Shape) · Flutter, Tape Tone (Tape & Presets) · Mid toggle (Shape): Pitch"
+     ],
+     [
+      "Resonant filter and texture",
+      "The last filter, noise, and stereo width shape the result before Mix.",
+      "Controls: Filter (Main) · Resonance (Shape) · Noise, Stereo Width (Tape & Presets) · Right toggle (Shape): Filter Env"
+     ]
     ],
-    "merge": "Blend clean guitar and effect",
-    "output": "Level → stereo out",
-    "details": [
-      [
-        "Freeze",
-        "Holds the fragment memory while sustaining the hall."
-      ],
-      [
-        "Feedback",
-        "The combined effect returns to the input before the final output level stage."
-      ]
-    ],
-    "sources": [
-      "software/HothouseBundle/slots.cpp",
-      "software/FractureHall/engine.h",
-      "software/HothouseFractureHall/controls.h"
+    "returnPath": "VHS Delay mode: echo -> VHS Decay -> back into the echo (Freeze holds it)"
+   }
+  ],
+  "merge": "Blend clean guitar and effect",
+  "mergeControls": "Mix",
+  "output": "Level and output soft clipping -> stereo out",
+  "outputControls": "Level · Left foot (Main): Bypass (Trails)",
+  "details": [
+   [
+    "Hold modifier",
+    "Hold the right foot on Main to trigger a stutter or tape-brake gesture; Hold Mode picks Stutter, Tape Brake or Drift Brake."
+   ],
+   [
+    "Trails",
+    "Bypass fades the input out of the effect, so the wet sound decays after bypass while the clean guitar plays at full level."
+   ],
+   [
+    "Tap and Freeze",
+    "On Shape, two taps on the left foot set the VHS Delay time (turning Delay Time takes over again); holding the right foot freezes the VHS reverb."
+   ]
+  ],
+  "sources": [
+   "software/HothouseBundle/slots.cpp",
+   "software/HothouseStorybook/controls.h",
+   "software/HothouseStorybook/engine.h"
+  ],
+  "revision": "checked against public source at main 1bc1fd1 (2026-12-07)"
+ },
+ "StringsSpace": {
+  "summary": "A bucket-brigade style reverb runs your guitar through a multi-tap or cross-fed delay network, then a resonant filter. The Shape page holds a second sound that the Right footswitch can morph to.",
+  "input": "Guitar in",
+  "paths": [
+   {
+    "label": "Clean path",
+    "stages": [
+     [
+      "Original guitar"
+     ]
     ]
-  },
-  "HothouseCutSequence": {
-    "summary": "The stepped buffer, resonant filter, and delay can be connected in any of six orders.",
-    "input": "Guitar in",
-    "paths": [
-      {
-        "label": "Clean path",
-        "stages": [
-          [
-            "Original guitar"
-          ]
-        ]
-      },
-      {
-        "label": "Effect path",
-        "stages": [
-          [
-            "Run the three selected stages",
-            "Chain Order chooses how the buffer, filter, and delay are arranged."
-          ],
-          [
-            "Adjust the effect level",
-            "The processed chain has its own output gain before Mix."
-          ]
-        ]
-      }
+   },
+   {
+    "label": "Effect path",
+    "stages": [
+     [
+      "Soften the input",
+      "Gentle preamp saturation. Hold and bypass fade fresh input out of the network.",
+      "Controls: Left foot: On / bypass · Right foot: Morph / Hold"
+     ],
+     [
+      "Choose the reverb network",
+      "Space sets the delay times; Rate and Depth wobble them. X1 sums six taps, Matrix cross-feeds four delays, Nonlinear swells eight taps louder toward the end.",
+      "Controls: Space, Rate, Depth (Main) · Mid toggle: Mode · Right toggle: Wave"
+     ],
+     [
+      "Shape the tail",
+      "A resonant low-pass filter after the network.",
+      "Controls: Filter (Main)"
+     ]
     ],
-    "merge": "Blend clean guitar and effect",
-    "output": "Stereo out",
-    "details": [
-      [
-        "Buffer",
-        "Captures and repeats slices. Freeze holds the selected material."
-      ],
-      [
-        "Delay",
-        "Has its own feedback and internal blend."
-      ],
-      [
-        "Orders",
-        "Buffer → Filter → Delay, Buffer → Delay → Filter, Filter → Buffer → Delay, Filter → Delay → Buffer, Delay → Filter → Buffer, or Delay → Buffer → Filter."
-      ]
-    ],
-    "sources": [
-      "software/HothouseBundle/slots.cpp",
-      "software/HothouseCutSequence/engine.h",
-      "software/HothouseCutSequence/controls.h"
+    "returnPath": "Network taps -> damping (Filter) -> Dwell -> back into the delay network"
+   }
+  ],
+  "merge": "Blend clean guitar and effect",
+  "mergeControls": "Mix",
+  "output": "Soft limiter -> stereo out",
+  "outputControls": "Left foot: On / bypass (tails keep ringing)",
+  "details": [
+   [
+    "Morph",
+    "Shape page knobs (Space B, Dwell B, Mix B, Filter B, Rate B, Depth B) set Sound B. With the Shape Mid toggle up, the Right footswitch glides all six knobs between A and B. The Shape Right toggle sets the glide speed: fast, medium or slow."
+   ],
+   [
+    "Hold",
+    "Shape Mid toggle center makes Right latch Hold; down makes it momentary. Hold sustains the reverb, stops new input and passes the dry guitar at full level."
+   ],
+   [
+    "Dwell",
+    "Sets how long repeats circulate in the network."
+   ]
+  ],
+  "sources": [
+   "software/HothouseBundle/slots.cpp",
+   "software/StringsSpace/controls.h",
+   "software/StringsSpace/engine.h"
+  ],
+  "revision": "checked against public source at main 1bc1fd1 (2026-12-07)"
+ },
+ "HothouseSoftRecall": {
+  "summary": "Short memories of your playing replay as scattered micro-loops, then live guitar and loops share a stereo room reverb.",
+  "input": "Guitar in",
+  "paths": [
+   {
+    "label": "Clean path",
+    "stages": [
+     [
+      "Original guitar"
+     ]
     ]
-  },
-  "HothouseColdArchive": {
-    "summary": "The left input drives two loopers and a stereo reverb.",
-    "input": "Left guitar input",
-    "paths": [
-      {
-        "label": "Clean path",
-        "stages": [
-          [
-            "Original guitar unless Kill Dry is on"
-          ]
-        ]
-      },
-      {
-        "label": "Effect path",
-        "stages": [
-          [
-            "Create the Drift reverb",
-            "The stereo reverb feeds the output and can also feed the loop recorders."
-          ],
-          [
-            "Record two independent loops",
-            "Each can capture clean guitar or guitar with Drift."
-          ],
-          [
-            "Play, overdub, or wear the loops",
-            "Loop 2 can sequence or chop. Refract changes the working copy, while Restore recovers the original."
-          ]
-        ]
-      }
+   },
+   {
+    "label": "Effect path",
+    "stages": [
+     [
+      "Remember a phrase",
+      "Always listening to a mono feed. A hard enough pick starts a new memory.",
+      "Controls: Dynamics toggle · Right foot: Micro-Loop / Hold"
+     ],
+     [
+      "Replay fragments",
+      "Short pieces of the memory play back panned across the stereo field, some pitched up or down.",
+      "Controls: Fragments (Main) · Voices (Shape) · Voice pool toggle"
+     ],
+     [
+      "Low cut and sustain",
+      "A low cut thins the loops. Sustain adds crossed tape-like repeats that wobble.",
+      "Controls: Sustain (Main) · Loop low cut, Wobble (Shape)"
+     ],
+     [
+      "Loop level and width",
+      "Loop mix sets the loop level; past noon it also pulls back the clean guitar.",
+      "Controls: Loop mix (Main) · Stereo width (Shape)"
+     ],
+     [
+      "Room reverb",
+      "Guitar plus loops pass a low cut and a cross-fed pre-delay into the room. Dream grows the room.",
+      "Controls: Dream (Main) · Reverb tone, Predelay regen (Shape) · Left foot: Reverb"
+     ]
     ],
-    "merge": "Sum direct guitar, Drift reverb, and both loops",
-    "output": "Level → stereo out",
-    "details": [
-      [
-        "Direct signal",
-        "Kill Dry removes the direct left input. The two loop voices sum into both outputs, alongside the stereo reverb."
-      ]
-    ],
-    "sources": [
-      "software/HothouseBundle/slots.cpp",
-      "software/ColdArchiveSeed12/engine.h",
-      "software/HothouseColdArchive/controls.h"
+    "returnPath": "Sustain and pre-delay each cross-feed left and right"
+   }
+  ],
+  "merge": "Mix clean guitar, loops and room",
+  "mergeControls": "Loop mix, Reverb mix",
+  "output": "Level -> stereo out",
+  "outputControls": "Level",
+  "details": [
+   [
+    "Footswitches",
+    "Tap Left to switch the reverb feed on or off; hold it to make the change temporary. Tap Right for Micro-Loop; hold Right to keep the current memory until the next press."
+   ],
+   [
+    "Trails",
+    "Reverb trails stay on, so the room rings out after the reverb is switched off."
+   ]
+  ],
+  "sources": [
+   "software/HothouseBundle/slots.cpp",
+   "software/HothouseSoftRecall/controls.h",
+   "software/SoftRecall/engine.h",
+   "software/SoftRecall/controls.h"
+  ],
+  "revision": "checked against public source at main 1bc1fd1 (2026-12-07)"
+ },
+ "HothouseAirDebris": {
+  "summary": "Overlapping grains from a rolling memory run through reverb, pitch drift, breakup and a filter, then blend with the untouched guitar.",
+  "input": "Guitar in",
+  "paths": [
+   {
+    "label": "Clean path",
+    "stages": [
+     [
+      "Original guitar"
+     ]
     ]
-  },
-  "HothouseLanes": {
-    "summary": "Each channel has two capture voices triggered by guitar attacks.",
-    "input": "Guitar in",
-    "paths": [
-      {
-        "label": "Clean path",
-        "stages": [
-          [
-            "Original guitar"
-          ]
-        ]
-      },
-      {
-        "label": "Effect path",
-        "stages": [
-          [
-            "Capture a longer Glitch voice and short Freeze voice",
-            "The voices record independently."
-          ],
-          [
-            "Play normal and shifted reads",
-            "Pitch Mix blends the two readings. Error can jump, mute, or change speed at loop boundaries."
-          ],
-          [
-            "Shape and blend the voices",
-            "Texture adds saturation or sample-rate reduction. Balance blends the voices and Duck reduces playback while guitar is loud."
-          ]
-        ]
-      }
-    ],
-    "merge": "Blend clean guitar and effect",
-    "output": "Level → stereo out",
-    "details": [
-      [
-        "Hold",
-        "A locked voice keeps its own capture when the next attack arrives."
-      ]
-    ],
-    "sources": [
-      "software/HothouseBundle/slots.cpp",
-      "software/Lanes/engine.h",
-      "software/HothouseLanes/controls.h"
+   },
+   {
+    "label": "Effect path",
+    "stages": [
+     [
+      "Adjust input and record",
+      "Input sets the recording level. Mode and the right foot decide when the memory stops updating.",
+      "Controls: Input (Main) · Length (Shape) · Mid toggle: Mode · Right foot: Freeze / Alt"
+     ],
+     [
+      "Play overlapping stereo slices",
+      "Size, position, pitch and density change the fragment playback.",
+      "Controls: Size, Density, Position, Scatter (Main) · Direction (Shape) · Stability, Shape, Shift, Width, Octave (Down) · Main right toggle: Timing"
+     ],
+     [
+      "Add reverb and drift",
+      "Reverb colors the grains, then a slow pitch wobble.",
+      "Controls: Reverb, Drift (Shape) · Decay (Down) · Down right toggle (code: reverb type)"
+     ],
+     [
+      "Break up and filter the fragments",
+      "Failure adds gaps or roughness. The bipolar filter shapes the final effect.",
+      "Controls: Failure, Filter (Shape) · Shape right toggle (code: filter type)"
+     ]
     ]
-  },
-  "HothouseStillCurrent": {
-    "summary": "A playing attack can trigger two independent playback voices for each guitar channel.",
-    "input": "Guitar in",
-    "paths": [
-      {
-        "label": "Clean path",
-        "stages": [
-          [
-            "Original guitar"
-          ]
-        ]
-      },
-      {
-        "label": "Effect path",
-        "stages": [
-          [
-            "Capture Glitch and Freeze voices",
-            "Each voice takes its own short recording."
-          ],
-          [
-            "Read loops and octave voices",
-            "Glitch can jump, mute, or change speed at a loop edge. Freeze fades the loop edges and smooths the sound into a pad."
-          ],
-          [
-            "Shape the texture",
-            "Texture adds drive or reduces the update rate."
-          ],
-          [
-            "Blend the voices",
-            "Balance blends Glitch and Freeze. Duck lowers the playback while the new guitar note is loud."
-          ]
-        ]
-      }
-    ],
-    "merge": "Blend clean guitar and effect",
-    "output": "Level → stereo out",
-    "details": [
-      [
-        "Hold",
-        "Locking a voice prevents the next trigger from replacing its recording."
-      ]
-    ],
-    "sources": [
-      "software/HothouseBundle/slots.cpp",
-      "software/StillCurrent/engine.h",
-      "software/HothouseStillCurrent/controls.h"
+   }
+  ],
+  "merge": "Master Mix blends original guitar and full effect",
+  "mergeControls": "Mix",
+  "output": "Stereo out",
+  "outputControls": "Left foot: Bypass",
+  "details": [
+   [
+    "Capture modes",
+    "Freeze uses the footswitch. Follow holds during silence; the footswitch turns that off. Note uses playing dynamics to bring frozen material forward, with Length setting the note decay."
+   ],
+   [
+    "Right foot",
+    "Tap to latch Freeze/Alt, hold for momentary. With Timing on Tap tempo it taps the grain tempo instead."
+   ],
+   [
+    "Bypass",
+    "Reverb tails ring out after bypass."
+   ]
+  ],
+  "sources": [
+   "software/HothouseBundle/slots.cpp",
+   "software/HothouseAirDebris/controls.h",
+   "software/HothouseAirDebris/engine.h"
+  ],
+  "revision": "checked against public source at main 1bc1fd1 (2026-12-07)"
+ },
+ "HothouseRainRelay": {
+  "summary": "A clocked stereo delay. The clock sets how fast the delay runs and how rough the repeats sound. Eight programs change the taps, swirl and tremolo.",
+  "input": "Stereo in",
+  "paths": [
+   {
+    "label": "Clean path",
+    "stages": [
+     [
+      "Original guitar"
+     ]
     ]
-  },
-  "HothouseArcadeRelay": {
-    "summary": "A stepped sequencer animates pitch, digital grit, and a resonant filter.",
-    "input": "Guitar in",
-    "paths": [
-      {
-        "label": "Clean path",
-        "stages": [
-          [
-            "Original guitar"
-          ]
-        ]
-      },
-      {
-        "label": "Effect path",
-        "stages": [
-          [
-            "Capture a stutter or glitch",
-            "The footswitch can lock a fresh piece of guitar into the stutter buffer."
-          ],
-          [
-            "Select a six-step modulation pattern",
-            "Steps can change pitch or other effect settings."
-          ],
-          [
-            "Drive and degrade the signal",
-            "Optional pitch shift is followed by saturation, a slower sample clock, and bit reduction."
-          ],
-          [
-            "Filter and gate",
-            "The resonant filter shapes the result before the sequencer gate and stereo mode."
-          ]
-        ]
-      }
+   },
+   {
+    "label": "Effect path",
+    "stages": [
+     [
+      "Feed the clocked delay",
+      "Input chooses stereo, summed mono, or left input on both sides. Guitar is written at the clock speed.",
+      "Controls: Clock (Main) · Mid toggle: Clock · Shape right toggle: Input"
+     ],
+     [
+      "Read the delay taps",
+      "Up to three taps per program. Swirl bends the taps and can follow how hard you play. Pitched and Rain programs shift pitch and filter the read.",
+      "Controls: Time (Main) · Swirl, Sensitivity, Resonance (Shape) · Right foot: Next program / Swirl"
+     ],
+     [
+      "Hold between clock ticks",
+      "Playback holds its value between ticks, giving the stepped, gritty sound."
+     ],
+     [
+      "Tremolo and tone",
+      "Tremolo can move between channels. The filter darkens the repeats.",
+      "Controls: Trem (Main) · Filter (Shape)"
+     ]
     ],
-    "merge": "Blend clean guitar and effect",
-    "output": "Makeup gain and soft clipping → stereo out",
-    "details": [
-      [
-        "Mix",
-        "Clean guitar follows its own path to the final blend. Bypass passes the input through."
-      ]
-    ],
-    "sources": [
-      "software/HothouseBundle/slots.cpp",
-      "software/HothouseArcadeRelay/engine.h",
-      "software/HothouseArcadeRelay/controls.h"
+    "returnPath": "Delay taps -> Length -> back onto the delay (some programs cross sides)"
+   }
+  ],
+  "merge": "Mix clean guitar and effect",
+  "mergeControls": "Mix",
+  "output": "Level -> soft limit -> stereo out",
+  "outputControls": "Level · Left foot: Bypass · Right toggle: Bypass (Cut, Trails, Steady)",
+  "details": [
+   [
+    "Clock extra",
+    "Shape mid toggle: Random octaves makes the clock jump between octaves (Span sets the range). Follow plays recorded motion until you move Clock. Play motion keeps playing it."
+   ],
+   [
+    "Motion recording",
+    "On Shape, hold Right and move Clock to record up to 10 s of movement. Motion sets how strongly it plays back. Tap Right on Shape to toggle playback."
+   ],
+   [
+    "Length",
+    "Sets how much delay playback is fed back; near the top it can build up."
+   ]
+  ],
+  "sources": [
+   "software/HothouseBundle/slots.cpp",
+   "software/HothouseRainRelay/controls.h",
+   "software/HothouseRainRelay/engine.h"
+  ],
+  "revision": "checked against public source at main 1bc1fd1 (2026-12-07)"
+ },
+ "HothouseGlassJaw": {
+  "summary": "Guitar pitch drives a three-voice synth. The output is a mono mix sent to both jacks.",
+  "input": "Left and right summed",
+  "paths": [
+   {
+    "label": "Clean path",
+    "stages": [
+     [
+      "Sensed guitar for the blend"
+     ]
     ]
-  },
-  "HothousePhantasmagoria": {
-    "summary": "The wrapper sums left and right, then sends the same effect mix to both outputs.",
-    "input": "Left and right summed",
-    "paths": [
-      {
-        "label": "Clean path",
-        "stages": [
-          [
-            "Original guitar"
-          ]
-        ]
-      },
-      {
-        "label": "Effect path",
-        "stages": [
-          [
-            "Record a tape-like echo",
-            "Forward and reverse reads share the same delay memory."
-          ],
-          [
-            "Smear and darken repeats",
-            "Smear brings in nearby taps. Erosion filters and attenuates later repeats."
-          ],
-          [
-            "Add echo-chamber reverb",
-            "The delay feeds a separate three-tap chamber."
-          ],
-          [
-            "Sum with freeze layers",
-            "Independent freeze voices add held guitar after the main dry and wet blend."
-          ]
-        ],
-        "returnPath": "Smeared and filtered repeats → main delay"
-      }
-    ],
-    "merge": "Blend clean guitar and effect",
-    "output": "Level → same mix to both outputs",
-    "details": [
-      [
-        "Feedback",
-        "Smear and Erosion change what goes back into the main delay as well as what you hear."
-      ]
-    ],
-    "sources": [
-      "software/HothouseBundle/slots.cpp",
-      "software/Phantasmagoria/engine.h",
-      "software/HothousePhantasmagoria/controls.h"
+   },
+   {
+    "label": "Effect path",
+    "stages": [
+     [
+      "Sense the note",
+      "The input is summed, adjusted for sensitivity, and optionally compressed before tracking.",
+      "Controls: Sensitivity (Presets) · Mid toggle: Tracker"
+     ],
+     [
+      "Assign and render synth voices",
+      "The tracked note drives the oscillator voices and envelopes. Harmonics can add an octave and an octave-plus-fifth voice.",
+      "Controls: Wave, Pitch, Glide (Sound) · OSC B level, Detune (Motion) · Harmonics, Attack (Presets) · Right toggle (Sound): Wave family · Right foot: Hold notes"
+     ],
+     [
+      "Filter and drive",
+      "A low-pass, steep low-pass or formant filter, moved by the note envelope and the LFO, then drive.",
+      "Controls: Filter, Resonance (Sound) · Filter envelope, LFO speed, LFO to filter, Drive (Motion) · Right toggle (Motion): filter type"
+     ],
+     [
+      "Effects",
+      "Distortion, modulation, delay and reverb in that order.",
+      "Controls: Delay, Reverb (Presets)"
+     ]
     ]
-  },
-  "HothouseGhostReel": {
-    "summary": "Rolling history creates fragments. The fragments join guitar before the final echo.",
-    "input": "Guitar in",
-    "paths": [
-      {
-        "label": "Effect path",
-        "stages": [
-          [
-            "Record the live guitar",
-            "Freeze holds the history. The fragment voices read from this memory."
-          ],
-          [
-            "Shape the fragments",
-            "Loop filter, bit reduction, and loop ambience only affect the fragment voices."
-          ],
-          [
-            "Join fragments with live guitar",
-            "Loop can remove fragment playback."
-          ],
-          [
-            "Add the echo",
-            "Delay mode can add chorus-like reads or replay little pieces of the echo. Its filter shapes the return."
-          ]
-        ],
-        "returnPath": "Filtered echo → Regen → echo memory"
-      }
-    ],
-    "merge": "Sum guitar and loop with the enabled echo",
-    "output": "Level → stereo out",
-    "details": [
-      [
-        "Freeze",
-        "Holds history for the fragment voices. The delay is a separate memory."
-      ],
-      [
-        "Delay switch",
-        "Takes the echo out of the output while the combined guitar and loop remain."
-      ]
-    ],
-    "sources": [
-      "software/HothouseBundle/slots.cpp",
-      "software/GhostReelGuarded/optimized-engine.h",
-      "software/HothouseGhostReel/controls.h"
+   }
+  ],
+  "merge": "Join guitar and synth at the selected route",
+  "mergeControls": "Wet (Sound) · Dry (Presets) · Right toggle (Presets): route",
+  "output": "Soft saturation -> same mix to both outputs",
+  "outputControls": "Left foot: Bypass",
+  "details": [
+   [
+    "Routing",
+    "Guitar can join at the very end, before the filter and effects, or between the synth filter and effects."
+   ],
+   [
+    "Bypass",
+    "Crossfades to the summed input."
+   ],
+   [
+    "Hold notes",
+    "Tap the right foot to latch the current notes, or hold it past 0.35 s to hold them only while pressed."
+   ]
+  ],
+  "sources": [
+   "software/HothouseBundle/slots.cpp",
+   "software/HothouseGlassJaw/controls.h",
+   "software/HothouseGlassJaw/engine.h"
+  ],
+  "revision": "checked against public source at main 1bc1fd1 (2026-12-07)"
+ },
+ "HothouseMemoryDrift": {
+  "summary": "A delay of up to 60 seconds and a 3-minute rolling recording play together. A modifier can sit before the recording, after it, or inside the feedback loop.",
+  "input": "Guitar in",
+  "paths": [
+   {
+    "label": "Clean path",
+    "stages": [
+     [
+      "Original guitar"
+     ]
     ]
-  },
-  "HothouseLongspan": {
-    "summary": "An independent dry path sits beside a stereo plate reverb.",
-    "input": "Guitar in",
-    "paths": [
-      {
-        "label": "Clean path",
-        "stages": [
-          [
-            "Original guitar"
-          ]
-        ]
-      },
-      {
-        "label": "Effect path",
-        "stages": [
-          [
-            "Filter and pre-delay",
-            "Input filters shape the summed tank feed. Pre-delay sets time before the reverberation starts."
-          ],
-          [
-            "Diffuse the input",
-            "Optional diffusion scatters the feed before it enters the tank."
-          ],
-          [
-            "Run the two cross-fed tank lanes",
-            "Tank diffusion, damping, and modulation shape the stereo decay."
-          ]
-        ],
-        "returnPath": "Tank delays → damping and decay → opposite tank lane"
-      }
+   },
+   {
+    "label": "Effect path",
+    "stages": [
+     [
+      "Send audio to delay and rolling memory",
+      "With Routing on In, the modifier processes the guitar before it is written. Hold Reel stops writing the reel; Collect overdubs onto older reel audio.",
+      "Controls: Size (Delay) (Main) · Memory Depth, Collect Gain (Memory) · Memory Mid toggle: Routing · Memory Right toggle: Scan / Collect · Mod Mid toggle: Memory Reel · Main Right foot: Tap tempo · Memory Left foot: Collect / Wipe (Hold)"
+     ],
+     [
+      "Read three sources",
+      "Primary delay, Spread echo and Scan of the long memory are blended and placed in stereo.",
+      "Controls: Scan (3m) (Main) · Spread Tap, Scan Speed, Stereo Width (Memory) · Mod Depth (Mod) · Mod Right toggle: Spread Mode · Right foot hold: Loop Hold"
+     ],
+     [
+      "Shape the repeats",
+      "Tape Tone, then the Out or Feed modifier, then optional Space Halo diffusion.",
+      "Controls: Tape Tone (Memory) · Modify ± (Main) · Mod Rate, Filter Res, Grain Fade, Space Halo (Mod) · Main Mid toggle: Mod Bank · Main Right toggle: Modifier"
+     ],
+     [
+      "Duck",
+      "The input envelope lowers the echoes while you play.",
+      "Controls: Wet Duck (Mod)"
+     ]
     ],
-    "merge": "Blend clean guitar and effect",
-    "output": "Stereo out",
-    "details": [
-      [
-        "Freeze",
-        "Sustains the tank. Dry and wet levels control the final blend."
-      ],
-      [
-        "Bypass",
-        "The Hothouse wrapper outputs the original stereo guitar directly."
-      ]
-    ],
-    "sources": [
-      "software/HothouseBundle/slot_longspan.cpp",
-      "software/Longspan/engine.h",
-      "software/Longspan/upstream/src/Plateau/Dattorro.cpp",
-      "software/HothouseLongspan/controls.h"
+    "returnPath": "Primary delay -> Repeats -> back into the delay (crossed left/right in Ping-Pong); in Feed routing the shaped echoes -> Repeats -> back into the delay and the reel"
+   }
+  ],
+  "merge": "Blend clean guitar and effect (Mix at full removes the dry guitar)",
+  "mergeControls": "Mix / Dry Kill",
+  "output": "Level -> stereo out",
+  "outputControls": "Level (Main) · Main Left foot: Bypass (Trails)",
+  "details": [
+   [
+    "Hold",
+    "Loop Hold holds the main delay slice while the reel keeps recording. Hold Reel separately stops writing the long recording."
+   ],
+   [
+    "Feed and Collect",
+    "Feed returns modified sound to the delay and reel. Collect overdubs onto older material on the reel; holding the Memory page Left footswitch wipes the memory."
+   ],
+   [
+    "Modifiers",
+    "Bank A: stepped speed, stability, trimmer. Bank B: smooth speed, resonant filter, dropper. Mod Bank in the center turns the modifier off."
+   ]
+  ],
+  "sources": [
+   "software/HothouseBundle/slots.cpp",
+   "software/HothouseMemoryDrift/controls.h",
+   "software/HothouseMemoryDrift/engine.h"
+  ],
+  "revision": "checked against public source at main 1bc1fd1 (2026-12-07)"
+ },
+ "HothouseBitFallout": {
+  "summary": "A noise gate and high-gain preamp feed a sample-rate crusher and a digital waveshaper, with bit processing before or after it and a resonant filter at the end.",
+  "input": "Guitar in",
+  "paths": [
+   {
+    "label": "Clean path",
+    "stages": [
+     [
+      "Dry guitar, preamp, or clean bass copy (Mix Source)"
+     ]
     ]
-  },
-  "NeedleSkip": {
-    "summary": "Two independent stereo paths rearrange a recorded or rolling loop against the tempo.",
-    "input": "Guitar in",
-    "paths": [
-      {
-        "label": "Clean path",
-        "stages": [
-          [
-            "Original guitar"
-          ]
-        ]
-      },
-      {
-        "label": "Effect path",
-        "stages": [
-          [
-            "Capture loop or rolling input",
-            "The loop recorder takes a phrase. Rolling mode keeps listening."
-          ],
-          [
-            "Read a 16-step pattern",
-            "Scatter changes the playback position, speed, direction, or gate at each step."
-          ],
-          [
-            "Fade the slice edges",
-            "Short fades reduce clicks during jumps."
-          ],
-          [
-            "Filter and add Bloom",
-            "The low-pass or high-pass filter shapes each slice. Bloom adds short degraded repeats."
-          ]
-        ],
-        "returnPath": "Bloom repeat → Bloom memory"
-      }
-    ],
-    "merge": "Blend clean guitar and effect",
-    "output": "Stereo out",
-    "details": [
-      [
-        "Rolling mode",
-        "With Scatter off, rolling mode passes the guitar through directly."
-      ]
-    ],
-    "sources": [
-      "software/HothouseBundle/slots.cpp",
-      "software/NeedleSkip/engine.h",
-      "software/NeedleSkip/controls.h"
+   },
+   {
+    "label": "Effect path",
+    "stages": [
+     [
+      "Noise gate and preamp",
+      "The gate chokes quiet hum. Gain drives the preamp; the tone switch tilts, bypasses tone, or boosts lows.",
+      "Controls: Preamp Gain (Main) · Preamp Tone, Noise Gate (Shape) · Preamp Tone toggle"
+     ],
+     [
+      "Reduce the sample rate",
+      "The sample is held between updates, down to 280 Hz.",
+      "Controls: Sample Rate (Main)"
+     ],
+     [
+      "Bit processing and lookup table",
+      "Table picks the shaping curve and Morph blends toward the next one. Bit processing can sit before, after, or both.",
+      "Controls: Bit Depth, Wave Table (Main) · Table Morph (Shape) · Bit Mode, Bit Order toggles"
+     ],
+     [
+      "Resonant low-pass filter",
+      "Shapes the output of the table.",
+      "Controls: Post Filter, Resonance (Shape)"
+     ]
     ]
-  },
-  "HothouseShard": {
-    "summary": "Triggered fragments feed a stereo delay and reverb stage. Route changes where the tone and grit sit.",
-    "input": "Guitar in",
-    "paths": [
-      {
-        "label": "Clean path",
-        "stages": [
-          [
-            "Original guitar"
-          ]
-        ]
-      },
-      {
-        "label": "Effect path",
-        "stages": [
-          [
-            "Capture guitar fragments",
-            "The buffer listens continually. Live Capture can grab new audio after a stomp."
-          ],
-          [
-            "Play overlapping bursts",
-            "The selected preset sets slice order, pitch, and placement. Trigger adds emphasis."
-          ],
-          [
-            "Route delay, Filter and Grit, and Halo reverb",
-            "The selected route puts those blocks after the delay, inside its return, or on a parallel branch."
-          ],
-          [
-            "Duck the effect",
-            "The input envelope can make room for a fresh note."
-          ]
-        ],
-        "returnPath": "Delay taps → selected Post, Loop, or Split return → delay memory"
-      }
-    ],
-    "merge": "Blend clean guitar and effect",
-    "output": "Stereo out",
-    "details": [
-      [
-        "Post / Loop / Split",
-        "Post shapes what comes out. Loop puts the shaped sound back into delay memory. Split keeps a crisp center burst with a wider effect."
-      ]
-    ],
-    "sources": [
-      "software/HothouseBundle/slots.cpp",
-      "software/HothouseShard/engine.h",
-      "software/HothouseShard/controls.h"
-    ]
-  },
-  "HothouseShatterbox": {
-    "summary": "A time grid chops recorded phrases, then feeds a separate echo and a gated reverb.",
-    "input": "Guitar in",
-    "paths": [
-      {
-        "label": "Clean path",
-        "stages": [
-          [
-            "Original guitar"
-          ]
-        ]
-      },
-      {
-        "label": "Effect path",
-        "stages": [
-          [
-            "Prepare and record a phrase",
-            "The recording can blend distorted guitar with a guitar-driven synth voice."
-          ],
-          [
-            "Choose and play a slice",
-            "Pattern sets the position. Direction and octave settings change how slices play."
-          ],
-          [
-            "Add a repeating echo",
-            "The sliced signal enters a feedback delay."
-          ],
-          [
-            "Shape and add gated space",
-            "Optional bit reduction and tone shape the slices. The reverb opens during part of the step."
-          ]
-        ],
-        "returnPath": "Delay read → Feedback → echo memory"
-      }
-    ],
-    "merge": "Blend clean guitar and effect",
-    "output": "Level → stereo out",
-    "details": [
-      [
-        "Freeze",
-        "Stops new writes to the phrase memory. The sequencer can keep playing."
-      ]
-    ],
-    "sources": [
-      "software/HothouseBundle/slots.cpp",
-      "software/Shatterbox/engine.h",
-      "software/HothouseShatterbox/controls.h"
-    ]
-  },
-  "HothouseStorybook": {
-    "summary": "Tape movement affects the reverb tails along with the played notes, because it comes after the ambience block.",
-    "input": "Guitar in",
-    "paths": [
-      {
-        "label": "Clean path",
-        "stages": [
-          [
-            "Original guitar"
-          ]
-        ]
-      },
-      {
-        "label": "Effect path",
-        "stages": [
-          [
-            "Preamp character",
-            "Choose vinyl, tube, or clean. Vinyl can add surface noise."
-          ],
-          [
-            "Digital wear and glitch",
-            "Bit and sample-rate reduction lead into stutter or tape braking."
-          ],
-          [
-            "VHS ambience",
-            "Adds time-based echoes or reverb before the tape stage."
-          ],
-          [
-            "Tape motion and lo-fi pitch",
-            "Wow, flutter, and pitch treatment bend the combined guitar and ambience."
-          ],
-          [
-            "Resonant filter and texture",
-            "The last filter, noise, and stereo width shape the result before Mix."
-          ]
-        ]
-      }
-    ],
-    "merge": "Blend clean guitar and effect",
-    "output": "Level and output soft clipping → stereo out",
-    "details": [
-      [
-        "Hold modifier",
-        "Triggers a stutter or tape-brake gesture."
-      ],
-      [
-        "Trails",
-        "When enabled, the wet sound can decay after bypass."
-      ]
-    ],
-    "sources": [
-      "software/HothouseBundle/slots.cpp",
-      "software/HothouseStorybook/engine.h",
-      "software/HothouseStorybook/controls.h"
-    ]
-  },
-  "StringsSpace": {
-    "summary": "Reverb uses a multi-tap or cross-fed delay network, followed by a resonant filter.",
-    "input": "Guitar in",
-    "paths": [
-      {
-        "label": "Clean path",
-        "stages": [
-          [
-            "Original guitar"
-          ]
-        ]
-      },
-      {
-        "label": "Effect path",
-        "stages": [
-          [
-            "Soften the input",
-            "Hold reduces or stops fresh input to the network."
-          ],
-          [
-            "Choose the reverb network",
-            "X1 uses six taps. Matrix cross-feeds four delays. Nonlinear weights later taps more."
-          ],
-          [
-            "Shape the tail",
-            "Filter controls the resonant low-pass stage after the network."
-          ]
-        ],
-        "returnPath": "Selected network taps → damping and Dwell → delay network"
-      }
-    ],
-    "merge": "Blend clean guitar and effect",
-    "output": "Stereo out",
-    "details": [
-      [
-        "Dwell and Hold",
-        "Dwell sets how long repeats circulate. Hold sustains the reverb while full-strength dry guitar passes."
-      ]
-    ],
-    "sources": [
-      "software/HothouseBundle/slots.cpp",
-      "software/StringsSpace/engine.h",
-      "software/StringsSpace/controls.h"
-    ]
-  },
-  "HothouseSoftRecall": {
-    "summary": "A captured guitar loop and live guitar share a stereo room reverb.",
-    "input": "Guitar in",
-    "paths": [
-      {
-        "label": "Clean path",
-        "stages": [
-          [
-            "Original guitar"
-          ]
-        ]
-      },
-      {
-        "label": "Effect path",
-        "stages": [
-          [
-            "Capture and replay a short phrase",
-            "The loop recorder listens to a mono feed. Playback is placed in stereo."
-          ],
-          [
-            "Filter and sustain the loop",
-            "Low Cut shapes playback. Sustain adds crossed tape-like repeats."
-          ],
-          [
-            "Add live guitar to the reverb feed",
-            "The combined signal passes through a second low cut and a cross-fed pre-delay."
-          ],
-          [
-            "Build the room reverb",
-            "Dream changes the size and filtering of the room."
-          ]
-        ],
-        "returnPath": "Sustain and pre-delay each cross-feed left and right"
-      }
-    ],
-    "merge": "Blend clean guitar and effect",
-    "output": "Level → stereo out",
-    "details": [
-      [
-        "Two mixes",
-        "Loop Mix controls the loop and can reduce clean guitar. Reverb Mix blends the room with the clean guitar and loop."
-      ]
-    ],
-    "sources": [
-      "software/HothouseBundle/slots.cpp",
-      "software/SoftRecall/engine.h",
-      "software/HothouseSoftRecall/controls.h"
-    ]
-  },
-  "HothouseAirDebris": {
-    "summary": "Overlapping grains run through reverb, pitch drift, breakup, and a filter.",
-    "input": "Guitar in",
-    "paths": [
-      {
-        "label": "Clean path",
-        "stages": [
-          [
-            "Original guitar"
-          ]
-        ]
-      },
-      {
-        "label": "Effect path",
-        "stages": [
-          [
-            "Adjust input and record",
-            "Freeze and the playing envelope decide when the memory updates."
-          ],
-          [
-            "Play overlapping stereo slices",
-            "Size, position, pitch, and density change the fragment playback."
-          ],
-          [
-            "Add reverb and drift",
-            "Space colors the grain output before a slower pitch wobble."
-          ],
-          [
-            "Break up and filter the fragments",
-            "Failure adds gaps or roughness. The bipolar filter shapes the final effect."
-          ]
-        ]
-      }
-    ],
-    "merge": "Master Mix blends original guitar and full effect",
-    "output": "Stereo out",
-    "details": [
-      [
-        "Capture modes",
-        "Freeze uses the footswitch. Follow holds during silence. Note uses playing dynamics to bring frozen material forward."
-      ]
-    ],
-    "sources": [
-      "software/HothouseBundle/slots.cpp",
-      "software/HothouseAirDebris/engine.h"
-    ]
-  },
-  "HothouseRainRelay": {
-    "summary": "The clock changes how quickly the delay runs and how rough the repeats sound.",
-    "input": "Guitar in",
-    "paths": [
-      {
-        "label": "Clean path",
-        "stages": [
-          [
-            "Original guitar"
-          ]
-        ]
-      },
-      {
-        "label": "Effect path",
-        "stages": [
-          [
-            "Feed the clocked stereo delay",
-            "Input mode chooses stereo, summed mono, or left input on both lanes."
-          ],
-          [
-            "Read the delay taps",
-            "The clock changes the read timing. Head movement bends the taps. Rain adds pitched and filtered reads."
-          ],
-          [
-            "Hold the clocked output",
-            "Playback holds its value between delay clock ticks."
-          ],
-          [
-            "Add tremolo and tone",
-            "Tremolo may move between channels. The filter darkens the repeats."
-          ]
-        ],
-        "returnPath": "Tap feedback → Length → delay memory"
-      }
-    ],
-    "merge": "Blend clean guitar and effect",
-    "output": "Level → stereo out",
-    "details": [
-      [
-        "Motion recording",
-        "Records Clock knob movement so it can be played back."
-      ],
-      [
-        "Length",
-        "Sets how much delay playback is fed back."
-      ]
-    ],
-    "sources": [
-      "software/HothouseBundle/slots.cpp",
-      "software/HothouseRainRelay/engine.h",
-      "software/HothouseRainRelay/controls.h"
-    ]
-  },
-  "HothouseGlassJaw": {
-    "summary": "Guitar pitch drives the synth. The output is a mono mix sent to both jacks.",
-    "input": "Left and right summed",
-    "paths": [
-      {
-        "label": "Clean path",
-        "stages": [
-          [
-            "Sensed guitar for the blend"
-          ]
-        ]
-      },
-      {
-        "label": "Effect path",
-        "stages": [
-          [
-            "Sense the note",
-            "The input is summed, adjusted for sensitivity, and optionally compressed before tracking."
-          ],
-          [
-            "Assign and render synth voices",
-            "The tracked note drives the oscillator voices and envelopes."
-          ],
-          [
-            "Shape and process",
-            "Route changes where the sensed guitar joins the synth relative to the filter and effects."
-          ]
-        ]
-      }
-    ],
-    "merge": "Join guitar and synth at the selected route",
-    "output": "Same mix to both outputs",
-    "details": [
-      [
-        "Routing",
-        "Guitar can join before all shaping, between the synth filter and effects, or after the synth has been shaped."
-      ],
-      [
-        "Bypass",
-        "Crossfades to the summed input."
-      ]
-    ],
-    "sources": [
-      "software/HothouseBundle/slots.cpp",
-      "software/HothouseGlassJaw/engine.h",
-      "software/HothouseGlassJaw/controls.h"
-    ]
-  },
-  "HothouseMemoryDrift": {
-    "summary": "The short delay and long recording can play together, with a modifier that changes position in the chain.",
-    "input": "Guitar in",
-    "paths": [
-      {
-        "label": "Clean path",
-        "stages": [
-          [
-            "Original guitar"
-          ]
-        ]
-      },
-      {
-        "label": "Effect path",
-        "stages": [
-          [
-            "Send audio to delay and rolling memory",
-            "The In route applies the modifier before audio is written."
-          ],
-          [
-            "Read three sources",
-            "Primary delay, Spread echo, and Scan of the long memory are blended and placed in stereo."
-          ],
-          [
-            "Shape the repeats",
-            "Tone and the selected Out or Feed modifier shape playback. Optional space softens the echoes."
-          ],
-          [
-            "Duck and blend",
-            "The input envelope makes room for live guitar before Mix and Level."
-          ]
-        ],
-        "returnPath": "Selected repeat signal → delay feedback, or Feed return to delay and reel"
-      }
-    ],
-    "merge": "Blend clean guitar and effect",
-    "output": "Level → stereo out",
-    "details": [
-      [
-        "Hold",
-        "Loop Hold holds the main delay slice. Hold Reel separately stops writing the long recording."
-      ],
-      [
-        "Feed and Collect",
-        "Feed returns modified sound to the delay and reel. Collect overdubs onto older material on the reel."
-      ]
-    ],
-    "sources": [
-      "software/HothouseBundle/slots.cpp",
-      "software/HothouseMemoryDrift/engine.h",
-      "software/HothouseMemoryDrift/controls.h"
-    ]
-  },
-  "HothouseBitFallout": {
-    "summary": "A high-gain preamp feeds a digital waveshaper, with optional bit masking before or after it.",
-    "input": "Guitar in",
-    "paths": [
-      {
-        "label": "Clean path",
-        "stages": [
-          [
-            "Selected dry, preamp, or clean bass reference"
-          ]
-        ]
-      },
-      {
-        "label": "Effect path",
-        "stages": [
-          [
-            "Preamp and tone",
-            "Gain drives the input. The tone switch can bypass the tone circuit or boost lows."
-          ],
-          [
-            "Reduce the sample rate",
-            "The sample is held between updates."
-          ],
-          [
-            "Shape with a lookup table",
-            "Table selects the curve. Morph blends toward the next curve."
-          ],
-          [
-            "Add bit processing and filter",
-            "Bit masking can sit before or after the table. The resonant low-pass filter follows the table."
-          ]
-        ]
-      }
-    ],
-    "merge": "Blend clean guitar and effect",
-    "output": "Level and output soft clipping → stereo out",
-    "details": [
-      [
-        "Mix source",
-        "The blend can use dry guitar, analog preamp output, or a clean low-frequency copy."
-      ],
-      [
-        "Spread",
-        "At zero, the shaper uses a summed mono feed."
-      ]
-    ],
-    "sources": [
-      "software/HothouseBundle/slots.cpp",
-      "software/HothouseBitFallout/engine.h",
-      "software/HothouseBitFallout/controls.h"
-    ]
-  }
+   }
+  ],
+  "merge": "Mix clean source and effect",
+  "mergeControls": "Mix · Mix Source toggle",
+  "output": "Level and soft clipping -> stereo out",
+  "outputControls": "Level · Left foot: Bypass",
+  "details": [
+   [
+    "Modulation page",
+    "Mod Rate and Mod Shape set an LFO, stepped random, or Geiger clicks. The Mod knobs push Sample Rate, Wave Table, Bit Depth and Post Filter up or down; Env Depth lets playing dynamics move rate, table and filter."
+   ],
+   [
+    "Chaos",
+    "On Main, tap Right to latch Chaos or hold for a burst. On Shape, tap Right to step Wave Table +1 or hold for Chaos. Chaos Target picks table jump, 1-bit crush, or meltdown."
+   ],
+   [
+    "Stereo Spread",
+    "At zero, both sides shape one summed mono feed. Turning it up detunes the right sample clock and offsets its table."
+   ]
+  ],
+  "sources": [
+   "software/HothouseBundle/slots.cpp",
+   "software/HothouseBitFallout/controls.h",
+   "software/HothouseBitFallout/engine.h"
+  ],
+  "revision": "checked against public source at main 1bc1fd1 (2026-12-07)"
+ }
 }
 </script>
 <script>
@@ -2224,34 +2723,18 @@ const PUBLIC_EFFECTS = EFFECTS.filter(Boolean);
 // The public slot and label can change. Keep diagrams keyed by the engine folder.
 const SIGNAL_FLOW_CATALOG = JSON.parse(document.getElementById('signal-flow-catalog').textContent);
 const SIGNAL_FLOWS = {
+  // Dust Circuit follows its mode and feedback-source toggles live.
   HothouseDustCircuit: switches => {
-    const modes = [
-      ['Delay', 'Read from the delay time. Motion can scatter or sweep the starting point.'],
-      ['Pitch delay', 'Read from the delay time and change the pitch of the slices.'],
-      ['Pitch', 'Read from recent audio in the memory and change the pitch of the slices.']
-    ];
-    const [mode, read] = modes[switches[0]] ?? modes[0];
-    const feedbackSource = switches[3] ? 'Blended slices' : 'Delayed read';
-    return {
-      summary: `${mode} mode. Left and right follow the same route independently.`,
-      input: 'Guitar in',
-      paths: [
-        { label: 'Clean path', stages: [['Original guitar']] },
-        { label: 'Effect path', stages: [
-          ['Record into short memory', 'Freeze holds what is already recorded.'],
-          ['Read short slices', read],
-          ['Blend the slices', 'The ends fade in and out so slices overlap smoothly.'],
-          ['Soften peaks', 'Keeps the effect from jumping in volume.']
-        ], returnPath: `${feedbackSource} → repeat filter → feedback → back to memory` }
-      ],
-      merge: 'Mix clean guitar and effect',
-      output: 'Level → stereo out',
-      details: [
-        ['Feedback loop', 'Cascading pitch feeds the processed slices back into memory. With cascading pitch off, the feedback comes from a read at the delay time.'],
-        ['Motion', 'Random scatters slice positions and can jump between pitches. Density alternates a slight pitch wobble. The slow sweep setting moves the read position and can bend pitch.'],
-        ['Freeze and Stutter', 'Freeze pauses recording while playback continues. Stutter keeps rereading one spot.']
-      ]
-    };
+    const base = SIGNAL_FLOW_CATALOG.HothouseDustCircuit;
+    const dyn = base.dynamic;
+    const [mode, read] = dyn.modes[switches[dyn.modeSwitch]] ?? dyn.modes[0];
+    const source = dyn.feedbackSourceBySwitch[switches[dyn.feedbackSwitch]] ?? dyn.feedbackSourceBySwitch[0];
+    const paths = base.paths.map(path => {
+      if (!path.returnPath) return path;
+      const stages = path.stages.map(stage => stage[0] === 'Read short slices' ? [stage[0], read, stage[2]] : stage);
+      return { ...path, stages, returnPath: dyn.returnPathTemplate.replace('{source}', source) };
+    });
+    return { ...base, summary: `${mode} mode. ${base.summary}`, paths };
   }
 };
 
@@ -2271,6 +2754,10 @@ function renderSignalFlow(body, effect) {
     parent.appendChild(node);
     return node;
   };
+  // Each block can name the knobs, toggles and footswitches that act on it.
+  const controls = (parent, text) => {
+    if (text) add(parent, 'span', text.replace(/^Controls:\s*/, '⚙ '), 'signal-flow-ctl');
+  };
   const section = add(body, 'section', '', 'signal-flow');
   section.setAttribute('aria-label', `${effect.name} signal flow`);
   add(section, 'h2', effect.name);
@@ -2283,6 +2770,12 @@ function renderSignalFlow(body, effect) {
     add(parent, 'span', symbol, 'signal-flow-arrow').setAttribute('aria-hidden', 'true');
   };
   add(section, 'p', flow.summary);
+  const legend = add(section, 'div', '', 'signal-flow-legend');
+  for (const [mark, text] of [['↓', 'audio'], ['⚙', 'controls on that block'], ['↺', 'feedback loop (dashed box)']]) {
+    const item = add(legend, 'span');
+    add(item, 'b', mark);
+    item.append(` ${text}`);
+  }
   const map = add(section, 'div', '', 'signal-flow-map');
   add(map, 'div', flow.input, 'signal-flow-terminal');
   const parallel = flow.paths.length > 1;
@@ -2292,26 +2785,32 @@ function renderSignalFlow(body, effect) {
     const path = add(paths, 'section', '', 'signal-flow-path');
     add(path, 'h3', label);
     const list = add(path, 'ol');
-    stages.forEach(([name, note], index) => {
+    stages.forEach(([name, note, ctl], index) => {
       const item = add(list, 'li');
       if (index) arrow(item, '↓');
       const stage = add(item, 'div', '', 'signal-flow-stage');
       add(stage, 'strong', name);
       if (note) add(stage, 'small', note);
+      controls(stage, ctl);
     });
-    if (returnPath) add(path, 'div', returnPath, 'signal-flow-return');
+    if (returnPath) add(path, 'div', `↺ ${returnPath}`, 'signal-flow-return');
   }
   if (flow.merge) {
     arrow(map, parallel ? '↘  ↙' : '↓');
-    add(map, 'div', flow.merge, 'signal-flow-terminal');
+    const merge = add(map, 'div', flow.merge, 'signal-flow-terminal');
+    controls(merge, flow.mergeControls);
   }
   arrow(map, '↓');
-  add(map, 'div', flow.output, 'signal-flow-terminal');
+  const output = add(map, 'div', flow.output, 'signal-flow-terminal');
+  controls(output, flow.outputControls);
   const details = add(section, 'dl', '', 'signal-flow-details');
-  for (const [label, description] of flow.details) {
+  for (const [label, description] of flow.details || []) {
     const item = add(details, 'div');
     add(item, 'dt', label);
     add(item, 'dd', description);
+  }
+  if (flow.sources?.length) {
+    add(section, 'p', `Sources: ${flow.sources.join(' · ')}${flow.revision ? ` · ${flow.revision}` : ''}`, 'signal-flow-sources');
   }
 }
 let excludedSlotActive = false;
