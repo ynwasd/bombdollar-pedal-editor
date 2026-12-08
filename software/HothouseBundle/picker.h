@@ -9,7 +9,7 @@ namespace hhbundle {
 // - Normal play: hold BOTH footswitches together for 2.0 s on Main or Shape
 //   (never on Down · Presets, so browser preset-save stays clear) -> enters Picker.
 // - In Picker mode:
-//     * Both LEDs blink alternately at 4 Hz; audio passes clean dry + spoken voice.
+//     * Both LEDs blink alternately at 4 Hz; audio passes clean dry. Entering is silent.
 //     * Tap Left footswitch: previous effect (wraps at the ends) & speaks its name.
 //     * Tap Right footswitch: next effect (wraps at the ends) & speaks its name.
 //     * Hold BOTH footswitches for 0.6 s: confirms & loads candidate effect,
@@ -90,8 +90,7 @@ struct Picker {
                     bothHoldSec = 0.0f;
                     blinkClock = 0.0f;
                     waitReleaseAll = true;
-                    ev.enteredPicker = true;
-                    ev.speakCandidate = true;
+                    ev.enteredPicker = true; // silent: names are spoken only on steps
                     ev.slotIndex = candidate;
                 }
             } else {

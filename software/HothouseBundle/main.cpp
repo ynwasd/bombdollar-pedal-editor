@@ -6,17 +6,18 @@
 #include "../HothouseBloom/board.h"
 #include "../Bundle/knob-conditioner.h"
 #include "../Bundle/store.h"
-#include "../shared/voice-announcer.h"
 #include "../shared/live-midi-daisy.h"
 #include "picker.h"
 #include "slots.h"
+#include "voice.h"
 
 namespace {
 
 HothouseBoard hw;
 bundle::KnobConditioner knobCond{1000.f}; // 48-sample blocks at 48 kHz
 hhbundle::Picker picker;
-fb::VoiceAnnouncer announcer;
+hhbundle::voice::Voice voice;
+hhbundle::voice::Pack voicePack;
 fb::livemidi::DaisyUsbBridge usbMidi;
 fb::livemidi::LiveMailbox liveBox;
 fb::livemidi::RemoteQueue remoteQueue;
@@ -24,6 +25,7 @@ fb::livemidi::RemoteKnobGuard knobGuard;
 bool remoteFoot[2]{};
 
 alignas(16) uint8_t DSY_SDRAM_BSS sharedSdram[hhbundle::kSharedSdramBytes];
+alignas(16) uint8_t DSY_SDRAM_BSS voiceSdram[hhbundle::voice::kMaxPackBytes];
 alignas(16) uint8_t __attribute__((section(".heap"))) slotArena[hhbundle::kSlotArenaBytes];
 
 hhbundle::Slot* activeSlot = nullptr;
@@ -32,6 +34,8 @@ int activeIndex = 0;
 // Cross-thread switch request: audio callback or USB MIDI asks main loop to rebuild slot & save to QSPI.
 std::atomic<int> pendingLoad{-1};
 std::atomic<bool> switching{false};
+// Names are spoken only for footswitch steps with no editor app open (the app shows the name).
+std::atomic<bool> appConnected{false};
 
 // QSPI wrapper for bundle::SelectionStore (reuses proven 0x7FE000 append-only store).
 struct SeedQspiFlash {
@@ -52,11 +56,15 @@ struct SeedQspiFlash {
     }
 };
 
-void speakSlot(int idx) {
-    if (!hhbundle::slotAvailable(idx)) return;
-    const auto& info = hhbundle::kSlots[idx];
-    announcer.init(info.voiceAdpcm, info.voiceSize, 8000.f, hw.seed.AudioSampleRate());
-    announcer.trigger();
+// Copies the spoken names from QSPI (stored after the program) into SDRAM before
+// audio starts, so later QSPI writes (saving the chosen effect) can't disturb playback.
+void loadVoicePack() {
+    using namespace hhbundle::voice;
+    const auto* src = static_cast<const uint8_t*>(hw.seed.qspi.GetData(kVoicePackQspiOffset));
+    const size_t bytes = packBytes(src);
+    if (bytes == 0) return;
+    std::memcpy(voiceSdram, src, bytes);
+    if (parse(voiceSdram, bytes, hhbundle::kSlotCount, voicePack)) voice.attach(&voicePack);
 }
 
 void initHothouseBoost() {
@@ -104,8 +112,8 @@ void audioCallback(daisy::AudioHandle::InputBuffer in, daisy::AudioHandle::Outpu
     const float dt = float(count) / sr;
     const auto ev = picker.update(input, dt);
 
-    if (ev.speakCandidate) {
-        speakSlot(ev.slotIndex);
+    if (ev.speakCandidate && !appConnected.load(std::memory_order_relaxed)) {
+        voice.say(ev.slotIndex);
     }
     if (ev.confirmLoad && ev.slotIndex != activeIndex) {
         pendingLoad.store(ev.slotIndex, std::memory_order_release);
@@ -114,9 +122,13 @@ void audioCallback(daisy::AudioHandle::InputBuffer in, daisy::AudioHandle::Outpu
     const bool dryOnly = picker.isPicking() || switching.load(std::memory_order_acquire) || !activeSlot;
     if (dryOnly) {
         for (size_t i = 0; i < count; ++i) {
-            const float v = announcer.process(.26f);
-            out[0][i] = fb::safe(in[0][i] + v);
-            out[1][i] = fb::safe(in[1][i] + v);
+            out[0][i] = in[0][i];
+            out[1][i] = in[1][i];
+        }
+        voice.mix(out[0], out[1], count, sr);
+        for (size_t i = 0; i < count; ++i) {
+            out[0][i] = fb::safe(out[0][i]);
+            out[1][i] = fb::safe(out[1][i]);
         }
     } else {
         fb::ControlInput slotIn = input;
@@ -140,10 +152,10 @@ void audioCallback(daisy::AudioHandle::InputBuffer in, daisy::AudioHandle::Outpu
             slotIn.down[0] = slotIn.down[1] = false;
         }
         activeSlot->process(slotIn, in[0], in[1], out[0], out[1], count, sr, daisy::System::GetNow());
+        voice.mix(out[0], out[1], count, sr);
         for (size_t i = 0; i < count; ++i) {
-            const float v = announcer.process(.26f);
-            out[0][i] = fb::safe(out[0][i] + v);
-            out[1][i] = fb::safe(out[1][i] + v);
+            out[0][i] = fb::safe(out[0][i]);
+            out[1][i] = fb::safe(out[1][i]);
         }
     }
 
@@ -181,7 +193,7 @@ int main() {
 
     picker.init(int(savedSlot));
     loadSlot(int(savedSlot));
-    speakSlot(int(savedSlot));
+    loadVoicePack();
 
     hw.seed.StartAudio(audioCallback);
 
@@ -200,6 +212,8 @@ int main() {
             }
         });
 
+        appConnected.store(usbMidi.hostActive(daisy::System::GetNow()), std::memory_order_relaxed);
+
         const int next = pendingLoad.exchange(-1, std::memory_order_acq_rel);
         if (hhbundle::slotAvailable(next) && next != activeIndex) {
             switching.store(true, std::memory_order_release);
@@ -208,7 +222,6 @@ int main() {
             knobGuard.reset();
             remoteFoot[0] = remoteFoot[1] = false;
             picker.init(next);
-            speakSlot(next);
             // Save choice to QSPI while audio is in dry passthrough (BOOT_SRAM runs from SRAM)
             store.save(uint32_t(next));
             hw.resetLoad();

@@ -177,6 +177,17 @@ inline RemoteCommand parseIncomingMidi(uint8_t status, uint8_t data0, uint8_t da
 }
 
 // Delta-encoded MIDI CC transmitter. Emits only changed values; supports forced full sync & heartbeat.
+// Remembers when a phone/desktop editor last sent anything. Open editors send
+// CC 118 = 0 ("still here") every 2 s, so silence for windowMs means no app is open.
+struct HostPresence {
+    bool heard = false;
+    uint32_t lastMs = 0;
+    void note(uint32_t nowMs) { heard = true; lastMs = nowMs; }
+    bool active(uint32_t nowMs, uint32_t windowMs = 5000) const {
+        return heard && (nowMs - lastMs) < windowMs;
+    }
+};
+
 class TelemetrySender {
 public:
     void reset() {

@@ -2496,6 +2496,12 @@ function sendCC(cc, val) {
   } catch (e) {}
 }
 
+// Tell the pedal an editor is open, so it doesn't speak effect names over a screen
+// that already shows them. CC 118 = 0 is ignored by older firmware.
+setInterval(() => {
+  if (hasNativeBridge() || state.midiOutput) sendCC(CC.REQ_SYNC, 0);
+}, 2000);
+
 function applyMidiBytes(d, now) {
   if (state.demoMode && EFFECTS[state.slot]?.standalonePreview) return false;
   if (!d || d.length < 2) return false;

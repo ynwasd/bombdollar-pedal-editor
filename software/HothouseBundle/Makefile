@@ -21,3 +21,10 @@ include $(SYSTEM_FILES_DIR)/Makefile
 
 C_INCLUDES += -I../../include -I../HothouseDriftLoom/upstream
 CPPFLAGS += -Wno-unused-local-typedefs -Wno-misleading-indentation
+
+# Flash image = program + spoken effect names (voice-pack.bin, made by make-voice-pack.py).
+# Flash build/bombdollar_hothouse_29_voice.bin at 0x90040000; see voice.h for why this is safe.
+VOICE_IMAGE = $(BUILD_DIR)/bombdollar_hothouse_29_voice.bin
+all: $(VOICE_IMAGE)
+$(VOICE_IMAGE): $(BUILD_DIR)/$(TARGET).bin voice-pack.bin make-voice-pack.py
+	python3 make-voice-pack.py --image $< $@

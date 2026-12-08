@@ -29,6 +29,7 @@ public:
         midi_.Listen();
         while (midi_.HasEvents()) {
             const auto ev = midi_.PopEvent();
+            host_.note(daisy::System::GetNow());
             uint8_t status = 0;
             if (ev.type == daisy::ControlChange) {
                 status = uint8_t(0xB0 | (ev.channel & 0x0F));
@@ -45,6 +46,9 @@ public:
             }
         }
     }
+
+    // True while a phone/desktop editor has sent anything in the last 5 s.
+    bool hostActive(uint32_t nowMs) const { return host_.active(nowMs); }
 
     // Emits only changed MIDI CC telemetry frames, batched up to 16 CCs (48 MIDI bytes = 64-byte USB packet) per transfer.
     void pollTx(const LiveState& state, uint32_t nowMs) {
@@ -70,6 +74,7 @@ public:
 private:
     daisy::MidiUsbHandler midi_;
     TelemetrySender sender_;
+    HostPresence host_;
 };
 
 } // namespace livemidi

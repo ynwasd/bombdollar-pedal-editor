@@ -13,6 +13,14 @@ make -C software/HothouseBundle
 
 The private build was checked with Arm GNU 15.2.1. If the compiler is outside your shell’s path, pass its binary directory as `GCC_PATH` to the Make commands. The output is `software/HothouseBundle/build/bombdollar_hothouse_29.bin`. It uses Daisy Bootloader’s SRAM application mode. Retain the current firmware and test reinstalling it before writing the preview to a physical pedal.
 
+### Spoken effect names
+
+When you step through effects with the footswitches in the Effect Picker, the pedal says the new effect's name. It stays quiet while an editor app is open, because the app sends a short "still here" message (CC 118 = 0) every 2 seconds. The names are about 18 dB below full scale.
+
+The program fills the 480 KB fast memory, so the recordings travel in a separate voice pack. `make` also writes `build/bombdollar_hothouse_29_voice.bin`: the program, blank padding up to 512 KB, then `voice-pack.bin`. Flash that file at `0x90040000` instead of the plain image to get the names. The Daisy bootloader copies only the first 480 KB into SRAM, so the pack stays in flash, and the firmware copies it into SDRAM at power-up. If the pack is missing or damaged, the pedal stays silent; the plain image still works without names.
+
+`make-voice-pack.py` rebuilds the pack on macOS with the Samantha voice. Run it again after renaming an effect. `test-voice.cpp` is the host test; its build line is at the top of the file.
+
 The Hothouse preview is a separate hardware build. It preserves the existing effect numbers and reserves slot 3. A FunBox image needs its own hardware mapping.
 
 ## iPhone

@@ -19,8 +19,8 @@ struct SlotInfo {
     size_t voiceSize;
 };
 
-// Names stay on the phone screen. The spoken recordings are left out so this
-// memory can hold more effects.
+// Names show on the phone screen. The spoken names are not stored here (the
+// program memory is full); they come from the voice pack, see voice.h.
 inline constexpr SlotInfo kSlots[kSlotCount] = {
     {"Signal Wreck",    nullptr, 0},
     {"Backscatter",     nullptr, 0},
